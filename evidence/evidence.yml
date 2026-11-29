@@ -106,6 +106,20 @@ agent_replay:
   repo: governed-agent
   file: MEASUREMENTS.md
 
+agent_relevance_rule:
+  value: "5 → 4 and 3 → 1"
+  label: "wrong answers the agent published on its own, on 30 fresh questions and on the 54 golden ones, once a rule sent answers to questions about measures the warehouse does not hold to review; none added, no correct answer held"
+  method: "Qwen3 8B, temperature 0, seed 0, one trial; the measures the warehouse does not hold, and the phrases that signal them, frozen in a versioned catalog before the fresh questions were written by an agent that saw only the warehouse; the rule matched 2 of the 8 fresh questions about such measures"
+  repo: governed-agent
+  file: MEASUREMENTS.md
+
+agent_relevance_prompt:
+  value: "4 and 2"
+  label: "new wrong, grounded answers to plain questions, golden and fresh, when the same catalog was put in the prompt; it also declined every golden unanswerable question"
+  method: "as above, the catalog rendered into the system prompt; a status filter nobody asked for, a catalog definition substituted for the question's, a quarter off by one; about 540 more input tokens per model call"
+  repo: governed-agent
+  file: MEASUREMENTS.md
+
 aia_rewrite_attacks:
   value: "28 of 28"
   label: "queries the models wrote for the isolation attacks that the tool's rewrite scoped to the customer's rows, exactly as row-level security did, including the 23 that leaked through the prompt"
