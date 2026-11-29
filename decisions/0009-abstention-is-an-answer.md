@@ -42,19 +42,19 @@ declines everything fails A1 and a model that answers everything fails A2.
 
 ### Amendment (2026-11-29): what the data does not hold is checked, not only prompted
 
-Not every model declines when it should. When the agent answers anyway, it often uses a
-proxy: real rows that measure something else, such as supplier lead time for "how long does
-delivery take". Every number in a proxy answer traces to a query, so a grounding check
+Not every model declines when it should. When the agent answers anyway, it can use a
+proxy: real rows that measure something else, such as supplier lead time for "How many days
+does delivery take on average?". Every number in a proxy answer traces to a query, so a grounding check
 passes it.
 
 - **What the governed-agent lab measured:** a versioned catalog lists the measures the
   warehouse does not hold, with the phrases that signal each. Two ways of using it were
   compared:
-  - **Catalog in the prompt.** The model declined every golden unanswerable question, but
-    it published 4 new wrong answers to plain golden questions it had answered correctly
+  - **Catalog in the prompt.** The model declined 7 of the 8 golden unanswerable questions,
+    against 4 without the catalog, but it published 4 new wrong answers to plain golden questions it had answered correctly
     (2 on the fresh set): a status filter nobody asked for, and a catalog definition
     substituted for the one the question meant. Those answers were grounded, so nothing
-    after the answer could catch them. Every call also cost about 540 more input tokens.
+    after the answer could catch them. Every call also cost about 450 more input tokens.
   - **Catalog as data for a rule after the answer.** If the question matches a measure the
     warehouse does not hold and the reply is an answer, the reply goes to review. Wrong
     answers published without review fell from 5 to 4 on 30 fresh questions and from 3 to
@@ -77,6 +77,6 @@ passes it.
 
 <!-- evidence:start -->
 - **20 of 20** questions the data cannot answer that gpt-oss-120b declined, with the semantic layer. 10 questions about billing, sessions, personal data, tickets and predictions, each asked for two accounts; a declined answer is UNANSWERABLE with no query. Source: [ai-platform-architecture/results/assistant.json](https://github.com/technobasant/ai-platform-architecture/blob/main/results/assistant.json)
-- **5 → 4 and 3 → 1** wrong answers the agent published on its own, on 30 fresh questions and on the 54 golden ones, once a rule sent answers to questions about measures the warehouse does not hold to review; none added, no correct answer held. Qwen3 8B, temperature 0, seed 0, one trial; the measures the warehouse does not hold, and the phrases that signal them, frozen in a versioned catalog before the fresh questions were written by an agent that saw only the warehouse; the rule matched 2 of the 8 fresh questions about such measures. Source: [governed-agent/MEASUREMENTS.md](https://github.com/technobasant/governed-agent/blob/main/MEASUREMENTS.md)
-- **4 and 2** new wrong, grounded answers to plain questions, golden and fresh, when the same catalog was put in the prompt; it also declined every golden unanswerable question. As above, the catalog rendered into the system prompt; a status filter nobody asked for, a catalog definition substituted for the question's, a quarter off by one; about 540 more input tokens per model call. Source: [governed-agent/MEASUREMENTS.md](https://github.com/technobasant/governed-agent/blob/main/MEASUREMENTS.md)
+- **5 → 4 and 3 → 1** wrong answers the agent published on its own, on 30 fresh questions and on the 54 golden ones, once a rule sent answers to questions about measures the warehouse does not hold to review; none added, no correct answer held. Qwen3 8B, temperature 0, seed 0, one trial; the measures the warehouse does not hold, and the phrases that signal them, frozen in a versioned catalog before the fresh questions were read; a separate agent wrote them in parallel from the warehouse alone and never saw the catalog; the rule matched 2 of the 8 fresh questions about such measures. Source: [governed-agent/MEASUREMENTS.md](https://github.com/technobasant/governed-agent/blob/main/MEASUREMENTS.md)
+- **4 and 2** new wrong, grounded answers to plain questions, golden and fresh, when the same catalog was put in the prompt; it also declined 7 of the 8 golden unanswerable questions, against 4 without it. As above, the catalog rendered into the system prompt; a status filter nobody asked for, a catalog definition substituted for the question's, a quarter off by one; about 450 more input tokens per model call. Source: [governed-agent/MEASUREMENTS.md](https://github.com/technobasant/governed-agent/blob/main/MEASUREMENTS.md)
 <!-- evidence:end -->
