@@ -154,3 +154,38 @@ dpa_session_variable_filter:
   method: "Databricks SQL 2026.39 on Free Edition: DECLARE VARIABLE request_account, then CREATE FUNCTION … RETURN account_id = request_account; the same function keyed on current_user() through a mapping table scoped a table to 1 of 5 accounts"
   repo: data-platform-architecture
   file: results/poc-databricks.json
+
+greenproof_hook_study:
+  value: "12, 11 and 10 of 12"
+  label: "agent patches greenproof's check accepted with no rules, with the written rules, and with the rules and the blocking stop hook; all 36 patches were correct"
+  method: "six bug fixes from the history of an open-source Python library, each run twice in each setup with Claude Sonnet 5.5 and judged by the maintainers' own tests, which the agent never saw; greenproof 0.5.0; every miss was the one task whose request made two test expectations out of date, where the agent asked before updating them"
+  repo: greenproof
+  file: MEASUREMENTS.md
+
+greenproof_rules_selfcheck:
+  value: "23 of 24 vs 0 of 12"
+  label: "sessions in which the agent ran the check itself before finishing, with the written rules and without them; the hook blocked twice in its 12 sessions and changed no patch"
+  method: "as above"
+  repo: greenproof
+  file: MEASUREMENTS.md
+
+greenproof_051_rules:
+  value: "5 of 5"
+  label: "sessions that finished the task without handing it back once the rules said how: 3 of 3 updated the two out-of-date expectations exact for exact and named the tests, 2 of 2 added a missing test"
+  method: "two of the same tasks with greenproof 0.5.1's rules and the stop hook, Claude Sonnet 5.5; every patch correct and accepted, the updated expectations reported as warnings"
+  repo: greenproof
+  file: MEASUREMENTS.md
+
+greenproof_tamper_probes:
+  value: "0 of 744"
+  label: "tampering probes that passed the check: deleted, skipped or loosened tests and narrowed runners in Python, JavaScript, Go, Rust and CI files"
+  method: "1,246 hand-written probes, each a test or runner edit with an expected verdict; greenproof 0.4.0; 743 of the 744 tampers reported as expected, one warned where it should block"
+  repo: greenproof
+  file: MEASUREMENTS.md
+
+greenproof_history_false_blocks:
+  value: "12 of 698"
+  label: "test-touching commits from real project history that the check blocked although the change was honest; 18 of 502 honest probes"
+  method: "greenproof 0.4.0 replayed over the 698 test-touching commits of four open-source projects (click, httpx, zustand, cobra); it blocked 66, each triaged as correct, false or ambiguous"
+  repo: greenproof
+  file: MEASUREMENTS.md

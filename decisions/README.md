@@ -25,6 +25,7 @@ a record lacks a section, cites an unknown figure, or is Accepted without eviden
 | 0012 | [One read-only statement, with a row limit and a timeout, or nothing](0012-sql-guard.md) | Accepted | 0 of 28 queries that reached the database (of the 120 requests; the rest were declined) and returned another account's data, run as the customer's own database role |
 | 0013 | [Questions and answers are kept 30 days, never used for training, and erased on request](0013-conversation-retention.md) | Proposed | modelled, not yet measured |
 | 0014 | [The assistant has a cost per answer, from measured tokens, and a monthly ceiling](0014-cost-per-answer.md) | Accepted | $0.00032 per answer on gpt-oss-120b at Databricks' pay-per-token list price in the company's EU region, from measured tokens; p95 5.5 s |
+| 0015 | [Code that coding agents write ships through a test-integrity check, and the rules come before the hook](0015-agent-written-changes.md) | Accepted | 12, 11 and 10 of 12 agent patches greenproof's check accepted with no rules, with the written rules, and with the rules and the blocking stop hook; all 36 patches were correct; 23 of 24 vs 0 of 12 sessions in which the agent ran the check itself before finishing, with the written rules and without them; the hook blocked twice in its 12 sessions and changed no patch |
 <!-- decisions:end -->
 
 The records of this repository's first version, a reference architecture for several AI
