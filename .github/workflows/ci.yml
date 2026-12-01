@@ -72,6 +72,8 @@ jobs:
       - run: uv sync --locked --group lab
       - name: Build the mart
         run: psql -h localhost -p 55442 -U postgres -q -f lab/data.sql
+      - name: The retention and erasure drill, as published (pg_wal counts aside)
+        run: uv run python lab/retention.py --check
       - name: The question set is the published one
         run: uv run python lab/questions.py --check
       - name: The scoring helpers

@@ -17,7 +17,7 @@ be tested. "Lab" is what the measurement in [lab/](../lab) found for the recomme
 | A8 | Change safety | a prompt, model or definition changes | no release that lowers A1, A2 or A3 on the evaluation set | the evaluation set re-scored in CI from recorded responses |
 | A9 | Consistency with dashboards | a customer compares an answer with the BI tool | the same definition gives the same number | one semantic layer for both |
 | A10 | Transparency | a customer uses the assistant | told it is an AI system, shown the definition and period used | product design |
-| A11 | Data protection | a customer or a user asks to be erased | their questions and answers are deleted within 30 days | retention job; not yet built |
+| A11 | Data protection | a customer or a user asks to be erased | their questions and answers are deleted within 30 days | retention job and erasure drilled: 0 expired records left, 0 records holding the user's e-mail or name; mentions written another way expire at 30 days ([0013](../decisions/0013-conversation-retention.md)) |
 
 ## Ranking
 

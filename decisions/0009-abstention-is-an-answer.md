@@ -5,7 +5,8 @@
 - Deciders: VP Product, head of support; proposed by the architect
 - Evidence: aia_unanswerable, agent_relevance_rule, agent_relevance_prompt
 - Amended: 2026-11-29. A deterministic relevance rule was added after the answer, measured in
-  the governed-agent lab; see "Amendment" under Consequences
+  the governed-agent lab; see "Amendment" under Consequences. 2026-12-01: when the assistant
+  asks a clarifying question instead, designed and not yet measured; see the second amendment
 
 ## Context
 
@@ -66,6 +67,50 @@ passes it.
 - **Cost of the choice:** the rule catches only phrasings it knows. The frozen list matched
   2 of the 8 fresh questions about measures the data does not hold. Each widening is a new
   catalog version, measured on questions written after it was frozen.
+
+### Amendment (2026-12-01): ask, decline or hold (designed, not measured)
+
+Some questions the data can answer have more than one reading, and the readings give
+different numbers: "active users" by login or by event, "recently" with no period, "the
+export" when the account ran several. Declining those is wrong (A1), and so is answering one
+reading silently. The assistant has a third reply, a clarifying question. The rules run in
+this order, and the first that applies decides:
+
+1. **Decline** ("the data does not have this") when the model replies UNANSWERABLE or the
+   question matches a measure the data does not hold (the catalog above). No reply to a
+   clarifying question could change that, so none is asked.
+2. **Ask one clarifying question** when the question is answerable but names a metric with
+   two definitions in the semantic layer and nothing in it chooses one, gives no period where
+   the metric needs one, or refers to an object the account has several of. The question names
+   the readings ("By login or by event?"). The assistant asks once. If the reply still leaves it
+   open, it answers the reading the semantic layer marks as the default and says which reading
+   it used. Every metric with two definitions must mark one as the default, so this always ends
+   in an answer.
+3. **Hold for review** when an answer was produced but a rule after the answer flags it: the
+   relevance rule above, the SQL guard ([0012](0012-sql-guard.md)), or a number that does not
+   trace to a query. The customer sees that the answer is being checked. Support reviews the
+   held answer and releases it, corrects it, or declines it. Each correction becomes an
+   evaluation question, as "this is wrong" reports already do ([7. Operations](../docs/07-operations.md)).
+
+The clarifying exchange is part of the request's trace, so it is kept and erased like any
+other question ([0013](0013-conversation-retention.md)).
+
+**Release criteria.** A change that adds or removes a trigger for rule 2 ships through the
+paired gate ([0008](0008-release-gate.md)). The evaluation set gains ambiguous questions,
+each with a reference answer per reading. Two numbers are added to the gate:
+
+- **Wrong answers published on the ambiguous questions:** must not rise. This is the number
+  rule 2 exists to lower.
+- **Share of answerable, unambiguous questions that got a clarifying question:** at most 1 in
+  10. Above that the assistant is asking instead of answering, and A1 is being met by moving
+  the work onto the customer.
+
+**Owners.** The data lead owns the semantic layer's definitions and defaults, so the data lead
+decides what counts as ambiguous. The head of support owns the review queue and its turnaround.
+
+**Not measured yet.** The governed-agent lab's agent publishes or holds for review; it has no
+clarify path, so nothing above has a measured rate. The first measurement is the ambiguous set
+on recorded responses, scored per reading.
 
 ## Revisit when
 

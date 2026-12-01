@@ -13,6 +13,7 @@ runners that put them to models and score the answers.
 | [`run.py`](run.py) | accuracy with and without the semantic layer, and isolation with and without the database enforcing it, for Qwen3 8B (Ollama), Llama 3.3 70B and gpt-oss-120b (Databricks model serving) |
 | [`genie.py`](genie.py) | the same questions asked of a Databricks AI/BI Genie space with the semantic layer as instructions |
 | [`rewrite.py`](rewrite.py) | the tool's query rewrite onto per-account tables, run on every recorded query and compared with row-level security |
+| [`retention.py`](retention.py) | the 30-day retention job and an erasure drill on a synthetic trace store: rows deleted, mentions redacted in other users' records, and the erased values' bytes in the table files and write-ahead log; needs a fresh Postgres |
 
 ## Reproducing it
 
@@ -25,6 +26,7 @@ uv run python lab/run.py --replay --check         # re-score the recordings: no 
 uv run python lab/genie.py --replay --check
 uv run python lab/rewrite.py --check              # the tool's rewrite and lab/escapes.yml,
                                                    # on every recorded query
+uv run python lab/retention.py --check           # retention and erasure; fresh database only
 ```
 
 `--replay` alone re-scores the recordings and overwrites the published `results/*.json`;
