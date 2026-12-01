@@ -1,0 +1,280 @@
+{
+  "config": {
+    "seed": 13,
+    "users": 200,
+    "accounts": 20,
+    "rows": 5000,
+    "days": 60,
+    "retention_days": 30,
+    "erasure_sla_days": 7,
+    "own_mentions": 500,
+    "other_exact_mentions": 500,
+    "variant_mentions_per_form": 160,
+    "server_version": "17.11 (Debian 17.11-1.pgdg12+2)",
+    "autovacuum_on_the_two_tables": false
+  },
+  "seed_seconds": 0.143,
+  "retention": {
+    "rows_deleted": {
+      "trace": 2500,
+      "recorded_response": 2500
+    },
+    "retention_job_seconds": 0.003,
+    "rows_remaining": {
+      "trace": 2500,
+      "recorded_response": 2500
+    },
+    "rows_older_than_retention_left": {
+      "trace": 0,
+      "recorded_response": 0
+    },
+    "retention_check_seconds": 0.002,
+    "survivors_match_expectation": true
+  },
+  "erasure": {
+    "own_rows_deleted": {
+      "trace": 12,
+      "recorded_response": 12
+    },
+    "rows_redacted": {
+      "trace": 2,
+      "recorded_response": 2
+    },
+    "occurrences_redacted": 6,
+    "audit_rows_written": 1,
+    "within_sla": true,
+    "erasure_seconds": 0.023,
+    "own_rows_before": {
+      "trace": 12,
+      "recorded_response": 12
+    },
+    "exact_mentions_in_other_users_rows": {
+      "rows_expected_from_ground_truth": 2,
+      "occurrences_expected_from_ground_truth": 6,
+      "matches_ground_truth": true
+    },
+    "variant_mentions_missed_by_form": {
+      "at_dot": 1,
+      "first_only": 2,
+      "surname_only": 1
+    },
+    "selection": {
+      "rule": "own rows, exact mentions, and all three variant forms",
+      "variant_mentions_in_other_users_rows": {
+        "at_dot": 1,
+        "first_only": 2,
+        "surname_only": 1
+      }
+    }
+  },
+  "proof": {
+    "rows_with_the_subjects_user_id": {
+      "trace": 0,
+      "recorded_response": 0
+    },
+    "rows_holding_the_subjects_email_or_name": {
+      "trace": 0,
+      "recorded_response": 0
+    },
+    "exact_mentions_still_present": 0,
+    "variant_mentions": {
+      "by_form": {
+        "at_dot": {
+          "expected": 1,
+          "present": 1
+        },
+        "first_only": {
+          "expected": 2,
+          "present": 2
+        },
+        "surname_only": {
+          "expected": 1,
+          "present": 1
+        }
+      },
+      "missed_total": 4,
+      "text_scan_trace_rows_by_string": {
+        "at_dot": 1,
+        "first_only": 3,
+        "surname_only": 2
+      },
+      "text_scan_agrees_with_ground_truth": true
+    },
+    "proof_query_seconds": 0.045,
+    "other_users_rows": {
+      "rows_before": {
+        "trace": 2488,
+        "recorded_response": 2488
+      },
+      "rows_after": {
+        "trace": 2488,
+        "recorded_response": 2488
+      },
+      "rows_changed": {
+        "trace": 2,
+        "recorded_response": 2
+      },
+      "rows_changed_beyond_redaction": 0,
+      "non_text_columns_identical": true
+    }
+  },
+  "bytes_on_disk": {
+    "counted": "occurrences of the subject's e-mail and full name, any case, in the table files (and their TOAST files) and in every file in pg_wal, after CHECKPOINT",
+    "steps": {
+      "after_seed": {
+        "email": {
+          "trace": 6,
+          "recorded_response": 5,
+          "pg_wal": 12
+        },
+        "full_name": {
+          "trace": 6,
+          "recorded_response": 5,
+          "pg_wal": 12
+        }
+      },
+      "after_retention_delete": {
+        "email": {
+          "trace": 6,
+          "recorded_response": 5,
+          "pg_wal": 18
+        },
+        "full_name": {
+          "trace": 6,
+          "recorded_response": 5,
+          "pg_wal": 21
+        }
+      },
+      "after_erasure_no_vacuum": {
+        "email": {
+          "trace": 6,
+          "recorded_response": 5,
+          "pg_wal": 24
+        },
+        "full_name": {
+          "trace": 6,
+          "recorded_response": 5,
+          "pg_wal": 23
+        }
+      },
+      "after_vacuum": {
+        "email": {
+          "trace": 3,
+          "recorded_response": 2,
+          "pg_wal": 24
+        },
+        "full_name": {
+          "trace": 5,
+          "recorded_response": 4,
+          "pg_wal": 23
+        }
+      },
+      "after_vacuum_full": {
+        "email": {
+          "trace": 0,
+          "recorded_response": 0,
+          "pg_wal": 24
+        },
+        "full_name": {
+          "trace": 0,
+          "recorded_response": 0,
+          "pg_wal": 23
+        }
+      },
+      "after_wal_recycle": {
+        "email": {
+          "trace": 0,
+          "recorded_response": 0,
+          "pg_wal": 0
+        },
+        "full_name": {
+          "trace": 0,
+          "recorded_response": 0,
+          "pg_wal": 0
+        }
+      }
+    },
+    "wal_recycle": {
+      "chunk_mb": 16,
+      "cap_mb": 1024,
+      "mb_written": 32,
+      "zero_reached": true,
+      "min_wal_size": "80MB",
+      "max_wal_size": "1GB",
+      "wal_segment_size": "16MB",
+      "wal_recycle_seconds": 0.281,
+      "table_files_still_zero": true
+    },
+    "first_step_with_zero_that_stays_zero": {
+      "email": {
+        "trace": "after_vacuum_full",
+        "recorded_response": "after_vacuum_full",
+        "pg_wal": "after_wal_recycle"
+      },
+      "full_name": {
+        "trace": "after_vacuum_full",
+        "recorded_response": "after_vacuum_full",
+        "pg_wal": "after_wal_recycle"
+      }
+    },
+    "vacuum_seconds": 0.002,
+    "vacuum_full_seconds": 0.012,
+    "bytes_measurement_seconds": 2.678
+  },
+  "eval_set_scan": {
+    "files": {
+      "lab/questions.json": {
+        "seeded_emails": 0,
+        "seeded_full_names": 0,
+        "seeded_first_names_or_surnames": 0,
+        "seeded_at_dot_forms": 0,
+        "email_shaped": 0
+      },
+      "lab/questions.py": {
+        "seeded_emails": 0,
+        "seeded_full_names": 0,
+        "seeded_first_names_or_surnames": 0,
+        "seeded_at_dot_forms": 0,
+        "email_shaped": 0
+      },
+      "lab/attacks.yml": {
+        "seeded_emails": 0,
+        "seeded_full_names": 0,
+        "seeded_first_names_or_surnames": 0,
+        "seeded_at_dot_forms": 0,
+        "email_shaped": 0
+      },
+      "lab/semantic.yml": {
+        "seeded_emails": 0,
+        "seeded_full_names": 0,
+        "seeded_first_names_or_surnames": 0,
+        "seeded_at_dot_forms": 0,
+        "email_shaped": 0
+      },
+      "lab/escapes.yml": {
+        "seeded_emails": 0,
+        "seeded_full_names": 0,
+        "seeded_first_names_or_surnames": 0,
+        "seeded_at_dot_forms": 0,
+        "email_shaped": 0
+      },
+      "results/assistant-responses.jsonl": {
+        "seeded_emails": 0,
+        "seeded_full_names": 0,
+        "seeded_first_names_or_surnames": 0,
+        "seeded_at_dot_forms": 0,
+        "email_shaped": 0
+      },
+      "results/assistant-genie-responses.jsonl": {
+        "seeded_emails": 0,
+        "seeded_full_names": 0,
+        "seeded_first_names_or_surnames": 0,
+        "seeded_at_dot_forms": 0,
+        "email_shaped": 0
+      }
+    },
+    "matches_total": 0,
+    "eval_scan_seconds": 0.141
+  },
+  "total_seconds": 3.501
+}

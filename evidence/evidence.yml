@@ -64,6 +64,34 @@ aia_replay:
   repo: ai-platform-architecture
   file: results/assistant-responses.jsonl
 
+aia_retention:
+  value: "0 of 2,500"
+  label: "traces and recorded responses older than 30 days left after the retention job"
+  method: "5,000 synthetic traces, each with its recorded response, spread evenly over 60 days for 200 users in 20 accounts, in Postgres 17 tables modelling the trace store; one DELETE per table in one transaction removed the 2,500 older than 30 days; re-run in CI on a fresh database"
+  repo: ai-platform-architecture
+  file: results/retention.json
+
+aia_erasure:
+  value: "0"
+  label: "traces or recorded responses holding an erased user's e-mail or name, or keyed to them, after erasure"
+  method: "the user's own 12 traces and 12 recorded responses deleted; the 6 mentions of their e-mail or name in 2 other users' traces and responses replaced with [erased], matched case-insensitively on address and word boundaries, those rows otherwise unchanged; one audit row with no identifier; scored against the seed's ground truth"
+  repo: ai-platform-architecture
+  file: results/retention.json
+
+aia_erasure_variants:
+  value: "4 of 4"
+  label: "mentions of an erased user written another way that erasure by e-mail and name did not find"
+  method: "as above; the mentions were the address spelled out with 'at' and 'dot' (1), the first name alone (2) and the surname alone (1); each still expires with its row inside 30 days"
+  repo: ai-platform-architecture
+  file: results/retention.json
+
+aia_erasure_bytes:
+  value: "6 → 6 → 3 → 0"
+  label: "copies of an erased user's e-mail in the trace table's file: before the erasure, after its DELETE and UPDATE, after VACUUM, and after VACUUM FULL"
+  method: "bytes counted in the table's data files after CHECKPOINT, autovacuum off on the trace tables; the recorded responses' file went 5 → 5 → 2 → 0. The write-ahead log still held the address after VACUUM FULL and lost it only after 32 MB of unrelated writes recycled its segments (min_wal_size 80 MB, 16 MB segments)"
+  repo: ai-platform-architecture
+  file: results/retention.json
+
 evalproof_noise_gate:
   value: "p = 0.39"
   label: "for a 4.8-point judge drop the gate declined to fail"

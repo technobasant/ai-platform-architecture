@@ -51,5 +51,10 @@ or raise the ceiling; check the prompt has not grown.
 
 ### Erasure
 
-Delete the user's questions and answers from traces and recorded responses; the platform's
-erasure covers the marts.
+The erasure job, drilled in [`lab/retention.py`](../lab/retention.py), deletes the user's own
+traces and recorded responses, replaces their e-mail and name with `[erased]` in other users' records, and writes
+an audit row with no identifier. Then rewrite the partitions it touched, so the deleted values
+leave the files, and run the proof query: no record keyed to the user, none holding their
+e-mail or name. Done within 7 days ([0013](../decisions/0013-conversation-retention.md)). A
+request naming something the identity table does not hold (a nickname, another spelling) needs
+a person to search for it. The platform's erasure covers the marts.
