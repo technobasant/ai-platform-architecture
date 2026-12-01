@@ -28,6 +28,10 @@ it, and what has been tested. "Not tested" means designed and not yet exercised.
   deleted; deleted earlier for an erasure request
   ([0013](../decisions/0013-conversation-retention.md)).
 - **Training:** no customer question or answer is used to train or tune a model.
+- **One field, end to end:** a user's e-mail address is followed from the product database
+  through the platform to the assistant's answer and its traces, with every copy, who reads it,
+  how it is erased, what was measured and the risk left, in
+  [the data platform architecture](https://github.com/technobasant/data-platform-architecture/blob/main/docs/15-one-field-end-to-end.md).
 
 ## Regulation and frameworks
 
