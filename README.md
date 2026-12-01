@@ -52,6 +52,13 @@ per-request value, the tool scopes each query itself by rewriting it onto
 per-account tables: on every recorded query it returned exactly what row-level security did
 ([0011](decisions/0011-identity-on-the-platform.md)).
 
+**On Snowflake.** The data platform has since chosen Snowflake, which does not serve
+gpt-oss-120b. The proposed re-decision ([0016](decisions/0016-on-snowflake-cortex.md)) moves
+the model to Llama 3.3 70B through Cortex inside the EU, at $0.00087 an answer by list price
+on measured tokens (about $52 a month at launch), with Cortex Analyst for staff. Accuracy on
+Cortex is not measured yet: it is a condition of accepting 0016 before the pilot, and if it
+fails the model stays on Databricks' serving.
+
 ## Contents
 
 | | Document | What it answers |
@@ -63,7 +70,7 @@ per-account tables: on every recorded query it returned exactly what row-level s
 | 5 | [Evaluation](docs/05-evaluation.md) | the evaluation set, scoring, the gate, after release |
 | 6 | [Security and compliance](docs/06-security-and-compliance.md) | OWASP Top 10 for LLM applications, data protection, EU AI Act, GDPR, NIST AI RMF |
 | 7 | [Operations](docs/07-operations.md) | what is watched; runbooks for a leak, a wrong answer, a model change, an outage |
-| | [Decisions](decisions) | 14 decision records with options, drivers and evidence |
+| | [Decisions](decisions) | 16 decision records with options, drivers and evidence |
 | | [Risks](docs/risks.md), [principles](docs/principles.md) | the register; the rules across decisions |
 | | [lab/](lab) | the mart, the questions, the attacks, the runners, and how to reproduce every number |
 
@@ -87,6 +94,7 @@ per-account tables: on every recorded query it returned exactly what row-level s
 | 0013 | [Questions and answers are kept 30 days, never used for training, and erased on request](decisions/0013-conversation-retention.md) | Accepted | 0 of 2,500 traces and recorded responses older than 30 days left after the retention job; 0 traces or recorded responses holding an erased user's e-mail or name, or keyed to them, after erasure |
 | 0014 | [The assistant has a cost per answer, from measured tokens, and a monthly ceiling](decisions/0014-cost-per-answer.md) | Accepted | $0.00032 per answer on gpt-oss-120b at Databricks' pay-per-token list price in the company's EU region, from measured tokens; p95 5.5 s |
 | 0015 | [Code that coding agents write ships through a test-integrity check, and the rules come before the hook](decisions/0015-agent-written-changes.md) | Accepted | 12, 11 and 10 of 12 agent patches greenproof's check accepted with no rules, with the written rules, and with the rules and the blocking stop hook; all 36 patches were correct; 23 of 24 vs 0 of 12 sessions in which the agent ran the check itself before finishing, with the written rules and without them; the hook blocked twice in its 12 sessions and changed no patch |
+| 0016 | [On Snowflake: Llama 3.3 70B through Cortex inside the EU, Cortex Analyst for staff, accuracy measured before launch](decisions/0016-on-snowflake-cortex.md) | Proposed | $0.00087 per answer on Llama 3.3 70B through Snowflake Cortex's REST API with EU routing, at list price, from tokens measured on the same model on Databricks' serving; accuracy on Cortex not measured; 55 → 70 of 70 customers' questions answered correctly by Llama 3.3 70B, from the table definitions alone and with the semantic layer |
 <!-- decisions:end -->
 
 Every figure, with its method and source file, is in [EVIDENCE.md](EVIDENCE.md).

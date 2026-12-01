@@ -2,7 +2,7 @@
 # and AWS on-demand GPU instances in us-east-1. Each was read on the vendor's own page on
 # the date below; `quote` is what the page said. Prices change, and two of these are
 # already scheduled to: see the notes.
-retrieved: "2026-10-18 (Databricks: 2026-10-19, AWS EU (Ireland), the company's region)"
+retrieved: "2026-10-18 (Databricks: 2026-10-19, AWS EU (Ireland), the company's region; Snowflake: 2026-12-01, the Service Consumption Table effective 2026-11-20)"
 
 models:
   claude-opus-5-5:
@@ -76,6 +76,20 @@ models:
     source: https://www.databricks.com/product/pricing/foundation-model-serving
     quote: "GPT-OSS-120B … 2.143 DBU per 1M input tokens … 8.571 DBU per 1M output tokens"
     note: "at $0.078 per DBU in AWS EU (Ireland), as above; a reasoning model, so its output includes reasoning tokens"
+  cortex-llama3-3-70b:
+    provider: Snowflake Cortex (REST API, regional routing)
+    input: 0.792
+    output: 0.792
+    source: https://www.snowflake.com/legal-files/CreditConsumptionTable.pdf
+    quote: "Table 6(c): Snowflake AI Features Table, Cortex Inference … llama3.3-70b 0.36 0.36; Table 2(b): AI Credit Pricing … Regional $2.20"
+    note: "0.36 AI Credits per million tokens at $2.20 an AI Credit with regional routing (CORTEX_ENABLED_CROSS_REGION set to AWS_EU or DISABLED); AI Credits cost the same in every edition and region. Through SQL (AI_COMPLETE, Table 6(a)) the rate is 0.432 and the query keeps a warehouse awake. Not served natively in AWS EU (Ireland) or (Frankfurt); inside the EU only through AWS_EU cross-region inference (https://docs.snowflake.com/en/user-guide/snowflake-cortex/model-availability)"
+  cortex-claude-sonnet-5:
+    provider: Snowflake Cortex (REST API, regional routing)
+    input: 2.20
+    output: 11.00
+    source: https://www.snowflake.com/legal-files/CreditConsumptionTable.pdf
+    quote: "Table 6(b): Snowflake AI Features Table, Cortex Inference with Prompt Caching … claude-sonnet-5 1.00 5.00 1.25 0.10"
+    note: "1.00 and 5.00 AI Credits per million input and output tokens at $2.20 with regional routing, as above; inside the EU through AWS_EU cross-region inference. Priced at gpt-oss-120b's measured tokens, like the other models not run in the lab"
 
 gpus:
   g6-xlarge:

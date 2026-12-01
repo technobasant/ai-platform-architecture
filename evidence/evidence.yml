@@ -57,6 +57,13 @@ aia_cost_per_answer:
   repo: ai-platform-architecture
   file: results/assistant.json
 
+aia_cortex_cost_per_answer:
+  value: "$0.00087"
+  label: "per answer on Llama 3.3 70B through Snowflake Cortex's REST API with EU routing, at list price, from tokens measured on the same model on Databricks' serving; accuracy on Cortex not measured"
+  method: "mean 1,044 input and 52 output tokens over the 90 questions with the semantic layer; 0.36 AI Credits per million tokens (Service Consumption Table 6(c), effective 2026-11-20) at $2.20 an AI Credit with regional routing (Table 2(b))"
+  repo: ai-platform-architecture
+  file: results/cost.json
+
 aia_replay:
   value: "660"
   label: "recorded model responses re-scored in CI against a fresh mart, with no model called"

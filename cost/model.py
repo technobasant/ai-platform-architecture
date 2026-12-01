@@ -39,19 +39,23 @@ def call_cost(model: dict, input_tokens: float, output_tokens: float) -> float:
     return (input_tokens * model["input"] + output_tokens * model["output"]) / MTOK
 
 
-def answer_cost(model: dict, feature: dict) -> float:
-    per_call = call_cost(model, feature["input_tokens_per_call"], feature["output_tokens_per_call"])
+def answer_cost(model: dict, feature: dict, name: str = "") -> float:
+    tokens = feature.get("measured_tokens", {}).get(name)
+    if tokens:
+        per_call = call_cost(model, tokens["input"], tokens["output"])
+    else:
+        per_call = call_cost(model, feature["input_tokens_per_call"], feature["output_tokens_per_call"])
     return per_call * feature["calls_per_answer"]
 
 
 def run() -> dict:
     prices, workloads = load()
     models, features = prices["models"], workloads["features"]
-    per_answer = {f: {m: round(answer_cost(models[m], features[f]), 6) for m in models} for f in features}
+    per_answer = {f: {m: round(answer_cost(models[m], features[f], m), 6) for m in models} for f in features}
     monthly = {
         f: {
             m: {
-                tier: round(answer_cost(models[m], spec) * n, 2)
+                tier: round(answer_cost(models[m], spec, m) * n, 2)
                 for tier, n in spec["answers_per_month"].items()
             }
             for m in models
@@ -63,7 +67,7 @@ def run() -> dict:
         gpu: {
             "usd_per_hour": g["usd_per_hour"],
             "requests_per_hour": {
-                m: round(g["usd_per_hour"] / answer_cost(models[m], feature)) for m in models
+                m: round(g["usd_per_hour"] / answer_cost(models[m], feature, m)) for m in models
             },
         }
         for gpu, g in prices["gpus"].items()

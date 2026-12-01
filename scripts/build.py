@@ -99,6 +99,8 @@ def evidence_page(adrs: list[dict], evidence: dict) -> str:
 MODEL_ORDER = [
     "databricks-gpt-oss-120b",
     "databricks-llama-3-3-70b",
+    "cortex-llama3-3-70b",
+    "cortex-claude-sonnet-5",
     "claude-opus-5-5",
     "claude-sonnet-5",
     "claude-haiku-4-5",

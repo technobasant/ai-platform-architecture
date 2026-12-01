@@ -5,6 +5,9 @@
 - Deciders: CTO, VP Product, data lead; proposed by the architect
 - Evidence: aia_genie_accuracy, aia_genie_precedence, aia_semantic_llama
 
+On Snowflake, the data platform's choice, this is decided again in
+[0016](0016-on-snowflake-cortex.md) (Proposed); this record stands until 0016 is accepted.
+
 ## Context
 
 Databricks AI/BI Genie (and Snowflake Cortex Analyst) answer questions over governed tables

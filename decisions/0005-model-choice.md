@@ -5,6 +5,9 @@
 - Deciders: data lead, CFO; proposed by the architect
 - Evidence: aia_unanswerable, aia_cost_per_answer, aia_semantic_qwen
 
+On Snowflake, the data platform's choice, this is decided again in
+[0016](0016-on-snowflake-cortex.md) (Proposed); this record stands until 0016 is accepted.
+
 ## Context
 
 With the semantic layer, two hosted open-weight models answered every answerable question.

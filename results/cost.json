@@ -1,5 +1,5 @@
 {
-  "prices_retrieved": "2026-10-18 (Databricks: 2026-10-19, AWS EU (Ireland), the company's region)",
+  "prices_retrieved": "2026-10-18 (Databricks: 2026-10-19, AWS EU (Ireland), the company's region; Snowflake: 2026-12-01, the Service Consumption Table effective 2026-11-20)",
   "per_answer": {
     "usage_assistant": {
       "claude-opus-5-5": 0.008336,
@@ -11,8 +11,10 @@
       "gemini-3-1-pro-preview": 0.004564,
       "gemini-3-8-flash": 0.001563,
       "gemini-3-5-flash-lite": 0.000823,
-      "databricks-llama-3-3-70b": 0.00094,
-      "databricks-gpt-oss-120b": 0.000315
+      "databricks-llama-3-3-70b": 0.000669,
+      "databricks-gpt-oss-120b": 0.000315,
+      "cortex-llama3-3-70b": 0.000868,
+      "cortex-claude-sonnet-5": 0.004585
     }
   },
   "monthly": {
@@ -63,14 +65,24 @@
         "month_36": 493.92
       },
       "databricks-llama-3-3-70b": {
-        "launch": 56.43,
-        "month_12": 141.07,
-        "month_36": 564.29
+        "launch": 40.12,
+        "month_12": 100.29,
+        "month_36": 401.15
       },
       "databricks-gpt-oss-120b": {
         "launch": 18.91,
         "month_12": 47.29,
         "month_36": 189.14
+      },
+      "cortex-llama3-3-70b": {
+        "launch": 52.08,
+        "month_12": 130.2,
+        "month_36": 520.82
+      },
+      "cortex-claude-sonnet-5": {
+        "launch": 275.09,
+        "month_12": 687.72,
+        "month_36": 2750.88
       }
     }
   },
@@ -96,8 +108,10 @@
         "gemini-3-1-pro-preview": 176,
         "gemini-3-8-flash": 515,
         "gemini-3-5-flash-lite": 978,
-        "databricks-llama-3-3-70b": 856,
-        "databricks-gpt-oss-120b": 2553
+        "databricks-llama-3-3-70b": 1204,
+        "databricks-gpt-oss-120b": 2553,
+        "cortex-llama3-3-70b": 927,
+        "cortex-claude-sonnet-5": 176
       }
     },
     "g6e-xlarge": {
@@ -112,8 +126,10 @@
         "gemini-3-1-pro-preview": 408,
         "gemini-3-8-flash": 1191,
         "gemini-3-5-flash-lite": 2261,
-        "databricks-llama-3-3-70b": 1979,
-        "databricks-gpt-oss-120b": 5903
+        "databricks-llama-3-3-70b": 2783,
+        "databricks-gpt-oss-120b": 5903,
+        "cortex-llama3-3-70b": 2144,
+        "cortex-claude-sonnet-5": 406
       }
     },
     "p5-48xlarge": {
@@ -128,8 +144,10 @@
         "gemini-3-1-pro-preview": 12060,
         "gemini-3-8-flash": 35214,
         "gemini-3-5-flash-lite": 66861,
-        "databricks-llama-3-3-70b": 58524,
-        "databricks-gpt-oss-120b": 174599
+        "databricks-llama-3-3-70b": 82323,
+        "databricks-gpt-oss-120b": 174599,
+        "cortex-llama3-3-70b": 63408,
+        "cortex-claude-sonnet-5": 12005
       }
     }
   }

@@ -8,6 +8,11 @@ features:
     input_tokens_per_call: 1094   # measured: system prompt, schema, semantic layer, question
     output_tokens_per_call: 198   # measured: includes the reasoning model's reasoning tokens
     answers_per_month: {launch: 60000, month_12: 150000, month_36: 600000}
+    # Models the lab ran are priced at their own measured tokens (results/assistant.json,
+    # with the semantic layer); every other model at gpt-oss-120b's above.
+    measured_tokens:
+      databricks-llama-3-3-70b: {input: 1044, output: 52}
+      cortex-llama3-3-70b: {input: 1044, output: 52}   # measured on Databricks' serving of the same model
 
 # The feature whose per-answer price sets the self-hosting break-even.
 break_even_feature: usage_assistant

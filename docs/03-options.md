@@ -87,7 +87,7 @@ leaked through the prompt, and for all 436 queries written for ordinary question
 | | Accuracy | Isolation for customers | Latency | Effort |
 |---|---|---|---|---|
 | A. Fixed question templates, no model | exact, for the templates only | ✔ | ✔ | ◐ every question a template |
-| B. The platform's assistant (Genie, Cortex Analyst) | 69 of 70 with the semantic layer | ◐ workspace identities; customers are not workspace users | ✘ 14.5 s median | ✔ |
+| B. The platform's assistant (Genie, Cortex Analyst) | Genie 69 of 70 with the semantic layer; Cortex Analyst not measured | ◐ workspace identities; customers are not workspace users | ✘ 14.5 s median | ✔ |
 | C. **The company's service: hosted open-weight model, semantic layer, query tool scoped by a mechanism the model cannot influence** | 70 of 70 | ✔ by the identity and the rewrite | ✔ 2.9 s median | ◐ a small service |
 | D. The same with a self-hosted model | 64 of 70 at 8B | ✔ | ◐ | ✘ GPUs to run |
 | E. Retrieval over documents | not suited to numbers | ◐ | ✔ | ◐ |
@@ -99,18 +99,21 @@ A as the fallback for the most-asked questions if every model is down.
 
 ## Cost
 
-Per answer and per month, from the tokens measured with gpt-oss-120b (1,094 in, 198 out,
-reasoning included) priced at each model's list price. Llama 3.3 70B writes fewer tokens:
-measured, its answers cost $0.00060, not the $0.00084 the table gives it at gpt-oss's
-token counts.
+Per answer and per month at each model's list price. Llama 3.3 70B is priced at its own
+measured tokens (1,044 in, 52 out), on Databricks and on Snowflake Cortex alike; every other
+model at the tokens measured with gpt-oss-120b (1,094 in, 198 out, reasoning included). The
+Cortex rows are list prices only: no model was run on Cortex
+([0016](../decisions/0016-on-snowflake-cortex.md)).
 
 <!-- cost:start -->
-List prices retrieved 2026-10-18 (Databricks: 2026-10-19, AWS EU (Ireland), the company's region) ([`cost/prices.yml`](../cost/prices.yml)); tokens per answer measured in the lab, question volumes from the brief ([`cost/workloads.yml`](../cost/workloads.yml)).
+List prices retrieved 2026-10-18 (Databricks: 2026-10-19, AWS EU (Ireland), the company's region; Snowflake: 2026-12-01, the Service Consumption Table effective 2026-11-20) ([`cost/prices.yml`](../cost/prices.yml)); tokens per answer measured in the lab, question volumes from the brief ([`cost/workloads.yml`](../cost/workloads.yml)).
 
 | Model | Per answer | launch: 60,000/month | month 12: 150,000/month | month 36: 600,000/month |
 |---|---:|---:|---:|---:|
 | databricks-gpt-oss-120b | $0.00032 | $19 | $47 | $189 |
-| databricks-llama-3-3-70b | $0.00094 | $56 | $141 | $564 |
+| databricks-llama-3-3-70b | $0.00067 | $40 | $100 | $401 |
+| cortex-llama3-3-70b | $0.00087 | $52 | $130 | $521 |
+| cortex-claude-sonnet-5 | $0.00458 | $275 | $688 | $2,751 |
 | claude-opus-5-5 | $0.00834 | $500 | $1,250 | $5,002 |
 | claude-sonnet-5 | $0.00417 | $250 | $625 | $2,501 |
 | claude-haiku-4-5 | $0.00208 | $125 | $313 | $1,250 |
@@ -126,7 +129,9 @@ List prices retrieved 2026-10-18 (Databricks: 2026-10-19, AWS EU (Ireland), the 
 | Model replaced | g6-xlarge ($0.8048/h) | g6e-xlarge ($1.861/h) | p5-48xlarge ($55.04/h) |
 |---|---:|---:|---:|
 | databricks-gpt-oss-120b | 2,553 | 5,903 | 174,599 |
-| databricks-llama-3-3-70b | 856 | 1,979 | 58,524 |
+| databricks-llama-3-3-70b | 1,204 | 2,783 | 82,323 |
+| cortex-llama3-3-70b | 927 | 2,144 | 63,408 |
+| cortex-claude-sonnet-5 | 176 | 406 | 12,005 |
 | claude-opus-5-5 | 97 | 223 | 6,603 |
 | claude-sonnet-5 | 193 | 446 | 13,205 |
 | claude-haiku-4-5 | 386 | 893 | 26,411 |

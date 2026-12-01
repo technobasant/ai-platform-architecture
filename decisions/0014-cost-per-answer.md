@@ -5,6 +5,9 @@
 - Deciders: CFO, VP Product; proposed by the architect
 - Evidence: aia_cost_per_answer
 
+On Snowflake, the data platform's choice, this is decided again in
+[0016](0016-on-snowflake-cortex.md) (Proposed); this record stands until 0016 is accepted.
+
 ## Context
 
 The assistant is offered on every plan, including free. Its cost is tokens times price, per
