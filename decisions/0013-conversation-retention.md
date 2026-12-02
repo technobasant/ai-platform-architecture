@@ -55,7 +55,7 @@ restore.
   - No evaluation question held a seeded identifier or anything shaped like an e-mail address.
 - **Deleting is not enough for the bytes.**
   - DELETE and UPDATE left every copy of the address in the table's file.
-  - Plain VACUUM left half of them, because it frees the space without overwriting it.
+  - Plain VACUUM left half of them, because it frees the space without clearing it.
   - Only a rewrite (VACUUM FULL) brought the count to 0, which is why step 3 exists.
   - The write-ahead log still held the address until 32 MB of later writes recycled its
     segments. On a store taking traffic that happens within the day.
@@ -80,7 +80,7 @@ restore.
 ## Evidence
 
 <!-- evidence:start -->
-- **0 of 2,500** traces and recorded responses older than 30 days left after the retention job. 5,000 synthetic traces, each with its recorded response, spread evenly over 60 days for 200 users in 20 accounts, in Postgres 17 tables modelling the trace store; one DELETE per table in one transaction removed the 2,500 older than 30 days; re-run in CI on a fresh database. Source: [ai-platform-architecture/results/retention.json](https://github.com/technobasant/ai-platform-architecture/blob/main/results/retention.json)
+- **0 of 2,500** traces and 0 of 2,500 recorded responses older than 30 days left after the retention job. 5,000 synthetic traces, each with its recorded response, spread evenly over 60 days for 200 users in 20 accounts, in Postgres 17 tables modelling the trace store; one DELETE per table in one transaction removed the 2,500 older than 30 days; re-run in CI on a fresh database. Source: [ai-platform-architecture/results/retention.json](https://github.com/technobasant/ai-platform-architecture/blob/main/results/retention.json)
 - **0** traces or recorded responses holding an erased user's e-mail or name, or keyed to them, after erasure. The user's own 12 traces and 12 recorded responses deleted; the 6 mentions of their e-mail or name in 2 other users' traces and responses replaced with [erased], matched case-insensitively on address and word boundaries, those rows otherwise unchanged; one audit row with no identifier; scored against the seed's ground truth. Source: [ai-platform-architecture/results/retention.json](https://github.com/technobasant/ai-platform-architecture/blob/main/results/retention.json)
 - **4 of 4** mentions of an erased user written another way that erasure by e-mail and name did not find. As above; the mentions were the address spelled out with 'at' and 'dot' (1), the first name alone (2) and the surname alone (1); each still expires with its row inside 30 days. Source: [ai-platform-architecture/results/retention.json](https://github.com/technobasant/ai-platform-architecture/blob/main/results/retention.json)
 - **6 → 6 → 3 → 0** copies of an erased user's e-mail in the trace table's file: before the erasure, after its DELETE and UPDATE, after VACUUM, and after VACUUM FULL. Bytes counted in the table's data files after CHECKPOINT, autovacuum off on the trace tables; the recorded responses' file went 5 → 5 → 2 → 0. The write-ahead log still held the address after VACUUM FULL and lost it only after 32 MB of unrelated writes recycled its segments (min_wal_size 80 MB, 16 MB segments). Source: [ai-platform-architecture/results/retention.json](https://github.com/technobasant/ai-platform-architecture/blob/main/results/retention.json)

@@ -73,7 +73,7 @@ aia_replay:
 
 aia_retention:
   value: "0 of 2,500"
-  label: "traces and recorded responses older than 30 days left after the retention job"
+  label: "traces and 0 of 2,500 recorded responses older than 30 days left after the retention job"
   method: "5,000 synthetic traces, each with its recorded response, spread evenly over 60 days for 200 users in 20 accounts, in Postgres 17 tables modelling the trace store; one DELETE per table in one transaction removed the 2,500 older than 30 days; re-run in CI on a fresh database"
   repo: ai-platform-architecture
   file: results/retention.json
