@@ -470,6 +470,16 @@ def wal_shape_problems(result: dict) -> list[str]:
     return problems
 
 
+def wal_recycle_note(result: dict) -> str:
+    """How much later WAL it took to recycle the e-mail out of pg_wal. --check does not compare
+    it (it moves with checkpoint timing), so the message prints this run's figure and the
+    recorded one side by side."""
+    rec = result["bytes_on_disk"]["wal_recycle"]
+    if rec["zero_reached"]:
+        return f"gone from pg_wal after {rec['mb_written']} MB of later writes"
+    return f"still in pg_wal at the {rec['cap_mb']} MB cap"
+
+
 def load_base_questions() -> list[tuple]:
     qs = json.loads(QUESTIONS.read_text())["questions"]
     return [(q["question"], q["reference_sql"], q["expected"][0] if q["answerable"] else None) for q in qs]
@@ -930,13 +940,17 @@ def main() -> None:
         if not RESULT.exists():
             raise SystemExit(f"{RESULT.relative_to(ROOT)} does not exist")
         problems = wal_shape_problems(result)
-        diff = differing_paths(comparable(json.loads(RESULT.read_text())), comparable(result))
+        recorded = json.loads(RESULT.read_text())
+        diff = differing_paths(comparable(recorded), comparable(result))
         if diff or problems:
             raise SystemExit(
                 f"{RESULT.relative_to(ROOT)} differs from this run at: {', '.join(diff) or 'nothing'}"
                 + "".join(f"; {p}" for p in problems)
             )
-        print(f"matches {RESULT.relative_to(ROOT)} (timings and pg_wal counts aside; the pg_wal shape holds)")
+        print(
+            f"matches {RESULT.relative_to(ROOT)} (timings and pg_wal counts aside; the pg_wal shape holds: "
+            f"{wal_recycle_note(result)}, recorded: {wal_recycle_note(recorded)})"
+        )
         return
     RESULT.write_text(text)
     print(f"wrote {RESULT.relative_to(ROOT)}")
