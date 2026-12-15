@@ -1,0 +1,23 @@
+{
+ "date": "2026-12-15",
+ "split": "fresh5/test, 40 questions sampled with a fixed seed (serve/loadtest.py)",
+ "llama_cpp": "build 12977, commit 1579b0254, Metal",
+ "llama_server_flags": "--jinja --reasoning off -ngl 99 -fa on",
+ "host": "Apple silicon, 24 GB unified memory, other applications open",
+ "stack": "deploy/compose.yaml (Trino 484 with access control, sql-guard, prometheus)",
+ "lab_commit": "323daa3 plus the uncommitted guard P6 mode",
+ "concurrency": [
+  1,
+  4,
+  8
+ ],
+ "requests_per_level": 40,
+ "model": "v6 fine-tune, Q4_K_M GGUF",
+ "gguf_sha256": "25ac582d8bfa2b8fff9acb9e1619cfb70caf9f64f2a2a75988a8d64031bfb81e",
+ "configs": {
+  "np1": "-c 8192 -np 1",
+  "np4": "-c 32768 -np 4 (8,192 tokens per slot)"
+ },
+ "guard": "SQLGUARD_PIPELINE=p6, TOP_K=5, MAX_REPAIRS=3, LLM_MAX_TOKENS=1024",
+ "also": "smoke.json (2 questions), canary_once.json (n=20, seed 0), guard_metrics.txt, prometheus_rules.json"
+}

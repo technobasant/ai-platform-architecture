@@ -1,0 +1,18 @@
+{
+  "catalogs": [
+    {"user": "sql_guard", "catalog": "(tpch|tpcds)", "allow": "read-only"}
+  ],
+  "schemas": [
+    {"user": "sql_guard", "catalog": "(tpch|tpcds)", "schema": "tiny", "owner": false}
+  ],
+  "tables": [
+    {"user": "sql_guard", "catalog": "(tpch|tpcds)", "schema": "tiny", "privileges": ["SELECT"]}
+  ],
+  "queries": [
+    {"user": "sql_guard", "allow": ["execute"]}
+  ],
+  "system_session_properties": [
+    {"user": "sql_guard", "property": "query_max_run_time", "allow": true}
+  ],
+  "catalog_session_properties": []
+}

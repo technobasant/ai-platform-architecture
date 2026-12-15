@@ -1,0 +1,7 @@
+# before start 2026-12-05T18:26:47Z
+vm.swapusage: total = 30720.00M  used = 29495.44M  free = 1224.56M  (encrypted)
+hw.memsize: 25769803776
+Pageins: 1006817371 
+Pageouts: 2571950 
+System-wide memory free percentage: 51%
+docker_vm_mem_bytes=12526571520 cpus=8

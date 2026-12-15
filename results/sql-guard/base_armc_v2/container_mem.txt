@@ -1,0 +1,2 @@
+slm-serve-trino 2.603GiB / 4GiB
+slm-serve-guard 237.9MiB / 512MiB

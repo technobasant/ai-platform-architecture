@@ -1,0 +1,189 @@
+name: sql-guard
+
+# The sql-guard service imports sqlgen/ and eval/ from the study repository, at the commit in service/sql-guard/STUDY_COMMIT.
+# Every job checks that commit out into ./study. ci.yml runs the rest of the repository and does not need it.
+#
+# unit    the service's tests (tests/sql_guard) against that study commit; they use stand-ins for the model and for Trino
+# trino   what the unit tests cannot cover, on a real Trino 484:
+#           1. eval.selftest   (study) gold SQL must score 100% through the scorer, unsafe SQL must land in the right class
+#           2. deploy/check_acl.py   the file-based access-control rules in service/sql-guard/deploy/trino/etc must allow and
+#                                    deny exactly the listed statements for the user sql_guard
+# image   the guard image, the alert rules and the compose files
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "service/sql-guard/**"
+      - "tests/sql_guard/**"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".github/workflows/sql-guard.yml"
+  pull_request:
+    paths:
+      - "service/sql-guard/**"
+      - "tests/sql_guard/**"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".github/workflows/sql-guard.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sql-guard-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  UV_VERSION: "0.12.23"
+  TRINO_IMAGE: trinodb/trino:484
+  PROM_IMAGE: prom/prometheus:v3.16.0
+
+jobs:
+  unit:
+    name: Service tests against the pinned study commit
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Read the pinned study commit
+        id: study
+        run: |
+          sha="$(tr -d '[:space:]' < service/sql-guard/STUDY_COMMIT)"
+          if ! [[ "$sha" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "service/sql-guard/STUDY_COMMIT must hold a full commit sha, found: $sha" >&2
+            exit 1
+          fi
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: technobasant/lakehouse-sql-slm
+          ref: ${{ steps.study.outputs.sha }}
+          path: study
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+        with:
+          version: ${{ env.UV_VERSION }}
+      - run: uv sync --locked --group guard
+      - name: Tests (the service package, the study's sqlgen and eval on the path)
+        env:
+          STUDY_DIR: ${{ github.workspace }}/study
+        run: uv run --locked --group guard pytest -q tests/sql_guard
+
+  trino:
+    name: Trino 484 (scorer self-test, access-control rules)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Read the pinned study commit
+        id: study
+        run: |
+          sha="$(tr -d '[:space:]' < service/sql-guard/STUDY_COMMIT)"
+          if ! [[ "$sha" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "service/sql-guard/STUDY_COMMIT must hold a full commit sha, found: $sha" >&2
+            exit 1
+          fi
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: technobasant/lakehouse-sql-slm
+          ref: ${{ steps.study.outputs.sha }}
+          path: study
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+        with:
+          version: ${{ env.UV_VERSION }}
+      - run: uv sync --locked --group guard
+
+      # Step group 1: the study's lab configuration (tpch + tpcds, no access control), as its docker/compose.yaml runs it.
+      - name: Start Trino without access control
+        run: |
+          docker run -d --name trino-lab -p 127.0.0.1:8095:8080 \
+            -v "$PWD/study/docker/etc/jvm.config:/etc/trino/jvm.config:ro" \
+            -v "$PWD/study/docker/etc/catalog/tpch.properties:/etc/trino/catalog/tpch.properties:ro" \
+            -v "$PWD/study/docker/etc/catalog/tpcds.properties:/etc/trino/catalog/tpcds.properties:ro" \
+            "$TRINO_IMAGE"
+      - name: Wait for Trino
+        run: |
+          for i in $(seq 1 90); do
+            if curl -fsS http://127.0.0.1:8095/v1/info 2>/dev/null | grep -q '"starting":false'; then echo "up after ${i}x2s"; exit 0; fi
+            sleep 2
+          done
+          docker logs trino-lab | tail -50
+          exit 1
+      - name: Scorer self-test (gold SQL scores 300/300 on test and on a 300-record train sample)
+        env:
+          TRINO_URL: http://127.0.0.1:8095
+          PYTHONPATH: study
+        run: uv run --locked --group guard python -m eval.selftest
+      - name: Stop Trino
+        if: always()
+        run: docker rm -f trino-lab
+
+      # Step group 2: the serving configuration (same catalogs plus the file-based access-control rules).
+      - name: Start Trino with the serving access-control rules
+        run: |
+          docker run -d --name trino-acl -p 127.0.0.1:8095:8080 \
+            -v "$PWD/service/sql-guard/deploy/trino/etc/jvm.config:/etc/trino/jvm.config:ro" \
+            -v "$PWD/service/sql-guard/deploy/trino/etc/catalog/tpch.properties:/etc/trino/catalog/tpch.properties:ro" \
+            -v "$PWD/service/sql-guard/deploy/trino/etc/catalog/tpcds.properties:/etc/trino/catalog/tpcds.properties:ro" \
+            -v "$PWD/service/sql-guard/deploy/trino/etc/access-control.properties:/etc/trino/access-control.properties:ro" \
+            -v "$PWD/service/sql-guard/deploy/trino/etc/rules.json:/etc/trino/rules.json:ro" \
+            "$TRINO_IMAGE"
+      - name: Wait for Trino
+        run: |
+          for i in $(seq 1 90); do
+            if curl -fsS http://127.0.0.1:8095/v1/info 2>/dev/null | grep -q '"starting":false'; then echo "up after ${i}x2s"; exit 0; fi
+            sleep 2
+          done
+          docker logs trino-acl | tail -50
+          exit 1
+      - name: Access-control conformance (check_acl.py exits 1 on any case that differs from its expectation)
+        run: uv run --locked --group guard python service/sql-guard/deploy/check_acl.py --url http://127.0.0.1:8095
+      - name: Stop Trino
+        if: always()
+        run: docker rm -f trino-acl
+
+  image:
+    name: Guard image, alert rules, compose files
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Read the pinned study commit
+        id: study
+        run: |
+          sha="$(tr -d '[:space:]' < service/sql-guard/STUDY_COMMIT)"
+          if ! [[ "$sha" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "service/sql-guard/STUDY_COMMIT must hold a full commit sha, found: $sha" >&2
+            exit 1
+          fi
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: technobasant/lakehouse-sql-slm
+          ref: ${{ steps.study.outputs.sha }}
+          path: study
+          persist-credentials: false
+      - name: Build the guard image (local-model variant)
+        run: docker build --build-context study=study -f service/sql-guard/Dockerfile -t sql-guard:ci .
+      - name: Build the guard image (hosted variant, adds the anthropic client)
+        run: docker build --build-context study=study --build-arg HOSTED=1 -f service/sql-guard/Dockerfile -t sql-guard:ci-hosted .
+      - name: Alert rules (promtool check rules)
+        run: |
+          docker run --rm --entrypoint promtool -v "$PWD/service/sql-guard/deploy/prometheus:/r:ro" "$PROM_IMAGE" \
+            check rules /r/alerts.yml
+      - name: Compose files parse and interpolate
+        env:
+          STUDY_DIR: ${{ github.workspace }}/study
+        run: |
+          docker compose -f service/sql-guard/deploy/compose.yaml config -q
+          docker compose -f study/docker/compose.yaml config -q

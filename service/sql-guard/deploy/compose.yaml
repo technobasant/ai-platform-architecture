@@ -1,0 +1,148 @@
+# Serving stack: Trino with read-only access control, the sql-guard API, Prometheus, Grafana and the canary.
+# Run from the repository root. STUDY_DIR is the checkout of the study at the commit in service/sql-guard/STUDY_COMMIT (absolute
+# path): the guard image copies the study's sqlgen/ and eval/ packages and data files from it, and the canary reads its gold file.
+#   export STUDY_DIR=/path/to/lakehouse-sql-slm
+# llama-server is NOT in this file: Docker on macOS has no Metal, so it runs natively on the host
+# (default port 8097) and the guard reaches it as host.docker.internal:8097.
+#
+#   llama-server -m <model.gguf> --alias qwen3.5-4b --jinja --reasoning off -ngl 99 -fa on -c 8192 -np 1 \
+#     --host 127.0.0.1 --port 8097
+#   -c is split evenly across -np slots. Arm C prompts reach about 5,000 tokens, so keep 8192 per slot
+#   (-np 4 needs -c 32768); with 4096 per slot, 4 of 40 v2 test requests failed as model_error.
+#   docker compose -f service/sql-guard/deploy/compose.yaml up -d --build                              # zero-shot prompt (fine-tuned model)
+#   SQLGUARD_PROMPT_MODE=few_rules docker compose -f service/sql-guard/deploy/compose.yaml up -d --build  # arm C prompt (base model)
+#
+# Fine-tuned v6 with the P6 pipeline (3 retrieved examples + up to 3 repair turns), llama-server as above with --alias qwen3.5-4b-v6:
+#   SQLGUARD_PIPELINE=p6 SQLGUARD_LLM_MAX_TOKENS=1024 SQLGUARD_MODEL_NAME=qwen3.5-4b-v6 \
+#   SQLGUARD_MODEL_SHA256=$(shasum -a 256 <model.gguf> | cut -d' ' -f1) \
+#     docker compose -f service/sql-guard/deploy/compose.yaml up -d --build
+#   1024 output tokens is what the study's P6 runs used (MAX_TOKENS in eval/run_baseline.py of the study). SQLGUARD_MAX_REPAIRS (default 3) and
+#   SQLGUARD_RETRIEVAL_FILE (default data/v3/train.jsonl) are the other p6 settings. p6 needs the tokenizer mount below.
+# Hosted model instead of llama-server (the studied one is claude-haiku-5-5, effort high). The key stays in the environment:
+#   SQLGUARD_HOSTED=1 SQLGUARD_BACKEND=anthropic SQLGUARD_MODEL_NAME=claude-haiku-5-5 SQLGUARD_EFFORT=high \
+#   SQLGUARD_PIPELINE=p6 ANTHROPIC_API_KEY=... docker compose -f service/sql-guard/deploy/compose.yaml up -d --build
+#   (SQLGUARD_HOSTED=1 puts the anthropic SDK in the image; max_tokens defaults to 16000 because it includes thinking tokens)
+# Identity and abuse controls (off by default): SQLGUARD_TOKENS_FILE_HOST=<file of "<principal> <sha256 of token>" lines>,
+#   SQLGUARD_RATE_PER_MIN=<requests per minute per principal>. With a tokens file, put the canary's token in SQLGUARD_CANARY_TOKEN.
+# Monitoring: Prometheus loads service/sql-guard/deploy/prometheus/alerts.yml (runbook: docs/sql-guard/runbook.md); Grafana shows the sql-guard dashboard
+#   at http://127.0.0.1:3095 (anonymous read-only; admin password from GRAFANA_ADMIN_PASSWORD, default admin, local use only);
+#   the canary sends 20 fixed gold questions every 5 minutes and exposes its metrics on 9099.
+#   docker compose -f service/sql-guard/deploy/compose.yaml down          # no named volumes, so nothing else to remove
+#
+# Ports (all bound to 127.0.0.1): Trino 8095, sql-guard 8098, Prometheus 9095, Grafana 3095, canary metrics 9099.
+name: slm-serve
+services:
+  trino:
+    image: trinodb/trino:484
+    container_name: slm-serve-trino
+    ports:
+      - "127.0.0.1:8095:8080"
+    mem_limit: 4g
+    volumes:
+      - ./trino/etc/jvm.config:/etc/trino/jvm.config:ro
+      - ./trino/etc/catalog/tpch.properties:/etc/trino/catalog/tpch.properties:ro
+      - ./trino/etc/catalog/tpcds.properties:/etc/trino/catalog/tpcds.properties:ro
+      - ./trino/etc/access-control.properties:/etc/trino/access-control.properties:ro
+      - ./trino/etc/rules.json:/etc/trino/rules.json:ro
+    healthcheck:
+      test: ["CMD", "/usr/lib/trino/bin/health-check"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+
+  sql-guard:
+    build:
+      context: ../../..
+      dockerfile: service/sql-guard/Dockerfile
+      additional_contexts:
+        study: ${STUDY_DIR:?set STUDY_DIR to the study checkout}
+      args:
+        HOSTED: ${SQLGUARD_HOSTED:-0}
+    container_name: slm-serve-guard
+    ports:
+      - "127.0.0.1:8098:8098"
+    mem_limit: 512m
+    environment:
+      SQLGUARD_MODEL_URL: http://host.docker.internal:8097
+      SQLGUARD_TRINO_URL: http://trino:8080
+      SQLGUARD_TRINO_USER: sql_guard
+      SQLGUARD_TOP_K: "5"
+      SQLGUARD_EXEC_TIMEOUT_S: "30"
+      # zero = the fine-tuned model's prompt; few_rules = arm C (3 shots + Trino rules) for the base model
+      SQLGUARD_PROMPT_MODE: ${SQLGUARD_PROMPT_MODE:-zero}
+      SQLGUARD_MODEL_NAME: ${SQLGUARD_MODEL_NAME:-qwen3.5-4b}
+      SQLGUARD_BACKEND: ${SQLGUARD_BACKEND:-llama}
+      SQLGUARD_EFFORT: ${SQLGUARD_EFFORT:-high}
+      SQLGUARD_PIPELINE: ${SQLGUARD_PIPELINE:-single}
+      SQLGUARD_MAX_REPAIRS: ${SQLGUARD_MAX_REPAIRS:-3}
+      SQLGUARD_MODEL_SHA256: ${SQLGUARD_MODEL_SHA256:-}
+      SQLGUARD_RATE_PER_MIN: ${SQLGUARD_RATE_PER_MIN:-0}
+      SQLGUARD_TOKENS_FILE: ${SQLGUARD_TOKENS_FILE_HOST:+/run/secrets/sqlguard-tokens}
+      SQLGUARD_LLM_MAX_TOKENS:        # passed through when set in the shell; unset gives 512 (llama) or 16000 (anthropic)
+      ANTHROPIC_API_KEY:              # passed through from the shell, never written here
+      SLM_TOKENIZER: /models/tokenizer.json
+    volumes:
+      # used by few_rules only (token cap on the shots); override the host path with SLM_TOKENIZER_HOST
+      - ${SLM_TOKENIZER_HOST:-${HOME}/models/mlx/mlx-community/Qwen3.5-4B-MLX-4bit/tokenizer.json}:/models/tokenizer.json:ro
+      - ${SQLGUARD_TOKENS_FILE_HOST:-/dev/null}:/run/secrets/sqlguard-tokens:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      trino:
+        condition: service_healthy
+
+  prometheus:
+    image: prom/prometheus:v3.16.0
+    container_name: slm-serve-prometheus
+    ports:
+      - "127.0.0.1:9095:9090"
+    mem_limit: 512m
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.retention.time=2d
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./prometheus/alerts.yml:/etc/prometheus/alerts.yml:ro
+    depends_on:
+      - sql-guard
+
+  canary:
+    build:
+      context: ../../..
+      dockerfile: service/sql-guard/Dockerfile
+      additional_contexts:
+        study: ${STUDY_DIR:?set STUDY_DIR to the study checkout}
+    container_name: slm-serve-canary
+    command: ["python", "-m", "sql_guard.canary", "--url", "http://sql-guard:8098", "--gold", "data/fresh5/test.jsonl",
+              "--n", "20", "--seed", "0", "--interval", "300", "--port", "9099", "--bind", "0.0.0.0"]
+    ports:
+      - "127.0.0.1:9099:9099"
+    mem_limit: 256m
+    environment:
+      SQLGUARD_CANARY_TOKEN:          # only when the guard requires a bearer token
+    volumes:
+      - ${STUDY_DIR:?set STUDY_DIR to the study checkout}/data/fresh5/test.jsonl:/app/data/fresh5/test.jsonl:ro
+    healthcheck:
+      disable: true                   # the image's health check is the guard's
+    depends_on:
+      - sql-guard
+
+  grafana:
+    image: grafana/grafana:12.2.0
+    container_name: slm-serve-grafana
+    ports:
+      - "127.0.0.1:3095:3000"
+    mem_limit: 512m
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+    volumes:
+      - ./grafana/provisioning/datasources/prometheus.yml:/etc/grafana/provisioning/datasources/prometheus.yml:ro
+      - ./grafana/provisioning/dashboards/sql-guard.yml:/etc/grafana/provisioning/dashboards/sql-guard.yml:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+    depends_on:
+      - prometheus

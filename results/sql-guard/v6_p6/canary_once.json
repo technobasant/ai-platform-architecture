@@ -1,0 +1,71 @@
+{
+  "url": "http://127.0.0.1:8098",
+  "gold": "data/fresh5/test.jsonl",
+  "seed": 0,
+  "n": 20,
+  "valid_ratio": 0.8,
+  "correct_ratio": 0.45,
+  "outcomes": {
+    "ok": 16,
+    "rejected:parse_error": 1,
+    "trino_error": 3
+  },
+  "wrong": [
+    {
+      "id": "dm_h01_004",
+      "outcome": "rejected:parse_error",
+      "error": "parse_error"
+    },
+    {
+      "id": "dm_e02_009",
+      "outcome": "ok",
+      "error": null
+    },
+    {
+      "id": "hm_h01_011",
+      "outcome": "trino_error",
+      "error": "COLUMN_NOT_FOUND"
+    },
+    {
+      "id": "dm_m01_003",
+      "outcome": "ok",
+      "error": null
+    },
+    {
+      "id": "dm_h01_007",
+      "outcome": "ok",
+      "error": null
+    },
+    {
+      "id": "dm_h02_013",
+      "outcome": "trino_error",
+      "error": "SUBQUERY_MULTIPLE_ROWS"
+    },
+    {
+      "id": "dm_m01_001",
+      "outcome": "ok",
+      "error": null
+    },
+    {
+      "id": "dm_m02_024",
+      "outcome": "trino_error",
+      "error": "FUNCTION_NOT_FOUND"
+    },
+    {
+      "id": "hm_e02_003",
+      "outcome": "ok",
+      "error": null
+    },
+    {
+      "id": "hm_e02_013",
+      "outcome": "ok",
+      "error": null
+    },
+    {
+      "id": "hm_h01_019",
+      "outcome": "ok",
+      "error": null
+    }
+  ],
+  "duration_s": 228.641
+}

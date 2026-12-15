@@ -1,0 +1,1 @@
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{"__name__":"sqlguard_model_info","backend":"llama","instance":"sql-guard:8098","job":"sql-guard","model":"qwen3.5-4b-v6","model_sha256":"25ac582d8bfa2b8fff9acb9e1619cfb70caf9f64f2a2a75988a8d64031bfb81e","pipeline":"p6","prompt_mode":"retrieved3"},"value":[1797303440.970,"1"]}]}}

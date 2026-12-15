@@ -1,0 +1,21 @@
+{
+ "date": "2026-12-15",
+ "split": "fresh5/test, 40 questions sampled with a fixed seed (serve/loadtest.py)",
+ "llama_cpp": "build 12977, commit 1579b0254, Metal",
+ "llama_server_flags": "--jinja --reasoning off -ngl 99 -fa on",
+ "host": "Apple silicon, 24 GB unified memory, other applications open",
+ "stack": "deploy/compose.yaml (Trino 484 with access control, sql-guard, prometheus)",
+ "lab_commit": "323daa3 plus the uncommitted guard P6 mode",
+ "concurrency": [
+  1,
+  4,
+  8
+ ],
+ "requests_per_level": 40,
+ "model": "base Qwen3.5-4B, Q4_K_M GGUF (unsloth)",
+ "gguf_sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+ "configs": {
+  "np1": "-c 8192 -np 1"
+ },
+ "guard": "SQLGUARD_PIPELINE=single, PROMPT_MODE=few_rules (arm C), TOP_K=5, one retry"
+}

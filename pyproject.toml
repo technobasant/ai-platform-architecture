@@ -11,9 +11,23 @@ dependencies = ["pyyaml>=6", "httpx>=0.28"]
 [dependency-groups]
 dev = ["pytest>=8", "ruff>=0.14"]
 lab = ["psycopg[binary]==3.3.6", "sqlglot==30.23.0"]
+# The SQL guard service (service/sql-guard) and its tests. Pins as in the study that produced the recorded results.
+guard = [
+    "fastapi==0.165.2",
+    "starlette==1.10.0",
+    "pydantic==2.14.4",
+    "prometheus_client==0.26.0",
+    "uvicorn==0.55.0",
+    "sqlglot==30.37.0",
+    "tokenizers==0.23.3",
+    "requests==2.34.2",
+    "httpx==0.29.0",
+]
 
 [tool.uv]
 package = false
+# lab pins sqlglot 30.23.0 (the lab's recorded run) and guard pins 30.37.0 (the study's): never install both.
+conflicts = [[{ group = "lab" }, { group = "guard" }]]
 exclude-newer = "3 days"
 
 [tool.ruff]
@@ -22,6 +36,11 @@ line-length = 110
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+# The service and its tests were written to a 130-column comment width; ruff format sets the code, comments keep theirs.
+"service/**" = ["E501"]
+"tests/sql_guard/**" = ["E501"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

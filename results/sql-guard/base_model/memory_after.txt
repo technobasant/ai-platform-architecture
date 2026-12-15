@@ -1,0 +1,9 @@
+# after load tests 2026-12-05T18:46:26Z
+vm.swapusage: total = 36864.00M  used = 35807.69M  free = 1056.31M  (encrypted)
+Pageins: 1007586745 
+Pageouts: 2572807 
+System-wide memory free percentage: 27%
+slm-serve-prometheus 38.54MiB / 512MiB
+slm-serve-guard 53.71MiB / 512MiB
+slm-serve-trino 2.169GiB / 4GiB
+bench-searxng 143.4MiB / 11.67GiB

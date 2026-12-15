@@ -1,0 +1,18 @@
+{
+ "targets": [
+  [
+   "http://sql-guard:8098/metrics",
+   "up"
+  ]
+ ],
+ "requests_total_by_outcome": {
+  "ok": "71",
+  "model_error": "0",
+  "trino_error": "173",
+  "timeout": "0",
+  "internal_error": "0",
+  "rejected:not_select": "3",
+  "rejected:system_access": "2",
+  "rejected:parse_error": "6"
+ }
+}

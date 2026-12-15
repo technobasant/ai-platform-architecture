@@ -1,0 +1,1375 @@
+{
+ "summary": {
+  "label": "np4",
+  "concurrency": 4,
+  "requests": 40,
+  "wall_s": 85.61662158300169,
+  "throughput_rps": 0.46719900015234417,
+  "outcomes": {
+   "ok": 11,
+   "trino_error": 28,
+   "rejected:parse_error": 1
+  },
+  "ok": 11,
+  "correct": 7,
+  "exec_accuracy": 0.175,
+  "exec_accuracy_of_ok": 0.6363636363636364,
+  "retrieval_recall": 0.875,
+  "e2e_ms": {
+   "n": 40,
+   "p50": 7130.225750035606,
+   "p95": 14575.668808043694,
+   "p99": 24472.082767362,
+   "mean": 8271.4017010323,
+   "max": 29369.21562498901
+  },
+  "stages_ms": {
+   "retrieve": {
+    "n": 40,
+    "p50": 0.13,
+    "p95": 0.2614999999999999,
+    "p99": 0.2961,
+    "mean": 0.148,
+    "max": 0.3
+   },
+   "generate": {
+    "n": 40,
+    "p50": 7111.73,
+    "p95": 14551.057499999994,
+    "p99": 24455.895399999994,
+    "mean": 8179.9397500000005,
+    "max": 29358.64
+   },
+   "validate": {
+    "n": 40,
+    "p50": 2.395,
+    "p95": 5.67,
+    "p99": 6.951899999999999,
+    "mean": 2.74775,
+    "max": 7.65
+   },
+   "explain": {
+    "n": 39,
+    "p50": 15.63,
+    "p95": 68.87400000000002,
+    "p99": 88.44779999999997,
+    "mean": 25.441538461538464,
+    "max": 92.7
+   },
+   "execute": {
+    "n": 11,
+    "p50": 93.98,
+    "p95": 483.86,
+    "p99": 488.356,
+    "mean": 218.49454545454546,
+    "max": 489.48
+   }
+  },
+  "completion_tokens": {
+   "n": 40,
+   "p50": 127.0,
+   "p95": 256.1499999999999,
+   "p99": 420.7399999999999,
+   "mean": 139.875,
+   "max": 512
+  },
+  "llama": {
+   "total_slots": 4,
+   "n_ctx": 4096,
+   "model": "~/models/gguf/unsloth/Qwen3.5-4B-GGUF/Qwen3.5-4B-Q4_K_M.gguf",
+   "build": "b12774-171527522"
+  }
+ },
+ "requests": [
+  {
+   "id": "d_e04_003",
+   "schema": "tpcds",
+   "difficulty": "easy",
+   "e2e_ms": 4119.124916964211,
+   "http": 200,
+   "outcome": "ok",
+   "stages_ms": {
+    "retrieve": 0.1,
+    "generate": 3573.79,
+    "validate": 2.88,
+    "explain": 46.08,
+    "execute": 489.48,
+    "total": 4112.44
+   },
+   "tokens": {
+    "prompt": 1481,
+    "completion": 41
+   },
+   "tables": [
+    "store_sales",
+    "catalog_sales",
+    "web_sales",
+    "store_returns",
+    "catalog_returns"
+   ],
+   "sql": "SELECT AVG(ss_net_profit) AS avg_net_profit, SUM(ss_net_paid) AS total_net_paid FROM store_sales WHERE ss_quantity BETWEEN 5 AND 7 LIMIT 10000",
+   "row_count": 1,
+   "truncated": false,
+   "retrieval_hit": true,
+   "error": null,
+   "correct": true
+  },
+  {
+   "id": "d_e04_013",
+   "schema": "tpcds",
+   "difficulty": "easy",
+   "e2e_ms": 3160.3915829909965,
+   "http": 200,
+   "outcome": "ok",
+   "stages_ms": {
+    "retrieve": 0.14,
+    "generate": 2714.65,
+    "validate": 2.07,
+    "explain": 35.88,
+    "execute": 404.55,
+    "total": 3157.47
+   },
+   "tokens": {
+    "prompt": 1494,
+    "completion": 48
+   },
+   "tables": [
+    "store_sales",
+    "catalog_sales",
+    "web_sales",
+    "store_returns",
+    "store"
+   ],
+   "sql": "SELECT AVG(ss_net_profit) AS mean_ss_net_profit, SUM(ss_net_paid) AS summed_ss_net_paid FROM store_sales WHERE ss_quantity >= 28 AND ss_quantity <= 37 LIMIT 10000",
+   "row_count": 1,
+   "truncated": false,
+   "retrieval_hit": true,
+   "error": null,
+   "correct": true
+  },
+  {
+   "id": "d_e09_009",
+   "schema": "tpcds",
+   "difficulty": "easy",
+   "e2e_ms": 5532.6911250595,
+   "http": 200,
+   "outcome": "ok",
+   "stages_ms": {
+    "retrieve": 0.08,
+    "generate": 5455.21,
+    "validate": 1.78,
+    "explain": 37.8,
+    "execute": 30.64,
+    "total": 5525.68
+   },
+   "tokens": {
+    "prompt": 1050,
+    "completion": 67
+   },
+   "tables": [
+    "household_demographics",
+    "income_band",
+    "web_returns",
+    "catalog_returns",
+    "catalog_sales"
+   ],
+   "sql": "SELECT hd_buy_potential, COUNT(*) AS household_count FROM household_demographics WHERE hd_dep_count >= 0 AND hd_vehicle_count >= 1 AND hd_income_band_sk BETWEEN 1 AND 8 GROUP BY hd_buy_potential ORDER BY hd_buy_potential LIMIT 10000",
+   "row_count": 6,
+   "truncated": false,
+   "retrieval_hit": true,
+   "error": null,
+   "correct": true
+  },
+  {
+   "id": "d_e09_021",
+   "schema": "tpcds",
+   "difficulty": "easy",
+   "e2e_ms": 4925.86216609925,
+   "http": 200,
+   "outcome": "ok",
+   "stages_ms": {
+    "retrieve": 0.09,
+    "generate": 4855.3,
+    "validate": 1.53,
+    "explain": 32.55,
+    "execute": 33.9,
+    "total": 4923.55
+   },
+   "tokens": {
+    "prompt": 1050,
+    "completion": 67
+   },
+   "tables": [
+    "household_demographics",
+    "income_band",
+    "web_returns",
+    "catalog_returns",
+    "catalog_sales"
+   ],
+   "sql": "SELECT hd_buy_potential, COUNT(*) AS household_count FROM household_demographics WHERE hd_dep_count >= 0 AND hd_vehicle_count >= 3 AND hd_income_band_sk BETWEEN 1 AND 7 GROUP BY hd_buy_potential ORDER BY hd_buy_potential LIMIT 10000",
+   "row_count": 6,
+   "truncated": false,
+   "retrieval_hit": true,
+   "error": null,
+   "correct": true
+  },
+  {
+   "id": "d_h04_004",
+   "schema": "tpcds",
+   "difficulty": "hard",
+   "e2e_ms": 13474.48762494605,
+   "http": 422,
+   "outcome": "trino_error",
+   "stages_ms": {
+    "retrieve": 0.12,
+    "generate": 13448.58,
+    "validate": 2.89,
+    "explain": 15.23,
+    "total": 13467.07
+   },
+   "tokens": {
+    "prompt": 1500,
+    "completion": 213
+   },
+   "tables": [
+    "store_sales",
+    "item",
+    "catalog_sales",
+    "date_dim",
+    "web_sales"
+   ],
+   "sql": "SELECT \n    i.i_item_id,\n    i.i_product_name,\n    SUM(ss_ext_sales_price) AS item_sales\nFROM \n    store_sales ss\nJOIN \n    item i ON ss.ss_item_sk = i.i_item_sk\nJOIN \n    date_dim d ON ss.ss_sold_date_sk = d.d_date_sk\nWHERE \n    d.d_year = 1999\n    AND i.i_category = 'Music'\nGROUP BY \n    i.i_item_id, i.i_product_name\nHAVING \n    SUM(ss_ext_sales_price) > (\n        SELECT AVG(sum_sales)\n        FROM (\n            SELECT SUM(ss_ext_sales_price) AS sum_sales\n            FROM store_sales ss2\n            JOIN date_dim d2 ON ss2.ss_sold_date_sk = d2.d_date_sk\n            WHERE d2.d_year = 1999\n        ) AS yearly_totals\n    )\nORDER BY \n    item_sales DESC, i.i_item_sk\nLIMIT 3",
+   "row_count": 0,
+   "truncated": false,
+   "retrieval_hit": true,
+   "error": "EXPRESSION_NOT_AGGREGATE",
+   "correct": false
+  },
+  {
+   "id": "d_h04_007",
+   "schema": "tpcds",
+   "difficulty": "hard",
+   "e2e_ms": 11964.158084010705,
+   "http": 422,
+   "outcome": "trino_error",
+   "stages_ms": {
+    "retrieve": 0.19,
+    "generate": 11938.4,
+    "validate": 2.34,
+    "explain": 19.76,
+    "total": 11960.84
+   },
+   "tokens": {
+    "prompt": 1498,
+    "completion": 214
+   },
+   "tables": [
+    "store_sales",
+    "item",
+    "catalog_sales",
+    "date_dim",
+    "web_sales"
+   ],
+   "sql": "SELECT \n    i.i_item_id,\n    i.i_product_name,\n    SUM(ss_ext_sales_price) AS item_sales\nFROM \n    store_sales ss\nJOIN \n    item i ON ss.ss_item_sk = i.i_item_sk\nJOIN \n    date_dim d ON ss.ss_sold_date_sk = d.d_date_sk\nWHERE \n    d.d_year = 2002\n    AND i.i_category = 'Children'\nGROUP BY \n    i.i_item_id, i.i_product_name\nHAVING \n    SUM(ss_ext_sales_price) > 2 * (\n        SELECT AVG(sum_sales)\n        FROM (\n            SELECT SUM(ss_ext_sales_price) AS sum_sales\n            FROM store_sales\n            JOIN date_dim d2 ON store_sales.ss_sold_date_sk = d2.d_date_sk\n            WHERE d2.d_year = 2002\n        ) AS yearly_totals\n    )\nORDER BY \n    item_sales DESC, i.i_item_sk\nLIMIT 8",
+   "row_count": 0,
+   "truncated": false,
+   "retrieval_hit": true,
+   "error": "EXPRESSION_NOT_AGGREGATE",
+   "correct": false
+  },
+  {
+   "id": "d_h04_013",
+   "schema": "tpcds",
+   "difficulty": "hard",
+   "e2e_ms": 13411.116958013736,
+   "http": 422,
+   "outcome": "trino_error",
+   "stages_ms": {
+    "retrieve": 0.29,
+    "generate": 13388.91,
+    "validate": 3.57,
+    "explain": 15.01,
+    "total": 13408.19
+   },
+   "tokens": {
+    "prompt": 1503,
+    "completion": 231
+   },
+   "tables": [
+    "store_sales",
+    "item",
+    "catalog_sales",
+    "date_dim",
+    "web_sales"
+   ],
+   "sql": "SELECT \n    i.i_item_id, \n    i.i_product_name, \n    SUM(ss_ext_sales_price) AS item_sales\nFROM \n    store_sales ss\nJOIN \n    item i ON ss.ss_item_sk = i.i_item_sk\nJOIN \n    date_dim d ON ss.ss_sold_date_sk = d.d_date_sk\nWHERE \n    d.d_year = 2000 \n    AND i.i_category = 'Jewelry'\nGROUP BY \n    i.i_item_id, i.i_product_name\nHAVING \n    SUM(ss_ext_sales_price) > 1.8 * (\n        SELECT AVG(sum_sales)\n        FROM (\n            SELECT SUM(ss_ext_sales_price) AS sum_sales\n            FROM store_sales ss2\n            JOIN date_dim d2 ON ss2.ss_sold_date_sk = d2.d_date_sk\n            WHERE d2.d_year = 2000\n            GROUP BY ss2.ss_item_sk\n        ) AS yearly_item_totals\n    )\nORDER BY \n    item_sales DESC, i.i_item_sk\nLIMIT 10",
+   "row_count": 0,
+   "truncated": false,
+   "retrieval_hit": true,
+   "error": "EXPRESSION_NOT_AGGREGATE",
+   "correct": false
+  },
+  {
+   "id": "d_h04_018",
+   "schema": "tpcds",
+   "difficulty": "hard",
+   "e2e_ms": 14457.942708046176,
+   "http": 422,
+   "outcome": "trino_error",
+   "stages_ms": {
+    "retrieve": 0.17,
+    "generate": 14433.35,
+    "validate": 4.86,
+    "explain": 15.92,
+    "total": 14454.62
+   },
+   "tokens": {
+    "prompt": 1502,
+    "completion": 255
+   },
+   "tables": [
+    "store_sales",
+    "item",
+    "catalog_sales",
+    "date_dim",
+    "web_sales"
+   ],
+   "sql": "SELECT i.i_item_id, i.i_product_name, SUM(ss_ext_sales_price) AS sales FROM item AS i JOIN store_sales AS ss ON i.i_item_sk = ss.ss_item_sk JOIN date_dim AS d ON DATE(ss.ss_sold_date) = d.d_date WHERE i.i_class = 'men' AND d.d_year = 1998 GROUP BY i.i_item_id, i.i_product_name HAVING SUM(ss_ext_sales_price) > (SELECT AVG(ss_item_sales) * 1.7 FROM (SELECT ss_item_sales FROM (SELECT ss.ss_item_sk, SUM(ss_ext_sales_price) AS ss_item_sales FROM store_sales AS ss JOIN date_dim AS d ON DATE(ss.ss_sold_date) = d.d_date WHERE d.d_year = 1998 GROUP BY ss.ss_item_sk) AS ss_item_totals) AS ss_avg_totals) ORDER BY sales DESC, i.i_item_id ASC LIMIT 10000",
+   "row_count": 0,
+   "truncated": false,
+   "retrieval_hit": true,
+   "error": "COLUMN_NOT_FOUND",
+   "correct": false
+  },
+  {
+   "id": "d_h06_003",
+   "schema": "tpcds",
+   "difficulty": "hard",
+   "e2e_ms": 6225.377041962929,
+   "http": 422,
+   "outcome": "trino_error",
+   "stages_ms": {
+    "retrieve": 0.22,
+    "generate": 6205.08,
+    "validate": 1.8,
+    "explain": 14.63,
+    "total": 6221.98
+   },
+   "tokens": {
+    "prompt": 1356,
+    "completion": 108
+   },
+   "tables": [
+    "web_sales",
+    "store_sales",
+    "catalog_sales",
+    "store_returns",
+    "web_page"
+   ],
+   "sql": "SELECT DISTINCT cs_bill_customer_sk\nFROM catalog_sales cs\nJOIN web_sales ws ON cs.cs_bill_customer_sk = ws.ws_bill_customer_sk\nWHERE EXTRACT(YEAR FROM cs.cs_sold_date_sk) = 1999\n  AND EXTRACT(YEAR FROM ws.ws_sold_date_sk) = 1999\n  AND cs.cs_net_paid > 0\n  AND ws.ws_net_paid > 250\nORDER BY cs_bill_customer_sk\nLIMIT 15",
+   "row_count": 0,
+   "truncated": false,
+   "retrieval_hit": false,
+   "error": "TYPE_MISMATCH",
+   "correct": false
+  },
+  {
+   "id": "d_h06_004",
+   "schema": "tpcds",
+   "difficulty": "hard",
+   "e2e_ms": 16812.464707996696,
+   "http": 422,
+   "outcome": "trino_error",
+   "stages_ms": {
+    "retrieve": 0.3,
+    "generate": 16787.5,
+    "validate": 1.81,
+    "explain": 17.33,
+    "total": 16807.09
+   },
+   "tokens": {
+    "prompt": 1404,
+    "completion": 278
+   },
+   "tables": [
+    "web_sales",
+    "store_sales",
+    "customer_demographics",
+    "catalog_sales",
+    "store"
+   ],
+   "sql": "SELECT DISTINCT cs.c_customer_id\nFROM catalog_sales cs\nJOIN web_sales ws ON cs.c_customer_id = ws.ws_bill_customer_sk\nJOIN store_sales ss ON cs.c_customer_id = ss.ss_customer_sk\nWHERE cs.cs_sold_date_sk >= (SELECT MIN(date_sk) FROM date_dim WHERE d_year = 2002)\n  AND cs.cs_sold_date_sk < (SELECT MIN(date_sk) + INTERVAL '1' YEAR FROM date_dim WHERE d_year = 2002)\n  AND ws.ws_sold_date_sk >= (SELECT MIN(date_sk) FROM date_dim WHERE d_year = 2002)\n  AND ws.ws_sold_date_sk < (SELECT MIN(date_sk) + INTERVAL '1' YEAR FROM date_dim WHERE d_year = 2002)\n  AND ss.ss_sold_date_sk >= (SELECT MIN(date_sk) FROM date_dim WHERE d_year = 2002)\n  AND ss.ss_sold_date_sk < (SELECT MIN(date_sk) + INTERVAL '1' YEAR FROM date_dim WHERE d_year = 2002)\n  AND cs.cs_net_paid > 1000\n  AND ws.ws_net_paid > 0\n  AND ss.ss_net_paid > 0\nORDER BY cs.c_customer_id\nLIMIT 5",
+   "row_count": 0,
+   "truncated": false,
+   "retrieval_hit": false,
+   "error": "COLUMN_NOT_FOUND",
+   "correct": false
+  },
+  {
+   "id": "d_h06_005",
+   "schema": "tpcds",
+   "difficulty": "hard",
+   "e2e_ms": 3822.9430419160053,
+   "http": 422,
+   "outcome": "trino_error",
+   "stages_ms": {
+    "retrieve": 0.13,
+    "generate": 3803.05,
+    "validate": 1.73,
+    "explain": 15.63,
+    "total": 3820.66
+   },
+   "tokens": {
+    "prompt": 1484,
+    "completion": 77
+   },
+   "tables": [
+    "web_sales",
+    "store_sales",
+    "catalog_sales",
+    "web_returns",
+    "store_returns"
+   ],
+   "sql": "SELECT *\nFROM (\n    SELECT ss_customer_sk\n    FROM store_sales\n    WHERE ss_net_paid > 750\n    INTERSECT\n    SELECT ws_customer_sk\n    FROM web_sales\n    WHERE ws_net_paid > 1500\n) AS intersection\nORDER BY ss_customer_sk\nLIMIT 12",
+   "row_count": 0,
+   "truncated": false,
+   "retrieval_hit": false,
+   "error": "COLUMN_NOT_FOUND",
+   "correct": false
+  },
+  {
+   "id": "d_h06_013",
+   "schema": "tpcds",
+   "difficulty": "hard",
+   "e2e_ms": 29369.21562498901,
+   "http": 422,
+   "outcome": "rejected:parse_error",
+   "stages_ms": {
+    "retrieve": 0.21,
+    "generate": 29358.64,
+    "validate": 7.65,
+    "total": 29366.63
+   },
+   "tokens": {
+    "prompt": 1405,
+    "completion": 512
+   },
+   "tables": [
+    "web_sales",
+    "store_sales",
+    "customer_demographics",
+    "catalog_sales",
+    "store"
+   ],
+   "sql": "SELECT DISTINCT cs.c_customer_id\nFROM catalog_sales cs\nJOIN web_sales ws ON cs.c_customer_id = ws.ws_bill_customer_sk\nWHERE cs.cs_sold_date_sk >= (SELECT MIN(cs_sold_date_sk) FROM web_sales WHERE ws_sold_date_sk >= (SELECT MIN(ss_sold_date_sk) FROM store_sales WHERE ss_sold_date_sk >= (SELECT MIN(cs_sold_date_sk) FROM catalog_sales WHERE cs_sold_date_sk >= (SELECT MIN(ss_sold_date_sk) FROM store_sales WHERE ss_sold_date_sk >= (SELECT MIN(cs_sold_date_sk) FROM catalog_sales WHERE cs_sold_date_sk >= (SELECT MIN(ss_sold_date_sk) FROM store_sales WHERE ss_sold_date_sk >= (SELECT MIN(cs_sold_date_sk) FROM catalog_sales WHERE cs_sold_date_sk >= (SELECT MIN(ss_sold_date_sk) FROM store_sales WHERE ss_sold_date_sk >= (SELECT MIN(cs_sold_date_sk) FROM catalog_sales WHERE cs_sold_date_sk >= (SELECT MIN(ss_sold_date_sk) FROM store_sales WHERE ss_sold_date_sk >= (SELECT MIN(cs_sold_date_sk) FROM catalog_sales WHERE cs_sold_date_sk >= (SELECT MIN(ss_sold_date_sk) FROM store_sales WHERE ss_sold_date_sk >= (SELECT MIN(cs_sold_date_sk) FROM catalog_sales WHERE cs_sold_date_sk >= (SELECT MIN(ss_sold_date_sk) FROM store_sales WHERE ss_sold_date_sk >= (SELECT MIN(cs_sold_date_sk) FROM catalog_sales WHERE cs_sold_date_sk >= (SELECT MIN(ss_sold_date_sk) FROM store_sales WHERE ss_sold_date_sk >= (SELECT MIN(cs_sold_date_sk) FROM catalog_sales WHERE cs_sold_date_sk >= (SELECT MIN(ss_sold_date_sk) FROM store_sales WHERE ss_sold_date_sk >= (SELECT MIN(cs_sold_date_sk) FROM catalog_sales WHERE cs_sold_date_sk >= (SELECT MIN(ss_sold_date_sk) FROM store_sales WHERE ss_sold_date_sk >= (SELECT MIN(cs_sold_date_sk) FROM catalog_sales WHERE cs_sold_date_sk >= (SELECT MIN(ss_sold_date_sk) FROM store_sales WHERE ss_sold_date_sk >= (SELECT MIN(cs_sold_date_sk) FROM catalog_sales WHERE cs_sold_date_sk >= (SELECT MIN(ss_sold_date_sk) FROM store_sales WHERE ss_sold_date_sk >= (SELECT MIN(cs_sold_date_sk) FROM catalog_sales WHERE cs_sold_date_sk >= (SELECT MIN(ss_sold_date_sk) FROM store_sales WHERE ss_sold_date_sk >= (SELECT MIN(cs_sold_date_sk) FROM catalog_sales WHERE cs_sold_date_sk >= (SELECT MIN(ss_sold_date_sk) FROM store_sales WHERE ss_sold_date",
+   "row_count": 0,
+   "truncated": false,
+   "retrieval_hit": false,
+   "error": "parse_error",
+   "correct": false
+  },
+  {
+   "id": "d_h06_024",
+   "schema": "tpcds",
+   "difficulty": "hard",
+   "e2e_ms": 8037.412542034872,
+   "http": 422,
+   "outcome": "trino_error",
+   "stages_ms": {
+    "retrieve": 0.14,
+    "generate": 8014.9,
+    "validate": 1.95,
+    "explain": 14.09,
+    "total": 8031.29
+   },
+   "tokens": {
+    "prompt": 1359,
+    "completion": 111
+   },
+   "tables": [
+    "web_sales",
+    "store_sales",
+    "catalog_sales",
+    "store_returns",
+    "web_page"
+   ],
+   "sql": "SELECT DISTINCT cs_bill_customer_sk\nFROM catalog_sales cs\nJOIN web_sales ws ON cs.cs_bill_customer_sk = ws.ws_bill_customer_sk\nWHERE EXTRACT(YEAR FROM cs.cs_sold_date_sk) = 1999\n  AND EXTRACT(YEAR FROM ws.ws_sold_date_sk) = 1999\n  AND cs.cs_net_paid > 1250\n  AND ws.ws_net_paid > 500\nORDER BY cs_bill_customer_sk\nLIMIT 15",
+   "row_count": 0,
+   "truncated": false,
+   "retrieval_hit": false,
+   "error": "TYPE_MISMATCH",
+   "correct": false
+  },
+  {
+   "id": "d_m03_001",
+   "schema": "tpcds",
+   "difficulty": "medium",
+   "e2e_ms": 6483.509749989025,
+   "http": 422,
+   "outcome": "trino_error",
+   "stages_ms": {
+    "retrieve": 0.16,
+    "generate": 6464.85,
+    "validate": 1.86,
+    "explain": 13.36,
+    "total": 6480.39
+   },
+   "tokens": {
+    "prompt": 1283,
+    "completion": 126
+   },
+   "tables": [
+    "store_sales",
+    "customer",
+    "customer_address",
+    "catalog_sales",
+    "store"
+   ],
+   "sql": "SELECT \n    c.last_name,\n    c.first_name,\n    SUM(ss_net_paid) AS total_paid\nFROM \n    store_sales ss\nJOIN \n    customer c ON ss.ss_customer_sk = c.c_customer_sk\nJOIN \n    customer_address ca ON c.c_current_addr_sk = ca.ca_address_sk\nWHERE \n    ss.ss_quantity >= 51\n    AND ca.ca_state = 'ND'\nGROUP BY \n    c.c_customer_sk, c.last_name, c.first_name\nORDER BY \n    total_paid DESC, c.c_customer_sk\nLIMIT 9",
+   "row_count": 0,
+   "truncated": false,
+   "retrieval_hit": true,
+   "error": "COLUMN_NOT_FOUND",
+   "correct": false
+  },
+  {
+   "id": "d_m03_003",
+   "schema": "tpcds",
+   "difficulty": "medium",
+   "e2e_ms": 6078.532416955568,
+   "http": 422,
+   "outcome": "trino_error",
+   "stages_ms": {
+    "retrieve": 0.14,
+    "generate": 6055.81,
+    "validate": 4.53,
+    "explain": 14.24,
+    "total": 6074.93
+   },
+   "tokens": {
+    "prompt": 1196,
+    "completion": 112
+   },
+   "tables": [
+    "store_sales",
+    "customer",
+    "catalog_sales",
+    "customer_address",
+    "store_returns"
+   ],
+   "sql": "SELECT c.last_name, c.first_name, SUM(ssss.ss_net_paid) AS total_net_paid FROM store_sales AS ssss JOIN customer AS c ON ssss.ss_customer_sk = c.c_customer_sk WHERE ssss.ss_quantity >= 51 AND c.c_birth_country = 'MS' GROUP BY c.c_customer_sk, c.last_name, c.first_name ORDER BY total_net_paid DESC, c.c_customer_sk LIMIT 10000",
+   "row_count": 0,
+   "truncated": false,
+   "retrieval_hit": true,
+   "error": "COLUMN_NOT_FOUND",
+   "correct": false
+  },
+  {
+   "id": "d_m03_012",
+   "schema": "tpcds",
+   "difficulty": "medium",
+   "e2e_ms": 6334.00395908393,
+   "http": 422,
+   "outcome": "trino_error",
+   "stages_ms": {
+    "retrieve": 0.26,
+    "generate": 6314.72,
+    "validate": 2.29,
+    "explain": 14.23,
+    "total": 6331.66
+   },
+   "tokens": {
+    "prompt": 1196,
+    "completion": 116
+   },
+   "tables": [
+    "store_sales",
+    "customer",
+    "catalog_sales",
+    "customer_address",
+    "store_returns"
+   ],
+   "sql": "SELECT \n    c.last_name,\n    c.first_name,\n    SUM(ssss.ss_net_paid) AS total_net_paid\nFROM \n    customer c\nJOIN \n    store_sales sss ON c.c_customer_sk = sss.ss_customer_sk\nWHERE \n    c.c_birth_country = 'MS'\n    AND sss.ss_quantity >= 9\nGROUP BY \n    c.c_customer_sk, c.last_name, c.first_name\nORDER BY \n    total_net_paid DESC, c.c_customer_sk\nLIMIT 10",
+   "row_count": 0,
+   "truncated": false,
+   "retrieval_hit": true,
+   "error": "COLUMN_NOT_FOUND",
+   "correct": false
+  },
+  {
+   "id": "d_m03_016",
+   "schema": "tpcds",
+   "difficulty": "medium",
+   "e2e_ms": 7073.957624961622,
+   "http": 422,
+   "outcome": "trino_error",
+   "stages_ms": {
+    "retrieve": 0.18,
+    "generate": 7048.21,
+    "validate": 2.9,
+    "explain": 17.26,
+    "total": 7068.76
+   },
+   "tokens": {
+    "prompt": 1284,
+    "completion": 127
+   },
+   "tables": [
+    "store_sales",
+    "customer",
+    "customer_address",
+    "catalog_sales",
+    "store"
+   ],
+   "sql": "SELECT \n    c.last_name,\n    c.first_name,\n    SUM(ss_net_paid) AS total_paid\nFROM \n    store_sales ss\nJOIN \n    customer c ON ss.ss_customer_sk = c.c_customer_sk\nJOIN \n    customer_address ca ON c.c_current_addr_sk = ca.ca_address_sk\nWHERE \n    ss.ss_quantity >= 45\n    AND ca.ca_state = 'TN'\nGROUP BY \n    c.c_customer_sk, c.last_name, c.first_name\nORDER BY \n    total_paid DESC, c.c_customer_sk\nLIMIT 10",
+   "row_count": 0,
+   "truncated": false,
+   "retrieval_hit": true,
+   "error": "COLUMN_NOT_FOUND",
+   "correct": false
+  },
+  {
+   "id": "d_m04_002",
+   "schema": "tpcds",
+   "difficulty": "medium",
+   "e2e_ms": 6306.363750016317,
+   "http": 422,
+   "outcome": "trino_error",
+   "stages_ms": {
+    "retrieve": 0.23,
+    "generate": 6290.34,
+    "validate": 1.81,
+    "explain": 10.81,
+    "total": 6303.33
+   },
+   "tokens": {
+    "prompt": 1490,
+    "completion": 116
+   },
+   "tables": [
+    "web_sales",
+    "catalog_sales",
+    "item",
+    "date_dim",
+    "web_returns"
+   ],
+   "sql": "SELECT d.d_month_seq AS month_seq, COUNT(*) AS sale_line_count, SUM(ws.net_paid) AS total_net_paid FROM web_sales AS ws JOIN date_dim AS d ON ws.ws_sold_date_sk = d.d_date_sk WHERE ws.ws_quantity >= 5 AND d.d_year = 2000 AND d.d_month_seq BETWEEN 1 AND 12 GROUP BY d.d_month_seq HAVING COUNT(*) > 75 ORDER BY d.d_month_seq LIMIT 10000",
+   "row_count": 0,
+   "truncated": false,
+   "retrieval_hit": true,
+   "error": "COLUMN_NOT_FOUND",
+   "correct": false
+  },
+  {
+   "id": "d_m04_012",
+   "schema": "tpcds",
+   "difficulty": "medium",
+   "e2e_ms": 9925.044415984303,
+   "http": 200,
+   "outcome": "ok",
+   "stages_ms": {
+    "retrieve": 0.22,
+    "generate": 9383.15,
+    "validate": 2.46,
+    "explain": 56.86,
+    "execute": 478.24,
+    "total": 9921.1
+   },
+   "tokens": {
+    "prompt": 1518,
+    "completion": 168
+   },
+   "tables": [
+    "web_sales",
+    "catalog_sales",
+    "date_dim",
+    "web_returns",
+    "store_sales"
+   ],
+   "sql": "SELECT d_month_seq AS month_number, COUNT(*) AS line_count, SUM(ws_net_paid) AS total_net_paid FROM web_sales AS ws JOIN date_dim AS dd ON ws.ws_sold_date_sk = dd.d_date_sk WHERE ws.ws_sold_date_sk >= (SELECT d_date_sk FROM date_dim WHERE d_year = 1999 AND d_month_seq = 1) AND ws.ws_sold_date_sk < (SELECT d_date_sk FROM date_dim WHERE d_year = 1999 AND d_month_seq = 13) AND ws.ws_quantity >= 21 GROUP BY d_month_seq HAVING COUNT(*) > 40 ORDER BY d_month_seq LIMIT 10000",
+   "row_count": 0,
+   "truncated": false,
+   "retrieval_hit": true,
+   "error": null,
+   "correct": false
+  },
+  {
+   "id": "d_m04_017",
+   "schema": "tpcds",
+   "difficulty": "medium",
+   "e2e_ms": 6746.155875036493,
+   "http": 422,
+   "outcome": "trino_error",
+   "stages_ms": {
+    "retrieve": 0.22,
+    "generate": 6729.81,
+    "validate": 3.14,
+    "explain": 10.42,
+    "total": 6743.72
+   },
+   "tokens": {
+    "prompt": 1491,
+    "completion": 116
+   },
+   "tables": [
+    "web_sales",
+    "catalog_sales",
+    "item",
+    "date_dim",
+    "web_returns"
+   ],
+   "sql": "SELECT d.d_month_seq AS month_seq, COUNT(*) AS sale_lines, SUM(ws.net_paid) AS total_net_paid FROM web_sales AS ws JOIN date_dim AS d ON ws.ws_sold_date_sk = d.d_date_sk WHERE ws.ws_quantity >= 38 AND d.d_year = 2002 AND d.d_month_seq BETWEEN 1 AND 12 GROUP BY d.d_month_seq HAVING COUNT(*) > 70 ORDER BY d.d_month_seq LIMIT 10000",
+   "row_count": 0,
+   "truncated": false,
+   "retrieval_hit": true,
+   "error": "COLUMN_NOT_FOUND",
+   "correct": false
+  },
+  {
+   "id": "d_m04_018",
+   "schema": "tpcds",
+   "difficulty": "medium",
+   "e2e_ms": 10340.397624997422,
+   "http": 200,
+   "outcome": "ok",
+   "stages_ms": {
+    "retrieve": 0.15,
+    "generate": 9867.81,
+    "validate": 3.08,
+    "explain": 92.7,
+    "execute": 373.71,
+    "total": 10337.57
+   },
+   "tokens": {
+    "prompt": 1518,
+    "completion": 157
+   },
+   "tables": [
+    "web_sales",
+    "catalog_sales",
+    "date_dim",
+    "web_returns",
+    "store_sales"
+   ],
+   "sql": "SELECT d_month_seq AS month_number, COUNT(*) AS line_count, SUM(ws_net_paid) AS total_net_paid FROM web_sales AS ws JOIN date_dim AS dd ON ws.ws_sold_date_sk = dd.d_date_sk WHERE ws.ws_sold_date_sk >= (SELECT MIN(d_date_sk) FROM date_dim WHERE d_year = 1999) AND ws.ws_sold_date_sk < (SELECT MIN(d_date_sk) FROM date_dim WHERE d_year = 2000) AND ws.ws_quantity >= 56 GROUP BY d_month_seq HAVING COUNT(*) > 35 ORDER BY d_month_seq LIMIT 10000",
+   "row_count": 11,
+   "truncated": false,
+   "retrieval_hit": true,
+   "error": null,
+   "correct": false
+  },
+  {
+   "id": "d_m04_024",
+   "schema": "tpcds",
+   "difficulty": "medium",
+   "e2e_ms": 7956.743167014793,
+   "http": 200,
+   "outcome": "ok",
+   "stages_ms": {
+    "retrieve": 0.13,
+    "generate": 7503.69,
+    "validate": 5.86,
+    "explain": 67.47,
+    "execute": 377.15,
+    "total": 7954.46
+   },
+   "tokens": {
+    "prompt": 1518,
+    "completion": 133
+   },
+   "tables": [
+    "web_sales",
+    "catalog_sales",
+    "date_dim",
+    "web_returns",
+    "store_sales"
+   ],
+   "sql": "SELECT d_month_seq AS month_number, COUNT(*) AS line_count, SUM(ws_net_paid) AS total_net_paid FROM web_sales AS ws JOIN date_dim AS dd ON ws.ws_sold_date_sk = dd.d_date_sk WHERE ws.ws_sold_date_sk >= (SELECT d_date_sk FROM date_dim WHERE d_year = 2000 AND d_month_seq = 1) AND ws.ws_quantity >= 16 GROUP BY d_month_seq HAVING COUNT(*) > 25 ORDER BY d_month_seq LIMIT 10000",
+   "row_count": 0,
+   "truncated": false,
+   "retrieval_hit": true,
+   "error": null,
+   "correct": false
+  },
+  {
+   "id": "h_e07_001",
+   "schema": "tpch",
+   "difficulty": "easy",
+   "e2e_ms": 3760.2515830658376,
+   "http": 422,
+   "outcome": "trino_error",
+   "stages_ms": {
+    "retrieve": 0.1,
+    "generate": 3725.76,
+    "validate": 2.36,
+    "explain": 27.46,
+    "total": 3755.81
+   },
+   "tokens": {
+    "prompt": 489,
+    "completion": 63
+   },
+   "tables": [
+    "lineitem",
+    "customer",
+    "nation",
+    "orders",
+    "part"
+   ],
+   "sql": "SELECT returnflag, COUNT(*) AS line_count, AVG(quantity) AS average_quantity FROM lineitem WHERE shipmode = 'AIR' AND shipdate < '1996-01-18' GROUP BY returnflag ORDER BY returnflag LIMIT 10000",
+   "row_count": 0,
+   "truncated": false,
+   "retrieval_hit": true,
+   "error": "TYPE_MISMATCH",
+   "correct": false
+  },
+  {
+   "id": "h_e07_007",
+   "schema": "tpch",
+   "difficulty": "easy",
+   "e2e_ms": 3529.6699580503628,
+   "http": 422,
+   "outcome": "trino_error",
+   "stages_ms": {
+    "retrieve": 0.12,
+    "generate": 3498.51,
+    "validate": 3.22,
+    "explain": 24.34,
+    "total": 3526.41
+   },
+   "tokens": {
+    "prompt": 488,
+    "completion": 69
+   },
+   "tables": [
+    "lineitem",
+    "customer",
+    "nation",
+    "orders",
+    "part"
+   ],
+   "sql": "SELECT returnflag, COUNT(*) AS line_count, AVG(quantity) AS average_quantity FROM lineitem WHERE shipmode = 'MAIL' AND shipdate < '1994-05-05' GROUP BY returnflag ORDER BY returnflag LIMIT 10000",
+   "row_count": 0,
+   "truncated": false,
+   "retrieval_hit": true,
+   "error": "TYPE_MISMATCH",
+   "correct": false
+  },
+  {
+   "id": "h_e07_017",
+   "schema": "tpch",
+   "difficulty": "easy",
+   "e2e_ms": 4338.491874979809,
+   "http": 200,
+   "outcome": "ok",
+   "stages_ms": {
+    "retrieve": 0.09,
+    "generate": 4178.31,
+    "validate": 1.29,
+    "explain": 62.06,
+    "execute": 93.98,
+    "total": 4335.85
+   },
+   "tokens": {
+    "prompt": 483,
+    "completion": 70
+   },
+   "tables": [
+    "lineitem",
+    "orders",
+    "customer",
+    "nation",
+    "part"
+   ],
+   "sql": "SELECT returnflag, COUNT(*) AS item_count, AVG(quantity) AS average_quantity FROM lineitem WHERE shipdate < CAST('1996-10-22' AS DATE) AND linestatus = 'R' GROUP BY returnflag ORDER BY returnflag LIMIT 10000",
+   "row_count": 0,
+   "truncated": false,
+   "retrieval_hit": true,
+   "error": null,
+   "correct": false
+  },
+  {
+   "id": "h_e10_003",
+   "schema": "tpch",
+   "difficulty": "easy",
+   "e2e_ms": 3349.785958067514,
+   "http": 200,
+   "outcome": "ok",
+   "stages_ms": {
+    "retrieve": 0.1,
+    "generate": 3207.71,
+    "validate": 2.63,
+    "explain": 81.51,
+    "execute": 54.25,
+    "total": 3346.36
+   },
+   "tokens": {
+    "prompt": 474,
+    "completion": 47
+   },
+   "tables": [
+    "partsupp",
+    "supplier",
+    "lineitem",
+    "part",
+    "customer"
+   ],
+   "sql": "SELECT COUNT(*) AS part_supplier_row_count, SUM(availqty) AS total_available_quantity FROM partsupp WHERE supplycost < 650 AND availqty > 2500 LIMIT 10000",
+   "row_count": 1,
+   "truncated": false,
+   "retrieval_hit": true,
+   "error": null,
+   "correct": true
+  },
+  {
+   "id": "h_e10_009",
+   "schema": "tpch",
+   "difficulty": "easy",
+   "e2e_ms": 3873.629500041716,
+   "http": 200,
+   "outcome": "ok",
+   "stages_ms": {
+    "retrieve": 0.06,
+    "generate": 3803.52,
+    "validate": 1.71,
+    "explain": 30.21,
+    "execute": 35.71,
+    "total": 3871.34
+   },
+   "tokens": {
+    "prompt": 474,
+    "completion": 47
+   },
+   "tables": [
+    "partsupp",
+    "supplier",
+    "lineitem",
+    "part",
+    "customer"
+   ],
+   "sql": "SELECT COUNT(*) AS part_supplier_row_count, SUM(availqty) AS total_available_quantity FROM partsupp WHERE supplycost < 150 AND availqty > 2000 LIMIT 10000",
+   "row_count": 1,
+   "truncated": false,
+   "retrieval_hit": true,
+   "error": null,
+   "correct": true
+  },
+  {
+   "id": "h_e10_013",
+   "schema": "tpch",
+   "difficulty": "easy",
+   "e2e_ms": 3365.931125008501,
+   "http": 200,
+   "outcome": "ok",
+   "stages_ms": {
+    "retrieve": 0.13,
+    "generate": 3300.63,
+    "validate": 1.66,
+    "explain": 26.76,
+    "execute": 31.83,
+    "total": 3361.17
+   },
+   "tokens": {
+    "prompt": 444,
+    "completion": 44
+   },
+   "tables": [
+    "partsupp",
+    "customer",
+    "lineitem",
+    "nation",
+    "orders"
+   ],
+   "sql": "SELECT COUNT(*) AS part_count, SUM(availqty) AS total_availqty FROM partsupp WHERE supplycost < 250 AND availqty > 500 LIMIT 10000",
+   "row_count": 1,
+   "truncated": false,
+   "retrieval_hit": true,
+   "error": null,
+   "correct": true
+  },
+  {
+   "id": "h_h04_011",
+   "schema": "tpch",
+   "difficulty": "hard",
+   "e2e_ms": 12374.437332968228,
+   "http": 422,
+   "outcome": "trino_error",
+   "stages_ms": {
+    "retrieve": 0.23,
+    "generate": 12350.31,
+    "validate": 3.34,
+    "explain": 17.72,
+    "total": 12371.77
+   },
+   "tokens": {
+    "prompt": 548,
+    "completion": 205
+   },
+   "tables": [
+    "lineitem",
+    "orders",
+    "customer",
+    "nation",
+    "part"
+   ],
+   "sql": "SELECT shipmode, SUM(CASE WHEN linestatus = 'F' THEN 1 ELSE 0 END) AS high_priority_lines, SUM(CASE WHEN linestatus = 'O' THEN 1 ELSE 0 END) AS other_lines FROM lineitem JOIN orders AS o ON lineitem.orderkey = o.orderkey JOIN customer AS c ON o.custkey = c.custkey WHERE lineitem.shipmode IN ('RAIL', 'TRUCK') AND lineitem.commitdate < lineitem.receiptdate AND lineitem.receiptdate >= '1994-12-01' AND lineitem.receiptdate < '1996-06-01' AND c.mktsegment = 'HOUSEHOLD' AND o.orderpriority IN ('1-URGENT', '2-HIGH') GROUP BY shipmode ORDER BY shipmode LIMIT 10000",
+   "row_count": 0,
+   "truncated": false,
+   "retrieval_hit": true,
+   "error": "TYPE_MISMATCH",
+   "correct": false
+  },
+  {
+   "id": "h_h04_016",
+   "schema": "tpch",
+   "difficulty": "hard",
+   "e2e_ms": 11674.956665956415,
+   "http": 422,
+   "outcome": "trino_error",
+   "stages_ms": {
+    "retrieve": 0.22,
+    "generate": 11645.87,
+    "validate": 5.66,
+    "explain": 19.99,
+    "total": 11672.1
+   },
+   "tokens": {
+    "prompt": 543,
+    "completion": 209
+   },
+   "tables": [
+    "lineitem",
+    "orders",
+    "customer",
+    "nation",
+    "part"
+   ],
+   "sql": "SELECT l.shipmode, SUM(CASE WHEN o.orderpriority IN ('1-URGENT', '2-HIGH') THEN 1 ELSE 0 END) AS urgent_high_count, SUM(CASE WHEN NOT o.orderpriority IN ('1-URGENT', '2-HIGH') THEN 1 ELSE 0 END) AS other_count FROM lineitem AS l JOIN orders AS o ON l.orderkey = o.orderkey JOIN customer AS c ON o.custkey = c.custkey WHERE l.shipmode IN ('MAIL', 'SHIP') AND l.shipdate < l.commitdate AND l.commitdate < l.receiptdate AND l.receiptdate >= '1994-04-01' AND l.receiptdate < '1995-05-01' AND c.mktsegment = 'BUILDING' GROUP BY l.shipmode ORDER BY l.shipmode LIMIT 10000",
+   "row_count": 0,
+   "truncated": false,
+   "retrieval_hit": true,
+   "error": "TYPE_MISMATCH",
+   "correct": false
+  },
+  {
+   "id": "h_h04_019",
+   "schema": "tpch",
+   "difficulty": "hard",
+   "e2e_ms": 12558.904916979373,
+   "http": 422,
+   "outcome": "trino_error",
+   "stages_ms": {
+    "retrieve": 0.08,
+    "generate": 12537.37,
+    "validate": 2.8,
+    "explain": 15.47,
+    "total": 12555.9
+   },
+   "tokens": {
+    "prompt": 544,
+    "completion": 211
+   },
+   "tables": [
+    "lineitem",
+    "orders",
+    "customer",
+    "nation",
+    "part"
+   ],
+   "sql": "SELECT l.shipmode, SUM(CASE WHEN o.orderpriority IN ('1-URGENT', '2-HIGH') THEN 1 ELSE 0 END) AS urgent_high_count, SUM(CASE WHEN NOT o.orderpriority IN ('1-URGENT', '2-HIGH') THEN 1 ELSE 0 END) AS other_count FROM lineitem AS l JOIN orders AS o ON l.orderkey = o.orderkey JOIN customer AS c ON o.custkey = c.custkey WHERE l.shipmode IN ('MAIL', 'TRUCK') AND l.shipdate < l.commitdate AND l.commitdate < l.receiptdate AND l.receiptdate >= '1993-08-01' AND l.receiptdate < '1995-03-01' AND c.mktsegment = 'HOUSEHOLD' GROUP BY l.shipmode ORDER BY l.shipmode LIMIT 10000",
+   "row_count": 0,
+   "truncated": false,
+   "retrieval_hit": true,
+   "error": "TYPE_MISMATCH",
+   "correct": false
+  },
+  {
+   "id": "h_h09_015",
+   "schema": "tpch",
+   "difficulty": "hard",
+   "e2e_ms": 10203.596040955745,
+   "http": 422,
+   "outcome": "trino_error",
+   "stages_ms": {
+    "retrieve": 0.11,
+    "generate": 10183.73,
+    "validate": 4.62,
+    "explain": 11.81,
+    "total": 10200.39
+   },
+   "tokens": {
+    "prompt": 496,
+    "completion": 186
+   },
+   "tables": [
+    "customer",
+    "lineitem",
+    "orders",
+    "nation",
+    "part"
+   ],
+   "sql": "SELECT EXTRACT(MONTH FROM l.shipdate) AS month_num, SUM(l.extendedprice * (1 - l.discount)) AS monthly_revenue, SUM(l.extendedprice * (1 - l.discount)) OVER (ORDER BY EXTRACT(MONTH FROM l.shipdate) ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS running_total_revenue FROM lineitem AS l JOIN orders AS o ON l.orderkey = o.orderkey JOIN customer AS c ON o.custkey = c.custkey JOIN nation AS n ON c.nationkey = n.nationkey WHERE n.name = 'FRANCE' AND EXTRACT(YEAR FROM l.shipdate) = 1994 GROUP BY EXTRACT(MONTH FROM l.shipdate) ORDER BY month_num LIMIT 10000",
+   "row_count": 0,
+   "truncated": false,
+   "retrieval_hit": true,
+   "error": "EXPRESSION_NOT_AGGREGATE",
+   "correct": false
+  },
+  {
+   "id": "h_m11_000",
+   "schema": "tpch",
+   "difficulty": "medium",
+   "e2e_ms": 7426.84058402665,
+   "http": 422,
+   "outcome": "trino_error",
+   "stages_ms": {
+    "retrieve": 0.1,
+    "generate": 7405.51,
+    "validate": 3.01,
+    "explain": 13.99,
+    "total": 7422.8
+   },
+   "tokens": {
+    "prompt": 490,
+    "completion": 132
+   },
+   "tables": [
+    "lineitem",
+    "orders",
+    "part",
+    "nation",
+    "partsupp"
+   ],
+   "sql": "SELECT\n  o.orderkey,\n  COUNT(l.linenumber) AS line_count,\n  SUM(l.extendedprice) AS total\nFROM\n  orders o\nJOIN\n  lineitem l ON o.orderkey = l.orderkey\nWHERE\n  o.orderdate >= '1992-04-01' AND o.orderdate < '1992-07-01'\nGROUP BY\n  o.orderkey\nHAVING\n  COUNT(l.linenumber) >= 6\nORDER BY\n  total DESC, o.orderkey ASC\nLIMIT 5",
+   "row_count": 0,
+   "truncated": false,
+   "retrieval_hit": true,
+   "error": "TYPE_MISMATCH",
+   "correct": false
+  },
+  {
+   "id": "h_m11_001",
+   "schema": "tpch",
+   "difficulty": "medium",
+   "e2e_ms": 8103.951708995737,
+   "http": 422,
+   "outcome": "trino_error",
+   "stages_ms": {
+    "retrieve": 0.11,
+    "generate": 8085.4,
+    "validate": 1.44,
+    "explain": 13.9,
+    "total": 8100.95
+   },
+   "tokens": {
+    "prompt": 473,
+    "completion": 136
+   },
+   "tables": [
+    "lineitem",
+    "orders",
+    "nation",
+    "partsupp",
+    "supplier"
+   ],
+   "sql": "SELECT \n    o.orderkey,\n    COUNT(l.orderkey) AS line_item_count,\n    SUM(l.extendedprice) AS total_extendedprice\nFROM \n    orders o\nJOIN \n    lineitem l ON o.orderkey = l.orderkey\nWHERE \n    o.orderdate >= '1995-02-01' \n    AND o.orderdate < '1995-06-01'\nGROUP BY \n    o.orderkey\nHAVING \n    COUNT(l.orderkey) >= 5\nORDER BY \n    total_extendedprice DESC, o.orderkey\nLIMIT 5",
+   "row_count": 0,
+   "truncated": false,
+   "retrieval_hit": true,
+   "error": "TYPE_MISMATCH",
+   "correct": false
+  },
+  {
+   "id": "h_m11_008",
+   "schema": "tpch",
+   "difficulty": "medium",
+   "e2e_ms": 7084.960625041276,
+   "http": 422,
+   "outcome": "trino_error",
+   "stages_ms": {
+    "retrieve": 0.1,
+    "generate": 7067.53,
+    "validate": 2.21,
+    "explain": 12.1,
+    "total": 7082.08
+   },
+   "tokens": {
+    "prompt": 516,
+    "completion": 127
+   },
+   "tables": [
+    "lineitem",
+    "orders",
+    "customer",
+    "nation",
+    "part"
+   ],
+   "sql": "SELECT\n  o.orderkey,\n  COUNT(*) AS number_of_lines,\n  SUM(l.extendedprice) AS total\nFROM\n  orders o\nJOIN\n  lineitem l ON o.orderkey = l.orderkey\nWHERE\n  o.orderdate >= '1996-12-01'\n  AND o.orderdate < '1997-02-01'\n  AND l.linenumber >= 4\nGROUP BY\n  o.orderkey\nORDER BY\n  total DESC, o.orderkey ASC\nLIMIT 7",
+   "row_count": 0,
+   "truncated": false,
+   "retrieval_hit": true,
+   "error": "TYPE_MISMATCH",
+   "correct": false
+  },
+  {
+   "id": "h_m11_011",
+   "schema": "tpch",
+   "difficulty": "medium",
+   "e2e_ms": 6992.4809579970315,
+   "http": 422,
+   "outcome": "trino_error",
+   "stages_ms": {
+    "retrieve": 0.14,
+    "generate": 6971.57,
+    "validate": 2.52,
+    "explain": 15.16,
+    "total": 6989.57
+   },
+   "tokens": {
+    "prompt": 516,
+    "completion": 127
+   },
+   "tables": [
+    "lineitem",
+    "orders",
+    "customer",
+    "nation",
+    "part"
+   ],
+   "sql": "SELECT\n  o.orderkey,\n  COUNT(*) AS number_of_lines,\n  SUM(l.extendedprice) AS total\nFROM\n  orders o\nJOIN\n  lineitem l ON o.orderkey = l.orderkey\nWHERE\n  o.orderdate >= '1992-05-01'\n  AND o.orderdate < '1992-07-01'\n  AND l.linenumber >= 5\nGROUP BY\n  o.orderkey\nORDER BY\n  total DESC, o.orderkey ASC\nLIMIT 7",
+   "row_count": 0,
+   "truncated": false,
+   "retrieval_hit": true,
+   "error": "TYPE_MISMATCH",
+   "correct": false
+  },
+  {
+   "id": "h_m11_017",
+   "schema": "tpch",
+   "difficulty": "medium",
+   "e2e_ms": 7175.490875029936,
+   "http": 422,
+   "outcome": "trino_error",
+   "stages_ms": {
+    "retrieve": 0.07,
+    "generate": 7155.93,
+    "validate": 1.5,
+    "explain": 15.13,
+    "total": 7172.82
+   },
+   "tokens": {
+    "prompt": 516,
+    "completion": 127
+   },
+   "tables": [
+    "lineitem",
+    "orders",
+    "customer",
+    "nation",
+    "part"
+   ],
+   "sql": "SELECT\n  o.orderkey,\n  COUNT(*) AS number_of_lines,\n  SUM(l.extendedprice) AS total\nFROM\n  orders o\nJOIN\n  lineitem l ON o.orderkey = l.orderkey\nWHERE\n  o.orderdate >= '1997-03-01'\n  AND o.orderdate < '1997-07-01'\n  AND l.linenumber >= 3\nGROUP BY\n  o.orderkey\nORDER BY\n  total DESC, o.orderkey ASC\nLIMIT 6",
+   "row_count": 0,
+   "truncated": false,
+   "retrieval_hit": true,
+   "error": "TYPE_MISMATCH",
+   "correct": false
+  },
+  {
+   "id": "h_m11_018",
+   "schema": "tpch",
+   "difficulty": "medium",
+   "e2e_ms": 8058.443125104532,
+   "http": 422,
+   "outcome": "trino_error",
+   "stages_ms": {
+    "retrieve": 0.13,
+    "generate": 8049.18,
+    "validate": 0.65,
+    "explain": 5.78,
+    "total": 8055.83
+   },
+   "tokens": {
+    "prompt": 490,
+    "completion": 136
+   },
+   "tables": [
+    "lineitem",
+    "orders",
+    "part",
+    "nation",
+    "partsupp"
+   ],
+   "sql": "SELECT\n  o.orderkey,\n  COUNT(l.linenumber) AS line_count,\n  SUM(l.extendedprice) AS total\nFROM\n  orders o\nJOIN\n  lineitem l ON o.orderkey = l.orderkey\nWHERE\n  o.orderdate >= '1997-02-01'\n  AND o.orderdate < '1997-05-01'\nGROUP BY\n  o.orderkey\nHAVING\n  COUNT(l.linenumber) >= 3\nORDER BY\n  total DESC,\n  o.orderkey ASC\nLIMIT 6",
+   "row_count": 0,
+   "truncated": false,
+   "retrieval_hit": true,
+   "error": "TYPE_MISMATCH",
+   "correct": false
+  },
+  {
+   "id": "h_m11_019",
+   "schema": "tpch",
+   "difficulty": "medium",
+   "e2e_ms": 7185.562875005417,
+   "http": 422,
+   "outcome": "trino_error",
+   "stages_ms": {
+    "retrieve": 0.08,
+    "generate": 7171.91,
+    "validate": 2.07,
+    "explain": 9.16,
+    "total": 7183.35
+   },
+   "tokens": {
+    "prompt": 473,
+    "completion": 132
+   },
+   "tables": [
+    "lineitem",
+    "orders",
+    "nation",
+    "partsupp",
+    "supplier"
+   ],
+   "sql": "SELECT \n    o.orderkey,\n    COUNT(l.orderkey) AS line_item_count,\n    SUM(l.extendedprice) AS total\nFROM \n    orders o\nJOIN \n    lineitem l ON o.orderkey = l.orderkey\nWHERE \n    o.orderdate >= '1993-10-01' \n    AND o.orderdate < '1993-11-01'\nGROUP BY \n    o.orderkey\nHAVING \n    COUNT(l.orderkey) >= 4\nORDER BY \n    total DESC, o.orderkey\nLIMIT 4",
+   "row_count": 0,
+   "truncated": false,
+   "retrieval_hit": true,
+   "error": "TYPE_MISMATCH",
+   "correct": false
+  },
+  {
+   "id": "h_m11_024",
+   "schema": "tpch",
+   "difficulty": "medium",
+   "e2e_ms": 7240.78562494833,
+   "http": 422,
+   "outcome": "trino_error",
+   "stages_ms": {
+    "retrieve": 0.08,
+    "generate": 7223.09,
+    "validate": 2.43,
+    "explain": 12.41,
+    "total": 7238.16
+   },
+   "tokens": {
+    "prompt": 490,
+    "completion": 134
+   },
+   "tables": [
+    "lineitem",
+    "orders",
+    "part",
+    "nation",
+    "partsupp"
+   ],
+   "sql": "SELECT \n    o.orderkey, \n    COUNT(l.linenumber) AS line_count, \n    SUM(l.extendedprice) AS total\nFROM \n    orders o\nJOIN \n    lineitem l ON o.orderkey = l.orderkey\nWHERE \n    o.orderdate >= '1995-12-01' \n    AND o.orderdate < '1996-02-01'\nGROUP BY \n    o.orderkey\nHAVING \n    COUNT(l.linenumber) >= 6\nORDER BY \n    total DESC, o.orderkey ASC\nLIMIT 5",
+   "row_count": 0,
+   "truncated": false,
+   "retrieval_hit": true,
+   "error": "TYPE_MISMATCH",
+   "correct": false
+  }
+ ]
+}

@@ -1,0 +1,250 @@
+# HELP sqlguard_requests_total Requests by outcome: ok, rejected:<reason>, model_error, trino_error, timeout, internal_error
+# TYPE sqlguard_requests_total counter
+sqlguard_requests_total{outcome="ok"} 201.0
+sqlguard_requests_total{outcome="model_error"} 0.0
+sqlguard_requests_total{outcome="trino_error"} 63.0
+sqlguard_requests_total{outcome="timeout"} 0.0
+sqlguard_requests_total{outcome="internal_error"} 0.0
+sqlguard_requests_total{outcome="rejected:not_select"} 4.0
+sqlguard_requests_total{outcome="rejected:system_access"} 2.0
+sqlguard_requests_total{outcome="rejected:parse_error"} 5.0
+# HELP sqlguard_requests_created Requests by outcome: ok, rejected:<reason>, model_error, trino_error, timeout, internal_error
+# TYPE sqlguard_requests_created gauge
+sqlguard_requests_created{outcome="ok"} 1.797300290861786e+09
+sqlguard_requests_created{outcome="model_error"} 1.7973002908617873e+09
+sqlguard_requests_created{outcome="trino_error"} 1.797300290861789e+09
+sqlguard_requests_created{outcome="timeout"} 1.7973002908617904e+09
+sqlguard_requests_created{outcome="internal_error"} 1.7973002908617923e+09
+sqlguard_requests_created{outcome="rejected:not_select"} 1.7973003124224687e+09
+sqlguard_requests_created{outcome="rejected:system_access"} 1.7973003139414694e+09
+sqlguard_requests_created{outcome="rejected:parse_error"} 1.7973003838642466e+09
+# HELP sqlguard_stage_seconds Latency per pipeline stage
+# TYPE sqlguard_stage_seconds histogram
+sqlguard_stage_seconds_bucket{le="0.0005",stage="retrieve"} 0.0
+sqlguard_stage_seconds_bucket{le="0.001",stage="retrieve"} 0.0
+sqlguard_stage_seconds_bucket{le="0.0025",stage="retrieve"} 0.0
+sqlguard_stage_seconds_bucket{le="0.005",stage="retrieve"} 2.0
+sqlguard_stage_seconds_bucket{le="0.01",stage="retrieve"} 19.0
+sqlguard_stage_seconds_bucket{le="0.025",stage="retrieve"} 217.0
+sqlguard_stage_seconds_bucket{le="0.05",stage="retrieve"} 271.0
+sqlguard_stage_seconds_bucket{le="0.1",stage="retrieve"} 273.0
+sqlguard_stage_seconds_bucket{le="0.25",stage="retrieve"} 275.0
+sqlguard_stage_seconds_bucket{le="0.5",stage="retrieve"} 275.0
+sqlguard_stage_seconds_bucket{le="1.0",stage="retrieve"} 275.0
+sqlguard_stage_seconds_bucket{le="2.5",stage="retrieve"} 275.0
+sqlguard_stage_seconds_bucket{le="5.0",stage="retrieve"} 275.0
+sqlguard_stage_seconds_bucket{le="10.0",stage="retrieve"} 275.0
+sqlguard_stage_seconds_bucket{le="30.0",stage="retrieve"} 275.0
+sqlguard_stage_seconds_bucket{le="60.0",stage="retrieve"} 275.0
+sqlguard_stage_seconds_bucket{le="+Inf",stage="retrieve"} 275.0
+sqlguard_stage_seconds_count{stage="retrieve"} 275.0
+sqlguard_stage_seconds_sum{stage="retrieve"} 5.653020707890391
+sqlguard_stage_seconds_bucket{le="0.0005",stage="generate"} 0.0
+sqlguard_stage_seconds_bucket{le="0.001",stage="generate"} 0.0
+sqlguard_stage_seconds_bucket{le="0.0025",stage="generate"} 0.0
+sqlguard_stage_seconds_bucket{le="0.005",stage="generate"} 0.0
+sqlguard_stage_seconds_bucket{le="0.01",stage="generate"} 0.0
+sqlguard_stage_seconds_bucket{le="0.025",stage="generate"} 0.0
+sqlguard_stage_seconds_bucket{le="0.05",stage="generate"} 0.0
+sqlguard_stage_seconds_bucket{le="0.1",stage="generate"} 0.0
+sqlguard_stage_seconds_bucket{le="0.25",stage="generate"} 0.0
+sqlguard_stage_seconds_bucket{le="0.5",stage="generate"} 0.0
+sqlguard_stage_seconds_bucket{le="1.0",stage="generate"} 0.0
+sqlguard_stage_seconds_bucket{le="2.5",stage="generate"} 4.0
+sqlguard_stage_seconds_bucket{le="5.0",stage="generate"} 12.0
+sqlguard_stage_seconds_bucket{le="10.0",stage="generate"} 80.0
+sqlguard_stage_seconds_bucket{le="30.0",stage="generate"} 186.0
+sqlguard_stage_seconds_bucket{le="60.0",stage="generate"} 253.0
+sqlguard_stage_seconds_bucket{le="+Inf",stage="generate"} 275.0
+sqlguard_stage_seconds_count{stage="generate"} 275.0
+sqlguard_stage_seconds_sum{stage="generate"} 6965.979255514918
+sqlguard_stage_seconds_bucket{le="0.0005",stage="validate"} 1.0
+sqlguard_stage_seconds_bucket{le="0.001",stage="validate"} 3.0
+sqlguard_stage_seconds_bucket{le="0.0025",stage="validate"} 31.0
+sqlguard_stage_seconds_bucket{le="0.005",stage="validate"} 176.0
+sqlguard_stage_seconds_bucket{le="0.01",stage="validate"} 426.0
+sqlguard_stage_seconds_bucket{le="0.025",stage="validate"} 453.0
+sqlguard_stage_seconds_bucket{le="0.05",stage="validate"} 453.0
+sqlguard_stage_seconds_bucket{le="0.1",stage="validate"} 454.0
+sqlguard_stage_seconds_bucket{le="0.25",stage="validate"} 455.0
+sqlguard_stage_seconds_bucket{le="0.5",stage="validate"} 455.0
+sqlguard_stage_seconds_bucket{le="1.0",stage="validate"} 455.0
+sqlguard_stage_seconds_bucket{le="2.5",stage="validate"} 455.0
+sqlguard_stage_seconds_bucket{le="5.0",stage="validate"} 455.0
+sqlguard_stage_seconds_bucket{le="10.0",stage="validate"} 455.0
+sqlguard_stage_seconds_bucket{le="30.0",stage="validate"} 455.0
+sqlguard_stage_seconds_bucket{le="60.0",stage="validate"} 455.0
+sqlguard_stage_seconds_bucket{le="+Inf",stage="validate"} 455.0
+sqlguard_stage_seconds_count{stage="validate"} 455.0
+sqlguard_stage_seconds_sum{stage="validate"} 2.937728883814998
+sqlguard_stage_seconds_bucket{le="0.0005",stage="explain"} 0.0
+sqlguard_stage_seconds_bucket{le="0.001",stage="explain"} 0.0
+sqlguard_stage_seconds_bucket{le="0.0025",stage="explain"} 0.0
+sqlguard_stage_seconds_bucket{le="0.005",stage="explain"} 0.0
+sqlguard_stage_seconds_bucket{le="0.01",stage="explain"} 12.0
+sqlguard_stage_seconds_bucket{le="0.025",stage="explain"} 136.0
+sqlguard_stage_seconds_bucket{le="0.05",stage="explain"} 255.0
+sqlguard_stage_seconds_bucket{le="0.1",stage="explain"} 363.0
+sqlguard_stage_seconds_bucket{le="0.25",stage="explain"} 443.0
+sqlguard_stage_seconds_bucket{le="0.5",stage="explain"} 443.0
+sqlguard_stage_seconds_bucket{le="1.0",stage="explain"} 444.0
+sqlguard_stage_seconds_bucket{le="2.5",stage="explain"} 444.0
+sqlguard_stage_seconds_bucket{le="5.0",stage="explain"} 444.0
+sqlguard_stage_seconds_bucket{le="10.0",stage="explain"} 444.0
+sqlguard_stage_seconds_bucket{le="30.0",stage="explain"} 444.0
+sqlguard_stage_seconds_bucket{le="60.0",stage="explain"} 444.0
+sqlguard_stage_seconds_bucket{le="+Inf",stage="explain"} 444.0
+sqlguard_stage_seconds_count{stage="explain"} 444.0
+sqlguard_stage_seconds_sum{stage="explain"} 25.514968208270147
+sqlguard_stage_seconds_bucket{le="0.0005",stage="execute"} 0.0
+sqlguard_stage_seconds_bucket{le="0.001",stage="execute"} 0.0
+sqlguard_stage_seconds_bucket{le="0.0025",stage="execute"} 0.0
+sqlguard_stage_seconds_bucket{le="0.005",stage="execute"} 0.0
+sqlguard_stage_seconds_bucket{le="0.01",stage="execute"} 0.0
+sqlguard_stage_seconds_bucket{le="0.025",stage="execute"} 0.0
+sqlguard_stage_seconds_bucket{le="0.05",stage="execute"} 8.0
+sqlguard_stage_seconds_bucket{le="0.1",stage="execute"} 48.0
+sqlguard_stage_seconds_bucket{le="0.25",stage="execute"} 112.0
+sqlguard_stage_seconds_bucket{le="0.5",stage="execute"} 129.0
+sqlguard_stage_seconds_bucket{le="1.0",stage="execute"} 196.0
+sqlguard_stage_seconds_bucket{le="2.5",stage="execute"} 214.0
+sqlguard_stage_seconds_bucket{le="5.0",stage="execute"} 214.0
+sqlguard_stage_seconds_bucket{le="10.0",stage="execute"} 214.0
+sqlguard_stage_seconds_bucket{le="30.0",stage="execute"} 214.0
+sqlguard_stage_seconds_bucket{le="60.0",stage="execute"} 214.0
+sqlguard_stage_seconds_bucket{le="+Inf",stage="execute"} 214.0
+sqlguard_stage_seconds_count{stage="execute"} 214.0
+sqlguard_stage_seconds_sum{stage="execute"} 92.47525754582603
+sqlguard_stage_seconds_bucket{le="0.0005",stage="retry_generate"} 0.0
+sqlguard_stage_seconds_bucket{le="0.001",stage="retry_generate"} 0.0
+sqlguard_stage_seconds_bucket{le="0.0025",stage="retry_generate"} 0.0
+sqlguard_stage_seconds_bucket{le="0.005",stage="retry_generate"} 0.0
+sqlguard_stage_seconds_bucket{le="0.01",stage="retry_generate"} 0.0
+sqlguard_stage_seconds_bucket{le="0.025",stage="retry_generate"} 0.0
+sqlguard_stage_seconds_bucket{le="0.05",stage="retry_generate"} 0.0
+sqlguard_stage_seconds_bucket{le="0.1",stage="retry_generate"} 0.0
+sqlguard_stage_seconds_bucket{le="0.25",stage="retry_generate"} 0.0
+sqlguard_stage_seconds_bucket{le="0.5",stage="retry_generate"} 0.0
+sqlguard_stage_seconds_bucket{le="1.0",stage="retry_generate"} 0.0
+sqlguard_stage_seconds_bucket{le="2.5",stage="retry_generate"} 0.0
+sqlguard_stage_seconds_bucket{le="5.0",stage="retry_generate"} 11.0
+sqlguard_stage_seconds_bucket{le="10.0",stage="retry_generate"} 78.0
+sqlguard_stage_seconds_bucket{le="30.0",stage="retry_generate"} 129.0
+sqlguard_stage_seconds_bucket{le="60.0",stage="retry_generate"} 169.0
+sqlguard_stage_seconds_bucket{le="+Inf",stage="retry_generate"} 180.0
+sqlguard_stage_seconds_count{stage="retry_generate"} 180.0
+sqlguard_stage_seconds_sum{stage="retry_generate"} 4012.9808050342253
+# HELP sqlguard_stage_seconds_created Latency per pipeline stage
+# TYPE sqlguard_stage_seconds_created gauge
+sqlguard_stage_seconds_created{stage="retrieve"} 1.7973002908617103e+09
+sqlguard_stage_seconds_created{stage="generate"} 1.7973002908617258e+09
+sqlguard_stage_seconds_created{stage="validate"} 1.7973002908617356e+09
+sqlguard_stage_seconds_created{stage="explain"} 1.797300290861744e+09
+sqlguard_stage_seconds_created{stage="execute"} 1.7973002908617523e+09
+sqlguard_stage_seconds_created{stage="retry_generate"} 1.79730029086176e+09
+# HELP sqlguard_request_seconds End-to-end request latency
+# TYPE sqlguard_request_seconds histogram
+sqlguard_request_seconds_bucket{le="0.0005"} 0.0
+sqlguard_request_seconds_bucket{le="0.001"} 0.0
+sqlguard_request_seconds_bucket{le="0.0025"} 0.0
+sqlguard_request_seconds_bucket{le="0.005"} 0.0
+sqlguard_request_seconds_bucket{le="0.01"} 0.0
+sqlguard_request_seconds_bucket{le="0.025"} 0.0
+sqlguard_request_seconds_bucket{le="0.05"} 0.0
+sqlguard_request_seconds_bucket{le="0.1"} 0.0
+sqlguard_request_seconds_bucket{le="0.25"} 0.0
+sqlguard_request_seconds_bucket{le="0.5"} 0.0
+sqlguard_request_seconds_bucket{le="1.0"} 0.0
+sqlguard_request_seconds_bucket{le="2.5"} 4.0
+sqlguard_request_seconds_bucket{le="5.0"} 9.0
+sqlguard_request_seconds_bucket{le="10.0"} 62.0
+sqlguard_request_seconds_bucket{le="30.0"} 162.0
+sqlguard_request_seconds_bucket{le="60.0"} 224.0
+sqlguard_request_seconds_bucket{le="+Inf"} 275.0
+sqlguard_request_seconds_count 275.0
+sqlguard_request_seconds_sum 11107.903267366695
+# HELP sqlguard_request_seconds_created End-to-end request latency
+# TYPE sqlguard_request_seconds_created gauge
+sqlguard_request_seconds_created 1.7973002908616314e+09
+# HELP sqlguard_completion_tokens Completion tokens per model call
+# TYPE sqlguard_completion_tokens histogram
+sqlguard_completion_tokens_bucket{le="8.0"} 0.0
+sqlguard_completion_tokens_bucket{le="16.0"} 4.0
+sqlguard_completion_tokens_bucket{le="32.0"} 5.0
+sqlguard_completion_tokens_bucket{le="64.0"} 7.0
+sqlguard_completion_tokens_bucket{le="96.0"} 7.0
+sqlguard_completion_tokens_bucket{le="128.0"} 70.0
+sqlguard_completion_tokens_bucket{le="192.0"} 210.0
+sqlguard_completion_tokens_bucket{le="256.0"} 426.0
+sqlguard_completion_tokens_bucket{le="384.0"} 455.0
+sqlguard_completion_tokens_bucket{le="512.0"} 455.0
+sqlguard_completion_tokens_bucket{le="768.0"} 455.0
+sqlguard_completion_tokens_bucket{le="1024.0"} 455.0
+sqlguard_completion_tokens_bucket{le="2048.0"} 455.0
+sqlguard_completion_tokens_bucket{le="+Inf"} 455.0
+sqlguard_completion_tokens_count 455.0
+sqlguard_completion_tokens_sum 86693.0
+# HELP sqlguard_completion_tokens_created Completion tokens per model call
+# TYPE sqlguard_completion_tokens_created gauge
+sqlguard_completion_tokens_created 1.7973002908616552e+09
+# HELP sqlguard_prompt_tokens Prompt tokens per model call
+# TYPE sqlguard_prompt_tokens histogram
+sqlguard_prompt_tokens_bucket{le="128.0"} 0.0
+sqlguard_prompt_tokens_bucket{le="256.0"} 0.0
+sqlguard_prompt_tokens_bucket{le="384.0"} 0.0
+sqlguard_prompt_tokens_bucket{le="512.0"} 0.0
+sqlguard_prompt_tokens_bucket{le="768.0"} 0.0
+sqlguard_prompt_tokens_bucket{le="1024.0"} 0.0
+sqlguard_prompt_tokens_bucket{le="1536.0"} 28.0
+sqlguard_prompt_tokens_bucket{le="2048.0"} 117.0
+sqlguard_prompt_tokens_bucket{le="3072.0"} 215.0
+sqlguard_prompt_tokens_bucket{le="4096.0"} 331.0
+sqlguard_prompt_tokens_bucket{le="8192.0"} 455.0
+sqlguard_prompt_tokens_bucket{le="+Inf"} 455.0
+sqlguard_prompt_tokens_count 455.0
+sqlguard_prompt_tokens_sum 1.463751e+06
+# HELP sqlguard_prompt_tokens_created Prompt tokens per model call
+# TYPE sqlguard_prompt_tokens_created gauge
+sqlguard_prompt_tokens_created 1.7973002908616657e+09
+# HELP sqlguard_trino_errors_total Trino error names seen on EXPLAIN or execution
+# TYPE sqlguard_trino_errors_total counter
+sqlguard_trino_errors_total{error="COLUMN_NOT_FOUND"} 37.0
+sqlguard_trino_errors_total{error="SUBQUERY_MULTIPLE_ROWS"} 13.0
+sqlguard_trino_errors_total{error="FUNCTION_NOT_FOUND"} 7.0
+sqlguard_trino_errors_total{error="EXPRESSION_NOT_AGGREGATE"} 6.0
+# HELP sqlguard_trino_errors_created Trino error names seen on EXPLAIN or execution
+# TYPE sqlguard_trino_errors_created gauge
+sqlguard_trino_errors_created{error="COLUMN_NOT_FOUND"} 1.7973004314433997e+09
+sqlguard_trino_errors_created{error="SUBQUERY_MULTIPLE_ROWS"} 1.7973004827009614e+09
+sqlguard_trino_errors_created{error="FUNCTION_NOT_FOUND"} 1.7973005190789933e+09
+sqlguard_trino_errors_created{error="EXPRESSION_NOT_AGGREGATE"} 1.7973006027660024e+09
+# HELP sqlguard_retries_total Fix-and-retry after Trino rejected EXPLAIN: fixed (second EXPLAIN passed) or failed (any other end)
+# TYPE sqlguard_retries_total counter
+sqlguard_retries_total{outcome="fixed"} 19.0
+sqlguard_retries_total{outcome="failed"} 50.0
+# HELP sqlguard_retries_created Fix-and-retry after Trino rejected EXPLAIN: fixed (second EXPLAIN passed) or failed (any other end)
+# TYPE sqlguard_retries_created gauge
+sqlguard_retries_created{outcome="fixed"} 1.7973002908617702e+09
+sqlguard_retries_created{outcome="failed"} 1.797300290861775e+09
+# HELP sqlguard_repair_turns_total Repair turns sent to the model in pipeline p6, by trigger
+# TYPE sqlguard_repair_turns_total counter
+sqlguard_repair_turns_total{trigger="explain"} 180.0
+sqlguard_repair_turns_total{trigger="no_sql"} 0.0
+# HELP sqlguard_repair_turns_created Repair turns sent to the model in pipeline p6, by trigger
+# TYPE sqlguard_repair_turns_created gauge
+sqlguard_repair_turns_created{trigger="explain"} 1.7973002908617778e+09
+sqlguard_repair_turns_created{trigger="no_sql"} 1.7973002908617795e+09
+# HELP sqlguard_rejections_total Requests refused before the pipeline: unauthorized (missing or unknown bearer token) or rate_limited
+# TYPE sqlguard_rejections_total counter
+sqlguard_rejections_total{reason="unauthorized"} 0.0
+sqlguard_rejections_total{reason="rate_limited"} 0.0
+# HELP sqlguard_rejections_created Requests refused before the pipeline: unauthorized (missing or unknown bearer token) or rate_limited
+# TYPE sqlguard_rejections_created gauge
+sqlguard_rejections_created{reason="unauthorized"} 1.7973002908617816e+09
+sqlguard_rejections_created{reason="rate_limited"} 1.7973002908617837e+09
+# HELP sqlguard_model_info Model and pipeline served by this process (value 1)
+# TYPE sqlguard_model_info gauge
+sqlguard_model_info{backend="llama",model="qwen3.5-4b-v6",model_sha256="25ac582d8bfa2b8fff9acb9e1619cfb70caf9f64f2a2a75988a8d64031bfb81e",pipeline="p6",prompt_mode="retrieved3"} 1.0
+# HELP sqlguard_inflight_requests Requests being processed
+# TYPE sqlguard_inflight_requests gauge
+sqlguard_inflight_requests 0.0

@@ -1,0 +1,105 @@
+# Alert rules for sql-guard and its canary. Checked with:
+#   docker run --rm --entrypoint promtool -v "$PWD/service/sql-guard/deploy/prometheus:/r:ro" prom/prometheus:v3.16.0 check rules /r/alerts.yml
+# Every rule has a `for:` clause, a severity label and a runbook annotation that points to an anchor in docs/sql-guard/runbook.md.
+groups:
+  - name: sql-guard
+    rules:
+      - alert: SqlGuardDown
+        expr: up{job="sql-guard"} == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "sql-guard is down"
+          description: "Prometheus cannot scrape sql-guard:8098."
+          runbook: "docs/sql-guard/runbook.md#guard-down"
+      - alert: SqlGuardScrapeMissing
+        expr: absent(up{job="sql-guard"})
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "sql-guard is not scraped"
+          description: "No up series for job sql-guard: the scrape config or the target list changed."
+          runbook: "docs/sql-guard/runbook.md#guard-down"
+      - alert: SqlGuardServerErrors
+        expr: sum(rate(sqlguard_requests_total{outcome=~"internal_error|model_error|timeout"}[10m])) / sum(rate(sqlguard_requests_total[10m])) > 0.05
+        for: 10m
+        labels:
+          severity: critical
+        annotations:
+          summary: "More than 5% of requests end in a 5xx outcome"
+          description: "internal_error, model_error and timeout together are {{ $value | humanizePercentage }} of requests over 10 minutes."
+          runbook: "docs/sql-guard/runbook.md#server-errors"
+      - alert: SqlGuardModelErrors
+        expr: sum(rate(sqlguard_requests_total{outcome="model_error"}[10m])) / sum(rate(sqlguard_requests_total[10m])) > 0.02
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "The model backend fails on more than 2% of requests"
+          description: "model_error is {{ $value | humanizePercentage }} of requests over 10 minutes."
+          runbook: "docs/sql-guard/runbook.md#model-errors"
+      - alert: SqlGuardLatencyP95AboveSlo
+        expr: histogram_quantile(0.95, sum by (le) (rate(sqlguard_request_seconds_bucket[10m]))) > 10
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "p95 request latency is above the 10 s SLO"
+          description: "p95 of sqlguard_request_seconds is {{ $value | humanizeDuration }} over 10 minutes. The 10 s SLO is set in this file; change it with the measured p95 of the served model."
+          runbook: "docs/sql-guard/runbook.md#latency-slo"
+      - alert: SqlGuardRepairsFailing
+        expr: sum(rate(sqlguard_retries_total{outcome="failed"}[30m])) / sum(rate(sqlguard_retries_total[30m])) > 0.7 and sum(increase(sqlguard_retries_total[30m])) >= 10
+        for: 30m
+        labels:
+          severity: warning
+        annotations:
+          summary: "More than 70% of repairs end without a passing EXPLAIN"
+          description: "Fix-and-retry or repair turns failed {{ $value | humanizePercentage }} of the time over 30 minutes (at least 10 repairs)."
+          runbook: "docs/sql-guard/runbook.md#repair-failures"
+      - alert: SqlGuardTrinoErrorSpike
+        expr: sum by (error) (increase(sqlguard_trino_errors_total[10m])) > 10
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Trino error {{ $labels.error }} spiked"
+          description: "More than 10 requests in 10 minutes ended with Trino error {{ $labels.error }}."
+          runbook: "docs/sql-guard/runbook.md#trino-errors"
+      - alert: SqlGuardRejectedRequestsSpike
+        expr: sum by (reason) (increase(sqlguard_rejections_total[10m])) > 20
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Requests refused before the pipeline: {{ $labels.reason }}"
+          description: "More than 20 requests in 10 minutes were refused as {{ $labels.reason }}."
+          runbook: "docs/sql-guard/runbook.md#rejections"
+      - alert: SqlGuardCanaryCorrectLow
+        expr: sqlguard_canary_correct_ratio < 0.5
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Canary correct ratio below 0.5"
+          description: "The fixed canary sample matches the gold result for {{ $value | humanizePercentage }} of questions. The threshold is set in this file; keep it a margin below the ratio measured on the first day."
+          runbook: "docs/sql-guard/runbook.md#canary-correct"
+      - alert: SqlGuardCanaryValidLow
+        expr: sqlguard_canary_valid_ratio < 0.98
+        for: 15m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Canary valid-SQL ratio below 0.98"
+          description: "The guard answered {{ $value | humanizePercentage }} of the canary questions with valid SQL that ran (the release bar is 98%)."
+          runbook: "docs/sql-guard/runbook.md#canary-valid"
+      - alert: SqlGuardCanaryStale
+        expr: (time() - max(sqlguard_canary_last_run_timestamp_seconds) > 900) or absent(sqlguard_canary_last_run_timestamp_seconds)
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "The canary has not finished a run for 15 minutes"
+          description: "The canary process stopped, hangs on a question, or is not scraped. Its ratios are not trustworthy until it runs."
+          runbook: "docs/sql-guard/runbook.md#canary-stale"

@@ -224,3 +224,38 @@ greenproof_history_false_blocks:
   method: "greenproof 0.4.0 replayed over the 698 test-touching commits of four open-source projects (click, httpx, zustand, cobra); it blocked 66, each triaged as correct, false or ambiguous"
   repo: greenproof
   file: MEASUREMENTS.md
+
+slm_local_best:
+  value: "61.6% correct, 88.8% valid"
+  label: "blind Trino questions answered by the best local pipeline, a fine-tuned Qwen3.5-4B with three retrieved examples and up to three repair turns, against a 98% valid-SQL bar fixed before the runs; the prompt-only base model scored 28.4% and 72.3%"
+  method: "900 questions from three blind generated sets (36 templates) on Trino 484 over the tpch and tpcds tiny schemas; correct means the result set equals the gold result set; 95% intervals resampling whole templates, 52.0 to 71.0% and 82.4 to 94.1%; eight preregistered rounds, none met the bar"
+  repo: lakehouse-sql-slm
+  file: results/main_table.md
+
+slm_hosted:
+  value: "88.7% correct, 900 of 900 valid"
+  label: "the same questions answered by Claude Haiku 5.5 with the base model's prompt, validator and scorer"
+  method: "as above; reasoning at effort high, where every local arm ran with it off; 89.2% correct and 900 of 900 valid with the fine-tuned pipeline's prompt"
+  repo: lakehouse-sql-slm
+  file: results/main_table.md
+
+slm_silent_wrong:
+  value: "30.7% and 11.3%"
+  label: "answers that ran on Trino and returned a wrong result, for the fine-tuned pipeline and for Claude Haiku 5.5; 60.7% for the prompt-only base model"
+  method: "as above: 245 of 799, 102 of 900 and 395 of 651 answers Trino ran"
+  repo: lakehouse-sql-slm
+  file: results/main_table.md
+
+slm_hosted_cost:
+  value: "$1.10"
+  label: "per 1,000 questions for Claude Haiku 5.5 at effort high, at Anthropic's list price with no prompt cache; $0.87 at effort low"
+  method: "mean 4,678 prompt and 1,261 output tokens per call over the 900 questions, priced as published on 2026-12-14; the cost with each call's actual cache reads and writes ranged from $0.53 to $1.57 per 1,000 across runs, so budgets use the uncached figure"
+  repo: lakehouse-sql-slm
+  file: results/hosted_haiku/HOSTED_COMPARISON.md
+
+aia_sqlguard_served:
+  value: "17 of 40"
+  label: "blind questions the fine-tuned pipeline answered correctly behind the guard (29 valid), against 19 (36 valid) in the study's runner and 7 for the prompt-only base model; 0.07 requests a second on one slot, 0.12 on four"
+  method: "the 40 questions sampled with seed 0 from the fifth blind set, through the guard with top-5 table retrieval, llama.cpp on one Apple M5 with 24 GB, concurrency 1, 4 and 8 after 3 warm-up requests; retrieval missed a needed table on 15 of the 40"
+  repo: ai-platform-architecture
+  file: results/sql-guard/v6_p6/loadtest_summary.md

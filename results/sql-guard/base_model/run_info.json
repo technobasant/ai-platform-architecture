@@ -1,0 +1,12 @@
+{
+  "date_utc": "2026-12-05",
+  "model": "Qwen3.5-4B-Q4_K_M.gguf (base model, stand-in for the fine-tune)",
+  "llama_server": {"build": "b12774-171527522", "binary": "/opt/homebrew/bin/llama-server",
+    "np1": "--jinja --reasoning off -ngl 99 -fa on -c 8192 -np 1 --alias qwen3.5-4b --host 127.0.0.1 --port 8097",
+    "np4": "--jinja --reasoning off -ngl 99 -fa on -c 16384 -np 4 --alias qwen3.5-4b --host 127.0.0.1 --port 8097 (4096 tokens per slot)"},
+  "stack": {"trino": "trinodb/trino:484 (4 GB limit)", "sql_guard": "python:3.13.18-slim-bookworm image built from serve/guard/Dockerfile (512 MB limit)",
+    "prometheus": "prom/prometheus:v3.16.0 (tag v3.13.6 does not exist as a plain image on Docker Hub; only v3.13.6-distroless)"},
+  "loadtest": {"questions": "40 from data/test.jsonl, seed 0, same set at every level, 3 unscored warm-up requests", "max_rows": 10000,
+    "mix": {"easy": 10, "medium": 17, "hard": 13, "tpch": 18, "tpcds": 22}, "correct_by_difficulty": {"easy": "7/10", "medium": "0/17", "hard": "0/13"}},
+  "determinism": "np1 c=1/4/8 and np4 c=1 produced byte-identical SQL for all 40 ids; np4 c=4 and c=8 differed in 7 of 40 ids (batched decoding), 7/40 correct in every run"
+}

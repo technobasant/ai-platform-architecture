@@ -1,0 +1,38 @@
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                     8546.
+Pages active:                                 214899.
+Pages inactive:                               212996.
+Pages speculative:                              1037.
+Pages throttled:                                   0.
+Pages wired down:                             440639.
+Pages purgeable:                                   0.
+"Translation faults":                    36976558053.
+Pages copy-on-write:                       484267558.
+Pages zero filled:                        6132707236.
+Pages reactivated:                       13973567511.
+Pages purged:                              979462682.
+File-backed pages:                            153593.
+Anonymous pages:                              275339.
+Pages stored in compressor:                  1194792.
+Pages occupied by compressor:                 640576.
+Decompressions:                          20565756151.
+Compressions:                            21250538477.
+Pageins:                                  1575582671.
+Pageouts:                                    3477307.
+Swapins:                                   769166835.
+Swapouts:                                  853721047.
+Pages tagged:                                 147379.
+Pages tagged resident:                        111540.
+Pages tagged compressed:                       35839.
+Pages tag-storage:                             49152.
+Pages tag-storage holding tags:                 5910.
+Pages tag-storage free:                          184.
+Pages tag-storage non-tag pageable:            42850.
+Pages tag-storage non-tag wired:                 104.
+Bytes of compressed tags:                    5971328.
+Tagged compressions:                       229448921.
+Tagged decompressions:                     226284444.
+slm-serve-prometheus 134.5MiB / 512MiB
+slm-serve-guard 269.3MiB / 512MiB
+slm-serve-trino 1.468GiB / 4GiB
+slm-trino 3.793GiB / 4GiB

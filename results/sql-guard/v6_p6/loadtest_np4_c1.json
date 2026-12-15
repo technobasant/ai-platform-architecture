@@ -1,0 +1,1406 @@
+{
+ "summary": {
+  "label": "np4",
+  "concurrency": 1,
+  "requests": 40,
+  "wall_s": 533.9909376669675,
+  "throughput_rps": 0.07490763827334215,
+  "outcomes": {
+   "ok": 29,
+   "rejected:parse_error": 1,
+   "trino_error": 10
+  },
+  "ok": 29,
+  "correct": 17,
+  "exec_accuracy": 0.425,
+  "exec_accuracy_of_ok": 0.5862068965517241,
+  "retrieval_recall": 0.625,
+  "e2e_ms": {
+   "n": 40,
+   "p50": 12002.331000054255,
+   "p95": 30930.519155750517,
+   "p99": 31615.243985655252,
+   "mean": 13349.252317659557,
+   "max": 31806.444166926667
+  },
+  "stages_ms": {
+   "retrieve": {
+    "n": 40,
+    "p50": 19.73,
+    "p95": 32.236,
+    "p99": 35.9856,
+    "mean": 20.853749999999998,
+    "max": 38.31
+   },
+   "generate": {
+    "n": 40,
+    "p50": 8143.0599999999995,
+    "p95": 13003.1655,
+    "p99": 13154.3951,
+    "mean": 8737.54175,
+    "max": 13216.76
+   },
+   "validate": {
+    "n": 40,
+    "p50": 6.73,
+    "p95": 23.60149999999999,
+    "p99": 27.2861,
+    "mean": 10.51625,
+    "max": 27.68
+   },
+   "explain": {
+    "n": 39,
+    "p50": 83.07,
+    "p95": 169.116,
+    "p99": 179.9392,
+    "mean": 91.35205128205128,
+    "max": 181.52
+   },
+   "execute": {
+    "n": 31,
+    "p50": 152.68,
+    "p95": 794.95,
+    "p99": 948.8019999999999,
+    "mean": 359.66709677419357,
+    "max": 1011.82
+   }
+  },
+  "completion_tokens": {
+   "n": 40,
+   "p50": 219.5,
+   "p95": 872.5999999999997,
+   "p99": 960.0,
+   "mean": 334.825,
+   "max": 960
+  },
+  "llama": {
+   "total_slots": 4,
+   "n_ctx": 8192,
+   "model": "models/gguf/lakehouse-sql-slm/qwen3.5-4b-trino-sql-v6-end-Q4_K_M.gguf",
+   "build": "b12977-1579b0254"
+  }
+ },
+ "requests": [
+  {
+   "id": "dm_e01_003",
+   "schema": "tpcds",
+   "difficulty": "easy",
+   "e2e_ms": 7966.157415881753,
+   "http": 200,
+   "outcome": "ok",
+   "stages_ms": {
+    "retrieve": 29.58,
+    "generate": 7119.7,
+    "validate": 6.29,
+    "explain": 83.07,
+    "execute": 714.89,
+    "total": 7954.32
+   },
+   "tokens": {
+    "prompt": 3319,
+    "completion": 119
+   },
+   "tables": [
+    "store_sales",
+    "date_dim",
+    "promotion",
+    "catalog_sales",
+    "store_returns"
+   ],
+   "sql": "SELECT d.d_moy AS sale_month, COUNT(DISTINCT ss.ss_ticket_number) AS tickets, ROUND(SUM(ss.ss_net_paid) / COUNT(DISTINCT ss.ss_ticket_number), 2) AS avg_ticket_value FROM store_sales AS ss JOIN date_dim AS d ON ss.ss_sold_date_sk = d.d_date_sk WHERE d.d_year = 2001 AND ss.ss_quantity >= 20 GROUP BY d.d_moy HAVING COUNT(DISTINCT ss.ss_ticket_number) >= 70 ORDER BY avg_ticket_value DESC, sale_month LIMIT 10000",
+   "row_count": 12,
+   "truncated": false,
+   "retrieval_hit": true,
+   "error": null,
+   "correct": true
+  },
+  {
+   "id": "dm_e01_013",
+   "schema": "tpcds",
+   "difficulty": "easy",
+   "e2e_ms": 7928.952458081767,
+   "http": 200,
+   "outcome": "ok",
+   "stages_ms": {
+    "retrieve": 24.4,
+    "generate": 7036.25,
+    "validate": 4.74,
+    "explain": 70.0,
+    "execute": 787.62,
+    "total": 7923.24
+   },
+   "tokens": {
+    "prompt": 3760,
+    "completion": 119
+   },
+   "tables": [
+    "store_sales",
+    "date_dim",
+    "promotion",
+    "catalog_sales",
+    "store_returns"
+   ],
+   "sql": "SELECT d.d_moy AS sale_month, COUNT(DISTINCT ss.ss_ticket_number) AS tickets, ROUND(SUM(ss.ss_net_paid) / COUNT(DISTINCT ss.ss_ticket_number), 2) AS avg_ticket_value FROM store_sales AS ss JOIN date_dim AS d ON ss.ss_sold_date_sk = d.d_date_sk WHERE d.d_year = 1999 AND ss.ss_quantity >= 20 GROUP BY d.d_moy HAVING COUNT(DISTINCT ss.ss_ticket_number) >= 60 ORDER BY avg_ticket_value DESC, sale_month LIMIT 10000",
+   "row_count": 12,
+   "truncated": false,
+   "retrieval_hit": true,
+   "error": null,
+   "correct": true
+  },
+  {
+   "id": "dm_e02_009",
+   "schema": "tpcds",
+   "difficulty": "easy",
+   "e2e_ms": 16335.644250037149,
+   "http": 200,
+   "outcome": "ok",
+   "stages_ms": {
+    "retrieve": 22.73,
+    "generate": 7620.36,
+    "validate": 23.21,
+    "explain": 146.67,
+    "retry_generate": 8386.21,
+    "execute": 99.96,
+    "total": 16324.35
+   },
+   "tokens": {
+    "prompt": 3522,
+    "completion": 438
+   },
+   "tables": [
+    "web_sales",
+    "catalog_sales",
+    "date_dim",
+    "item",
+    "web_returns"
+   ],
+   "sql": "SELECT ws_ship_mode_sk, COUNT(*) AS line_count_out, ROUND(CAST(SUM(ws_net_profit) AS DOUBLE) / NULLIF(SUM(ws_ext_sales_price), 0), 4) AS profit_margin, ROUND(CAST(SUM(ws_ext_ship_cost) AS DOUBLE) / NULLIF(SUM(ws_ext_sales_price), 0), 4) AS ship_cost_ratio FROM web_sales WHERE ws_quantity >= 47 AND NOT ws_ship_mode_sk IS NULL GROUP BY ws_ship_mode_sk HAVING COUNT(*) >= 90 ORDER BY profit_margin DESC, ws_ship_mode_sk LIMIT 10000",
+   "row_count": 20,
+   "truncated": false,
+   "retrieval_hit": true,
+   "error": null,
+   "correct": false
+  },
+  {
+   "id": "dm_e02_021",
+   "schema": "tpcds",
+   "difficulty": "easy",
+   "e2e_ms": 7148.575041908771,
+   "http": 200,
+   "outcome": "ok",
+   "stages_ms": {
+    "retrieve": 24.72,
+    "generate": 6921.96,
+    "validate": 4.81,
+    "explain": 73.84,
+    "execute": 117.1,
+    "total": 7142.68
+   },
+   "tokens": {
+    "prompt": 3026,
+    "completion": 117
+   },
+   "tables": [
+    "web_sales",
+    "catalog_sales",
+    "web_site",
+    "date_dim",
+    "store_sales"
+   ],
+   "sql": "SELECT ws_ship_mode_sk, COUNT(DISTINCT ws_order_number) AS order_count, SUM(CASE WHEN ws_ship_date_sk - ws_sold_date_sk > 70 THEN 1 ELSE 0 END) AS slow_lines, ROUND(AVG(ws_ship_date_sk - ws_sold_date_sk), 1) AS avg_days_to_ship FROM web_sales WHERE ws_quantity >= 30 AND ws_sales_price >= 20 GROUP BY ws_ship_mode_sk HAVING COUNT(*) >= 100 ORDER BY slow_lines DESC, ws_ship_mode_sk LIMIT 10000",
+   "row_count": 20,
+   "truncated": false,
+   "retrieval_hit": true,
+   "error": null,
+   "correct": true
+  },
+  {
+   "id": "dm_h01_004",
+   "schema": "tpcds",
+   "difficulty": "hard",
+   "e2e_ms": 12056.155291153118,
+   "http": 422,
+   "outcome": "rejected:parse_error",
+   "stages_ms": {
+    "retrieve": 14.44,
+    "generate": 12029.12,
+    "validate": 5.51,
+    "total": 12049.37
+   },
+   "tokens": {
+    "prompt": 4480,
+    "completion": 270
+   },
+   "tables": [
+    "web_sales",
+    "promotion",
+    "web_site",
+    "store_sales",
+    "catalog_returns"
+   ],
+   "sql": "SELECT 'store' AS channel, rtrim(i.i_class) AS item_class, ROUND(SUM(ss.ss_net_paid), 2) AS net_paid FROM store_sales ss JOIN item i ON ss.ss_item_sk = i.i_item_sk JOIN date_dim d ON ss.ss_sold_date_sk = d.d_date_sk WHERE i.i_category = 'Sports' AND d.d_year = 2001 GROUP BY i.i_class UNION ALL SELECT 'web', rtrim(i.i_class), ROUND(SUM(ws.ws_net_paid), 2) FROM web_sales ws JOIN item i ON ws.ws_item_sk = i.i_item_sk JOIN date_dim d ON ws.ws_sold_date_sk = d.d_date_sk WHERE i.i_category = 'Sports' AND d.d_year = 2001 GROUP BY i.i_class INTO TABLE @classes_result SELECT channel, item_class, net_paid, ROUND(CAST(net_paid AS double) * 100 / (SELECT SUM(net_paid) FROM @classes_result WHERE channel = 'store'), 2) AS pct_of_store FROM @classes_result WHERE channel = 'web' AND net_paid * 100 / (SELECT SUM(net_paid) FROM @classes_result WHERE channel = 'store') >= 10 ORDER BY pct_of_store DESC, item_class LIMIT 4",
+   "row_count": 0,
+   "truncated": false,
+   "retrieval_hit": false,
+   "error": "parse_error",
+   "correct": false
+  },
+  {
+   "id": "dm_h01_007",
+   "schema": "tpcds",
+   "difficulty": "hard",
+   "e2e_ms": 12032.292500138283,
+   "http": 200,
+   "outcome": "ok",
+   "stages_ms": {
+    "retrieve": 23.98,
+    "generate": 11073.55,
+    "validate": 8.91,
+    "explain": 127.46,
+    "execute": 788.14,
+    "total": 12022.74
+   },
+   "tokens": {
+    "prompt": 4957,
+    "completion": 204
+   },
+   "tables": [
+    "store_sales",
+    "promotion",
+    "web_sales",
+    "web_site",
+    "store"
+   ],
+   "sql": "SELECT rtrim(i.i_class) AS item_class, ROUND(SUM(ws.ws_net_paid), 2) AS web_revenue, ROUND(SUM(ss.ss_net_paid), 2) AS store_revenue, ROUND(CAST(SUM(ws.ws_net_paid) AS double) * 100 / SUM(ss.ss_net_paid), 2) AS web_share_pct FROM web_sales ws JOIN store_sales ss ON ws.ws_item_sk = ss.ss_item_sk JOIN item i ON ws.ws_item_sk = i.i_item_sk JOIN date_dim d ON ws.ws_sold_date_sk = d.d_date_sk AND ss.ss_sold_date_sk = d.d_date_sk WHERE i.i_category = 'Women' AND d.d_year = 2002 GROUP BY rtrim(i.i_class) HAVING SUM(ws.ws_net_paid) * 100 / NULLIF(SUM(ss.ss_net_paid), 0) >= 10 ORDER BY web_share_pct DESC, item_class LIMIT 4",
+   "row_count": 4,
+   "truncated": false,
+   "retrieval_hit": false,
+   "error": null,
+   "correct": false
+  },
+  {
+   "id": "dm_h01_013",
+   "schema": "tpcds",
+   "difficulty": "hard",
+   "e2e_ms": 27380.306750070304,
+   "http": 422,
+   "outcome": "trino_error",
+   "stages_ms": {
+    "retrieve": 29.25,
+    "generate": 10005.79,
+    "validate": 13.82,
+    "explain": 66.26,
+    "retry_generate": 17220.81,
+    "total": 27373.5
+   },
+   "tokens": {
+    "prompt": 4877,
+    "completion": 800
+   },
+   "tables": [
+    "item",
+    "web_site",
+    "store",
+    "date_dim",
+    "store_returns"
+   ],
+   "sql": "SELECT rtrim(i.i_class) AS item_class, ROUND(SUM(ss.ss_ext_sales_price), 2) AS store_revenue, ROUND(SUM(ws.ws_ext_sales_price), 2) AS web_revenue, ROUND(CAST(SUM(ws.ws_ext_sales_price) AS double) * 100 / SUM(ss.ss_ext_sales_price), 2) AS web_to_store_pct FROM store_sales ss JOIN web_site ws ON ss.ss_store_sk = ws.web_site_sk JOIN item i ON ss.ss_item_sk = i.i_item_sk JOIN date_dim d ON ss.ss_sold_date_sk = d.d_date_sk WHERE i.i_category = 'Home' AND d.d_year = 2000 GROUP BY rtrim(i.i_class) HAVING CAST(SUM(ws.ws_ext_sales_price) AS double) * 100 / SUM(ss.ss_ext_sales_price) >= 10 ORDER BY web_to_store_pct DESC, item_class LIMIT 4",
+   "row_count": 0,
+   "truncated": false,
+   "retrieval_hit": false,
+   "error": "COLUMN_NOT_FOUND",
+   "correct": false
+  },
+  {
+   "id": "dm_h01_018",
+   "schema": "tpcds",
+   "difficulty": "hard",
+   "e2e_ms": 16958.335916977376,
+   "http": 200,
+   "outcome": "ok",
+   "stages_ms": {
+    "retrieve": 14.58,
+    "generate": 9955.57,
+    "validate": 10.46,
+    "explain": 110.82,
+    "retry_generate": 6177.19,
+    "execute": 667.35,
+    "total": 16948.54
+   },
+   "tokens": {
+    "prompt": 4286,
+    "completion": 400
+   },
+   "tables": [
+    "item",
+    "web_site",
+    "store",
+    "date_dim",
+    "store_returns"
+   ],
+   "sql": "SELECT rtrim(i.i_class) AS item_class, ROUND(SUM(ss.ss_ext_sales_price), 2) AS store_revenue, ROUND(SUM(ws.ws_ext_sales_price), 2) AS web_revenue, ROUND(CAST(SUM(ws.ws_ext_sales_price) AS double) * 100 / SUM(ss.ss_ext_sales_price), 2) AS web_to_store_pct FROM store_sales ss JOIN web_sales ws ON ss.ss_item_sk = ws.ws_item_sk JOIN item i ON ss.ss_item_sk = i.i_item_sk JOIN date_dim d ON ss.ss_sold_date_sk = d.d_date_sk WHERE i.i_category = 'Home' AND d.d_year = 1999 GROUP BY rtrim(i.i_class) HAVING CAST(SUM(ws.ws_ext_sales_price) AS double) * 100 / SUM(ss.ss_ext_sales_price) >= 15 ORDER BY web_to_store_pct DESC, item_class LIMIT 5",
+   "row_count": 5,
+   "truncated": false,
+   "retrieval_hit": false,
+   "error": null,
+   "correct": false
+  },
+  {
+   "id": "dm_h02_003",
+   "schema": "tpcds",
+   "difficulty": "hard",
+   "e2e_ms": 12485.91349995695,
+   "http": 200,
+   "outcome": "ok",
+   "stages_ms": {
+    "retrieve": 19.86,
+    "generate": 11642.4,
+    "validate": 6.2,
+    "explain": 65.01,
+    "execute": 744.09,
+    "total": 12477.8
+   },
+   "tokens": {
+    "prompt": 4723,
+    "completion": 214
+   },
+   "tables": [
+    "item",
+    "store",
+    "date_dim",
+    "web_site",
+    "store_returns"
+   ],
+   "sql": "SELECT RTRIM(i.i_category) AS category, ROUND(SUM(ss.ss_ext_sales_price), 2) AS revenue, ROUND(100.0 * SUM(ss.ss_ext_sales_price) / SUM(SUM(ss.ss_ext_sales_price)) OVER (), 2) AS pct_of_total, ROUND(100.0 * SUM(SUM(ss.ss_ext_sales_price)) OVER (ORDER BY SUM(ss.ss_ext_sales_price) DESC, RTRIM(i.i_category)) / SUM(SUM(ss.ss_ext_sales_price)) OVER (), 2) AS cumulative_pct FROM store_sales AS ss JOIN item AS i ON ss.ss_item_sk = i.i_item_sk JOIN date_dim AS d ON ss.ss_sold_date_sk = d.d_date_sk JOIN store AS s ON ss.ss_store_sk = s.s_store_sk WHERE s.s_store_name = 'able' AND d.d_year = 1999 AND d.d_moy BETWEEN 4 AND 10 AND NOT i.i_category IS NULL GROUP BY RTRIM(i.i_category) ORDER BY revenue DESC, category LIMIT 10000",
+   "row_count": 10,
+   "truncated": false,
+   "retrieval_hit": false,
+   "error": null,
+   "correct": false
+  },
+  {
+   "id": "dm_h02_004",
+   "schema": "tpcds",
+   "difficulty": "hard",
+   "e2e_ms": 13860.177957918495,
+   "http": 200,
+   "outcome": "ok",
+   "stages_ms": {
+    "retrieve": 20.49,
+    "generate": 12982.48,
+    "validate": 4.95,
+    "explain": 44.82,
+    "execute": 801.76,
+    "total": 13854.62
+   },
+   "tokens": {
+    "prompt": 5019,
+    "completion": 247
+   },
+   "tables": [
+    "store_sales",
+    "item",
+    "catalog_sales",
+    "date_dim",
+    "web_sales"
+   ],
+   "sql": "WITH cat_rev AS (SELECT RTRIM(i.i_category) AS category, SUM(ss.ss_net_paid) AS revenue FROM store_sales AS ss JOIN item AS i ON ss.ss_item_sk = i.i_item_sk JOIN date_dim AS d ON ss.ss_sold_date_sk = d.d_date_sk JOIN store AS s ON ss.ss_store_sk = s.s_store_sk WHERE s.s_store_name = 'ought' AND d.d_year = 2000 AND d.d_moy BETWEEN 2 AND 8 AND NOT i.i_category IS NULL GROUP BY RTRIM(i.i_category)), ranked AS (SELECT category, revenue, SUM(revenue) OVER (ORDER BY revenue DESC, category) AS running_revenue, SUM(revenue) OVER () AS total_revenue FROM cat_rev) SELECT category, ROUND(revenue, 2) AS net_revenue, ROUND(revenue * 100 / total_revenue, 2) AS pct_of_total, ROUND(revenue * 100 / total_revenue * 100 / SUM(revenue * 100 / total_revenue) OVER (ORDER BY revenue DESC, category), 2) AS running_pct FROM ranked ORDER BY revenue DESC, category LIMIT 10000",
+   "row_count": 10,
+   "truncated": false,
+   "retrieval_hit": false,
+   "error": null,
+   "correct": false
+  },
+  {
+   "id": "dm_h02_005",
+   "schema": "tpcds",
+   "difficulty": "hard",
+   "e2e_ms": 13924.121374962851,
+   "http": 200,
+   "outcome": "ok",
+   "stages_ms": {
+    "retrieve": 26.98,
+    "generate": 13000.34,
+    "validate": 10.67,
+    "explain": 134.27,
+    "execute": 741.05,
+    "total": 13914.26
+   },
+   "tokens": {
+    "prompt": 4888,
+    "completion": 224
+   },
+   "tables": [
+    "store_sales",
+    "item",
+    "catalog_sales",
+    "date_dim",
+    "web_sales"
+   ],
+   "sql": "WITH cat_rev AS (SELECT RTRIM(i.i_category) AS category, ROUND(SUM(ss.ss_net_paid), 2) AS revenue FROM store_sales AS ss JOIN item AS i ON ss.ss_item_sk = i.i_item_sk JOIN date_dim AS d ON ss.ss_sold_date_sk = d.d_date_sk JOIN store AS s ON ss.ss_store_sk = s.s_store_sk WHERE s.s_store_name = 'able' AND d.d_year = 1999 AND d.d_moy BETWEEN 6 AND 9 AND NOT i.i_category IS NULL GROUP BY i.i_category), ranked AS (SELECT category, revenue, SUM(revenue) OVER (ORDER BY revenue DESC, category) AS running_revenue, SUM(revenue) OVER () AS total_revenue FROM cat_rev) SELECT category, ROUND(revenue, 2) AS revenue, ROUND(revenue * 100 / total_revenue, 2) AS pct_of_total, ROUND(running_revenue * 100 / total_revenue, 2) AS running_pct FROM ranked ORDER BY revenue DESC, category LIMIT 10000",
+   "row_count": 10,
+   "truncated": false,
+   "retrieval_hit": false,
+   "error": null,
+   "correct": true
+  },
+  {
+   "id": "dm_h02_013",
+   "schema": "tpcds",
+   "difficulty": "hard",
+   "e2e_ms": 12164.486333960667,
+   "http": 422,
+   "outcome": "trino_error",
+   "stages_ms": {
+    "retrieve": 25.58,
+    "generate": 11294.84,
+    "validate": 10.59,
+    "explain": 51.9,
+    "execute": 772.77,
+    "total": 12156.04
+   },
+   "tokens": {
+    "prompt": 4649,
+    "completion": 239
+   },
+   "tables": [
+    "item",
+    "store",
+    "date_dim",
+    "web_site",
+    "store_returns"
+   ],
+   "sql": "SELECT RTRIM(i.i_category) AS category, ROUND(SUM(cs.cs_ext_sales_price), 2) AS revenue, ROUND(100.0 * SUM(cs.cs_ext_sales_price) / SUM(SUM(cs.cs_ext_sales_price)) OVER (), 2) AS pct_of_total, ROUND(100.0 * SUM(SUM(cs.cs_ext_sales_price)) OVER (ORDER BY SUM(cs.cs_ext_sales_price) DESC, RTRIM(i.i_category)) / SUM(SUM(cs.cs_ext_sales_price)) OVER (), 2) AS cumulative_pct FROM catalog_sales AS cs JOIN item AS i ON cs.cs_item_sk = i.i_item_sk JOIN date_dim AS d ON cs.cs_sold_date_sk = d.d_date_sk JOIN store AS s ON cs.cs_bill_customer_sk = (SELECT ss.ss_customer_sk FROM store_sales AS ss WHERE ss.ss_store_sk = s.s_store_sk AND d.d_date = d.d_date) WHERE s.s_store_name = 'ought' AND d.d_year = 2002 AND d.d_moy BETWEEN 5 AND 9 AND NOT i.i_category IS NULL GROUP BY RTRIM(i.i_category) ORDER BY revenue DESC, category LIMIT 10000",
+   "row_count": 0,
+   "truncated": false,
+   "retrieval_hit": false,
+   "error": "SUBQUERY_MULTIPLE_ROWS",
+   "correct": false
+  },
+  {
+   "id": "dm_h02_024",
+   "schema": "tpcds",
+   "difficulty": "hard",
+   "e2e_ms": 11972.369499970227,
+   "http": 200,
+   "outcome": "ok",
+   "stages_ms": {
+    "retrieve": 18.05,
+    "generate": 11509.65,
+    "validate": 6.13,
+    "explain": 56.44,
+    "execute": 377.39,
+    "total": 11967.88
+   },
+   "tokens": {
+    "prompt": 4850,
+    "completion": 225
+   },
+   "tables": [
+    "store_sales",
+    "item",
+    "catalog_sales",
+    "date_dim",
+    "web_sales"
+   ],
+   "sql": "WITH cat_rev AS (SELECT RTRIM(i.i_category) AS category, ROUND(SUM(ss.ss_net_paid), 2) AS revenue FROM store_sales AS ss JOIN item AS i ON ss.ss_item_sk = i.i_item_sk JOIN date_dim AS d ON ss.ss_sold_date_sk = d.d_date_sk JOIN store AS s ON ss.ss_store_sk = s.s_store_sk WHERE s.s_store_name = 'able' AND d.d_year = 2001 AND d.d_moy BETWEEN 1 AND 6 AND NOT i.i_category IS NULL GROUP BY RTRIM(i.i_category)), ranked AS (SELECT category, revenue, SUM(revenue) OVER (ORDER BY revenue DESC, category) AS running_revenue, SUM(revenue) OVER () AS total_revenue FROM cat_rev) SELECT category, ROUND(revenue, 2) AS revenue, ROUND(revenue * 100 / total_revenue, 2) AS pct_of_total, ROUND(running_revenue * 100 / total_revenue, 2) AS running_pct FROM ranked ORDER BY revenue DESC, category LIMIT 10000",
+   "row_count": 10,
+   "truncated": false,
+   "retrieval_hit": false,
+   "error": null,
+   "correct": true
+  },
+  {
+   "id": "dm_m01_001",
+   "schema": "tpcds",
+   "difficulty": "medium",
+   "e2e_ms": 13213.250417029485,
+   "http": 200,
+   "outcome": "ok",
+   "stages_ms": {
+    "retrieve": 16.6,
+    "generate": 12479.35,
+    "validate": 9.5,
+    "explain": 120.55,
+    "execute": 580.13,
+    "total": 13206.48
+   },
+   "tokens": {
+    "prompt": 4795,
+    "completion": 277
+   },
+   "tables": [
+    "date_dim",
+    "store_sales",
+    "promotion",
+    "item",
+    "web_sales"
+   ],
+   "sql": "SELECT 'store' AS channel, ROUND(SUM(ss.ss_ext_sales_price), 2) AS revenue, COUNT(*) AS sale_lines FROM store_sales AS ss JOIN item AS i ON ss.ss_item_sk = i.i_item_sk JOIN date_dim AS d ON ss.ss_sold_date_sk = d.d_date_sk WHERE i.i_category = 'Sports' AND d.d_year = 2002 AND d.d_qoy = 1 AND ss.ss_quantity >= 25 UNION ALL SELECT 'web', ROUND(SUM(ws.ws_ext_sales_price), 2), COUNT(*) FROM web_sales AS ws JOIN item AS i ON ws.ws_item_sk = i.i_item_sk JOIN date_dim AS d ON ws.ws_sold_date_sk = d.d_date_sk WHERE i.i_category = 'Sports' AND d.d_year = 2002 AND d.d_qoy = 1 AND ws.ws_quantity >= 25 UNION ALL SELECT 'catalog', ROUND(SUM(cs.cs_ext_sales_price), 2), COUNT(*) FROM catalog_sales AS cs JOIN item AS i ON cs.cs_item_sk = i.i_item_sk JOIN date_dim AS d ON cs.cs_sold_date_sk = d.d_date_sk WHERE i.i_category = 'Sports' AND d.d_year = 2002 AND d.d_qoy = 1 AND cs.cs_quantity >= 25 ORDER BY revenue DESC, channel LIMIT 10000",
+   "row_count": 3,
+   "truncated": false,
+   "retrieval_hit": false,
+   "error": null,
+   "correct": false
+  },
+  {
+   "id": "dm_m01_003",
+   "schema": "tpcds",
+   "difficulty": "medium",
+   "e2e_ms": 14278.987207915634,
+   "http": 200,
+   "outcome": "ok",
+   "stages_ms": {
+    "retrieve": 24.47,
+    "generate": 13056.85,
+    "validate": 9.05,
+    "explain": 168.2,
+    "execute": 1011.82,
+    "total": 14270.95
+   },
+   "tokens": {
+    "prompt": 4966,
+    "completion": 280
+   },
+   "tables": [
+    "store_sales",
+    "date_dim",
+    "promotion",
+    "web_sales",
+    "item"
+   ],
+   "sql": "SELECT 'store' AS channel, ROUND(SUM(ss.ss_ext_sales_price), 2) AS revenue, COUNT(*) AS sale_lines FROM store_sales AS ss JOIN date_dim AS d ON ss.ss_sold_date_sk = d.d_date_sk JOIN item AS i ON ss.ss_item_sk = i.i_item_sk WHERE i.i_category = 'Shoes' AND d.d_year = 1999 AND d.d_qoy = 1 AND ss.ss_quantity >= 20 UNION ALL SELECT 'web', ROUND(SUM(ws.ws_ext_sales_price), 2), COUNT(*) FROM web_sales AS ws JOIN date_dim AS d ON ws.ws_sold_date_sk = d.d_date_sk JOIN item AS i ON ws.ws_item_sk = i.i_item_sk WHERE i.i_category = 'Shoes' AND d.d_year = 1999 AND d.d_qoy = 1 AND ws.ws_quantity >= 20 UNION ALL SELECT 'catalog', ROUND(SUM(cs.cs_ext_sales_price), 2), COUNT(*) FROM catalog_sales AS cs JOIN date_dim AS d ON cs.cs_sold_date_sk = d.d_date_sk JOIN item AS i ON cs.cs_item_sk = i.i_item_sk WHERE i.i_category = 'Shoes' AND d.d_year = 1999 AND d.d_qoy = 1 AND cs.cs_quantity >= 20 ORDER BY revenue DESC, channel LIMIT 10000",
+   "row_count": 3,
+   "truncated": false,
+   "retrieval_hit": false,
+   "error": null,
+   "correct": false
+  },
+  {
+   "id": "dm_m01_012",
+   "schema": "tpcds",
+   "difficulty": "medium",
+   "e2e_ms": 31316.187291871756,
+   "http": 422,
+   "outcome": "trino_error",
+   "stages_ms": {
+    "retrieve": 23.03,
+    "generate": 11409.75,
+    "validate": 26.67,
+    "explain": 129.01,
+    "retry_generate": 19679.55,
+    "total": 31308.65
+   },
+   "tokens": {
+    "prompt": 6067,
+    "completion": 868
+   },
+   "tables": [
+    "store_sales",
+    "promotion",
+    "web_sales",
+    "date_dim",
+    "item"
+   ],
+   "sql": "SELECT 'store' AS channel, ROUND(SUM(ss.ss_ext_sales_price), 2) AS revenue, COUNT(*) AS line_count FROM store_sales AS ss JOIN date_dim AS d ON ss.ss_sold_date_sk = d.d_date_sk WHERE d.d_year = 2001 AND d.d_qoy = 1 AND ss.ss_quantity >= 20 UNION ALL SELECT 'web', ROUND(SUM(ws.ws_ext_sales_price), 2), COUNT(*) FROM web_sales AS ws JOIN date_dim AS d ON ws.ws_sold_date_sk = d.d_date_sk WHERE d.d_year = 2001 AND d.d_qoy = 1 AND ws.ws_quantity >= 20 UNION ALL SELECT 'catalog', ROUND(SUM(cs.cs_ext_sales_price), 2), COUNT(*) FROM catalog_sales AS cs JOIN date_dim AS d ON cs.cs_sold_date_sk = d.d_date_sk WHERE d.d_year = 2001 AND d.d_qoy = 1 AND cs.cs_quantity >= 20 GROUP BY channel ORDER BY revenue DESC, channel LIMIT 10000",
+   "row_count": 0,
+   "truncated": false,
+   "retrieval_hit": false,
+   "error": "COLUMN_NOT_FOUND",
+   "correct": false
+  },
+  {
+   "id": "dm_m01_016",
+   "schema": "tpcds",
+   "difficulty": "medium",
+   "e2e_ms": 13983.186083845794,
+   "http": 200,
+   "outcome": "ok",
+   "stages_ms": {
+    "retrieve": 14.13,
+    "generate": 13216.76,
+    "validate": 3.96,
+    "explain": 50.42,
+    "execute": 687.4,
+    "total": 13972.92
+   },
+   "tokens": {
+    "prompt": 4797,
+    "completion": 274
+   },
+   "tables": [
+    "date_dim",
+    "store_sales",
+    "promotion",
+    "item",
+    "web_sales"
+   ],
+   "sql": "SELECT 'store' AS channel, ROUND(SUM(ss.ss_ext_sales_price), 2) AS revenue, COUNT(*) AS sale_lines FROM store_sales AS ss JOIN item AS i ON ss.ss_item_sk = i.i_item_sk JOIN date_dim AS d ON ss.ss_sold_date_sk = d.d_date_sk WHERE i.i_category = 'Children' AND d.d_year = 1999 AND d.d_qoy = 4 AND ss.ss_quantity >= 5 UNION ALL SELECT 'web', ROUND(SUM(ws.ws_ext_sales_price), 2), COUNT(*) FROM web_sales AS ws JOIN item AS i ON ws.ws_item_sk = i.i_item_sk JOIN date_dim AS d ON ws.ws_sold_date_sk = d.d_date_sk WHERE i.i_category = 'Children' AND d.d_year = 1999 AND d.d_qoy = 4 AND ws.ws_quantity >= 5 UNION ALL SELECT 'catalog', ROUND(SUM(cs.cs_ext_sales_price), 2), COUNT(*) FROM catalog_sales AS cs JOIN item AS i ON cs.cs_item_sk = i.i_item_sk JOIN date_dim AS d ON cs.cs_sold_date_sk = d.d_date_sk WHERE i.i_category = 'Children' AND d.d_year = 1999 AND d.d_qoy = 4 AND cs.cs_quantity >= 5 ORDER BY revenue DESC, channel LIMIT 10000",
+   "row_count": 3,
+   "truncated": false,
+   "retrieval_hit": false,
+   "error": null,
+   "correct": false
+  },
+  {
+   "id": "dm_m02_002",
+   "schema": "tpcds",
+   "difficulty": "medium",
+   "e2e_ms": 30910.220832796767,
+   "http": 422,
+   "outcome": "trino_error",
+   "stages_ms": {
+    "retrieve": 15.06,
+    "generate": 10441.75,
+    "validate": 21.07,
+    "explain": 73.64,
+    "retry_generate": 20311.54,
+    "total": 30904.34
+   },
+   "tokens": {
+    "prompt": 3839,
+    "completion": 960
+   },
+   "tables": [
+    "store_sales",
+    "customer",
+    "catalog_returns",
+    "date_dim",
+    "store_returns"
+   ],
+   "sql": "SELECT c.c_customer_id, rtrim(c.c_last_name) AS last_name, COUNT(DISTINCT ss.ss_ticket_number) AS ticket_count, ROUND(SUM(ss.ss_net_paid), 2) AS spent FROM store_sales ss JOIN customer c ON ss.ss_customer_sk = c.c_customer_sk JOIN date_dim d ON ss.ss_sold_date_sk = d.d_date_sk WHERE d.d_year = 2000 AND c.c_preferred_cust_flag = 'Y' GROUP BY c.c_customer_id, c.c_last_name HAVING SUM(ss.ss_net_paid) >= 200 EXCEPT SELECT c.c_customer_id, rtrim(c.c_last_name) AS last_name, COUNT(DISTINCT sr.sr_ticket_number) AS ticket_count, ROUND(SUM(sr.sr_return_amt), 2) AS refunded FROM store_returns sr JOIN customer c ON sr.sr_customer_sk = c.c_customer_sk JOIN date_dim d ON sr.sr_returned_date_sk = d.d_date_sk WHERE d.d_year = 2000 GROUP BY c.c_customer_id, c.c_last_name ORDER BY spent DESC, c.c_customer_id LIMIT 10",
+   "row_count": 0,
+   "truncated": false,
+   "retrieval_hit": true,
+   "error": "COLUMN_NOT_FOUND",
+   "correct": false
+  },
+  {
+   "id": "dm_m02_012",
+   "schema": "tpcds",
+   "difficulty": "medium",
+   "e2e_ms": 31806.444166926667,
+   "http": 422,
+   "outcome": "trino_error",
+   "stages_ms": {
+    "retrieve": 19.18,
+    "generate": 10493.95,
+    "validate": 23.2,
+    "explain": 147.62,
+    "retry_generate": 21060.24,
+    "total": 31796.03
+   },
+   "tokens": {
+    "prompt": 4226,
+    "completion": 960
+   },
+   "tables": [
+    "store_sales",
+    "customer",
+    "catalog_returns",
+    "date_dim",
+    "store_returns"
+   ],
+   "sql": "SELECT c.c_customer_id, rtrim(c.c_last_name) AS last_name, COUNT(DISTINCT ss.ss_ticket_number) AS ticket_count, ROUND(SUM(ss.ss_net_paid), 2) AS spent FROM store_sales ss JOIN customer c ON ss.ss_customer_sk = c.c_customer_sk JOIN date_dim d ON ss.ss_sold_date_sk = d.d_date_sk WHERE d.d_year = 2001 AND c.c_preferred_cust_flag = 'N' GROUP BY c.c_customer_id, c.c_last_name HAVING SUM(ss.ss_net_paid) >= 500 EXCEPT SELECT c.c_customer_id, rtrim(c.c_last_name) AS last_name, COUNT(DISTINCT sr.sr_ticket_number) AS ticket_count, ROUND(SUM(sr.sr_return_amt), 2) AS refunded FROM store_returns sr JOIN customer c ON sr.sr_customer_sk = c.c_customer_sk JOIN date_dim d ON sr.sr_returned_date_sk = d.d_date_sk WHERE d.d_year = 2001 GROUP BY c.c_customer_id, c.c_last_name ORDER BY spent DESC, c.c_customer_id LIMIT 10",
+   "row_count": 0,
+   "truncated": false,
+   "retrieval_hit": true,
+   "error": "COLUMN_NOT_FOUND",
+   "correct": false
+  },
+  {
+   "id": "dm_m02_017",
+   "schema": "tpcds",
+   "difficulty": "medium",
+   "e2e_ms": 26351.77395795472,
+   "http": 422,
+   "outcome": "trino_error",
+   "stages_ms": {
+    "retrieve": 18.82,
+    "generate": 9414.27,
+    "validate": 21.13,
+    "explain": 66.27,
+    "retry_generate": 16785.27,
+    "total": 26343.42
+   },
+   "tokens": {
+    "prompt": 4050,
+    "completion": 784
+   },
+   "tables": [
+    "store_sales",
+    "customer",
+    "catalog_returns",
+    "date_dim",
+    "store_returns"
+   ],
+   "sql": "SELECT c.c_customer_id, rtrim(c.c_last_name) AS last_name, COUNT(DISTINCT ss.ss_ticket_number) AS ticket_count, ROUND(SUM(ss.ss_net_paid), 2) AS spent FROM store_sales ss JOIN customer c ON ss.ss_customer_sk = c.c_customer_sk JOIN date_dim d ON ss.ss_sold_date_sk = d.d_date_sk WHERE d.d_year = 2001 AND c.c_preferred_cust_flag = 'Y' GROUP BY c.c_customer_sk, c.c_last_name HAVING SUM(ss.ss_net_paid) >= 400 EXCEPT SELECT c.c_customer_id, rtrim(c.c_last_name) FROM store_returns sr JOIN customer c ON sr.sr_customer_sk = c.c_customer_sk JOIN date_dim d ON sr.sr_returned_date_sk = d.d_date_sk WHERE d.d_year = 2001 ORDER BY spent DESC, c.c_customer_id LIMIT 5",
+   "row_count": 0,
+   "truncated": false,
+   "retrieval_hit": true,
+   "error": "EXPRESSION_NOT_AGGREGATE",
+   "correct": false
+  },
+  {
+   "id": "dm_m02_018",
+   "schema": "tpcds",
+   "difficulty": "medium",
+   "e2e_ms": 10353.872457984835,
+   "http": 422,
+   "outcome": "trino_error",
+   "stages_ms": {
+    "retrieve": 32.23,
+    "generate": 9823.85,
+    "validate": 4.96,
+    "explain": 103.69,
+    "execute": 379.82,
+    "total": 10345.01
+   },
+   "tokens": {
+    "prompt": 3318,
+    "completion": 194
+   },
+   "tables": [
+    "store_sales",
+    "customer",
+    "store_returns",
+    "store",
+    "catalog_sales"
+   ],
+   "sql": "SELECT c.c_customer_id AS customer_id, rtrim(c.c_last_name) AS last_name, COUNT(ss.ss_ticket_number) AS tickets, ROUND(SUM(ss.ss_net_paid), 2) AS total_spent FROM store_sales ss JOIN customer c ON ss.ss_customer_sk = c.c_customer_sk JOIN date_dim d ON ss.ss_sold_date_sk = d.d_date_sk WHERE d.d_year = 2000 AND c.c_preferred_cust_flag = 'N' AND NOT EXISTS (SELECT 1 FROM store_returns sr WHERE sr.sr_customer_sk = c.c_customer_sk AND sr.sr_returned_date_sk = (SELECT d2.d_date_sk FROM date_dim d2 WHERE d2.d_year = 2000)) GROUP BY c.c_customer_id, c.c_last_name HAVING SUM(ss.ss_net_paid) >= 200 ORDER BY total_spent DESC, customer_id LIMIT 13",
+   "row_count": 0,
+   "truncated": false,
+   "retrieval_hit": false,
+   "error": "SUBQUERY_MULTIPLE_ROWS",
+   "correct": false
+  },
+  {
+   "id": "dm_m02_024",
+   "schema": "tpcds",
+   "difficulty": "medium",
+   "e2e_ms": 21481.493124971166,
+   "http": 422,
+   "outcome": "trino_error",
+   "stages_ms": {
+    "retrieve": 16.73,
+    "generate": 6964.36,
+    "validate": 18.23,
+    "explain": 66.02,
+    "retry_generate": 14386.31,
+    "total": 21473.82
+   },
+   "tokens": {
+    "prompt": 3115,
+    "completion": 675
+   },
+   "tables": [
+    "store_sales",
+    "customer",
+    "store_returns",
+    "store",
+    "catalog_sales"
+   ],
+   "sql": "SELECT c.c_customer_id, rtrim(c.c_last_name) AS last_name, COUNT(DISTINCT ss.ss_ticket_number) AS ticket_count, ROUND(SUM(ss.ss_net_paid), 2) AS total_paid FROM store_sales ss JOIN customer c ON ss.ss_customer_sk = c.c_customer_sk WHERE c.c_preferred_cust_flag = 'Y' AND year(ss.ss_sold_date_sk) = 2001 AND NOT EXISTS (SELECT 1 FROM store_returns sr WHERE sr.sr_customer_sk = c.c_customer_sk AND year(sr.sr_returned_date_sk) = 2001) GROUP BY c.c_customer_id, c.c_last_name HAVING SUM(ss.ss_net_paid) >= 100 ORDER BY total_paid DESC, c.c_customer_id LIMIT 13",
+   "row_count": 0,
+   "truncated": false,
+   "retrieval_hit": false,
+   "error": "FUNCTION_NOT_FOUND",
+   "correct": false
+  },
+  {
+   "id": "hm_e01_001",
+   "schema": "tpch",
+   "difficulty": "easy",
+   "e2e_ms": 4695.841916138306,
+   "http": 200,
+   "outcome": "ok",
+   "stages_ms": {
+    "retrieve": 15.38,
+    "generate": 4598.61,
+    "validate": 4.88,
+    "explain": 34.69,
+    "execute": 37.2,
+    "total": 4690.92
+   },
+   "tokens": {
+    "prompt": 1631,
+    "completion": 109
+   },
+   "tables": [
+    "lineitem",
+    "orders",
+    "part",
+    "customer",
+    "nation"
+   ],
+   "sql": "SELECT QUARTER(shipdate) AS ship_quarter, COUNT(*) AS line_count, SUM(quantity) AS units, ROUND(SUM(extendedprice * (1 - discount)) / SUM(quantity), 2) AS net_price_per_unit FROM lineitem WHERE YEAR(shipdate) = 1996 AND shipmode = 'FOB' AND shipinstruct = 'DELIVER IN PERSON' GROUP BY QUARTER(shipdate) HAVING COUNT(*) >= 50 ORDER BY net_price_per_unit DESC, ship_quarter LIMIT 10000",
+   "row_count": 4,
+   "truncated": false,
+   "retrieval_hit": true,
+   "error": null,
+   "correct": true
+  },
+  {
+   "id": "hm_e01_007",
+   "schema": "tpch",
+   "difficulty": "easy",
+   "e2e_ms": 5402.907541953027,
+   "http": 200,
+   "outcome": "ok",
+   "stages_ms": {
+    "retrieve": 21.13,
+    "generate": 5252.39,
+    "validate": 6.99,
+    "explain": 38.23,
+    "execute": 75.82,
+    "total": 5394.77
+   },
+   "tokens": {
+    "prompt": 1617,
+    "completion": 134
+   },
+   "tables": [
+    "lineitem",
+    "orders",
+    "part",
+    "customer",
+    "nation"
+   ],
+   "sql": "SELECT QUARTER(shipdate) AS quarter_no, COUNT(*) AS line_count, SUM(quantity) AS total_units, ROUND(SUM(extendedprice * (1 - discount)) / NULLIF(SUM(quantity), 0), 2) AS revenue_per_unit FROM lineitem WHERE shipdate >= CAST('1994-01-01' AS DATE) AND shipdate < CAST('1995-01-01' AS DATE) AND shipinstruct = 'COLLECT COD' AND shipmode = 'SHIP' GROUP BY QUARTER(shipdate) HAVING COUNT(*) >= 50 ORDER BY revenue_per_unit DESC, quarter_no LIMIT 10000",
+   "row_count": 4,
+   "truncated": false,
+   "retrieval_hit": true,
+   "error": null,
+   "correct": true
+  },
+  {
+   "id": "hm_e01_017",
+   "schema": "tpch",
+   "difficulty": "easy",
+   "e2e_ms": 5246.301708975807,
+   "http": 200,
+   "outcome": "ok",
+   "stages_ms": {
+    "retrieve": 22.64,
+    "generate": 4954.65,
+    "validate": 6.47,
+    "explain": 103.95,
+    "execute": 152.68,
+    "total": 5240.63
+   },
+   "tokens": {
+    "prompt": 1386,
+    "completion": 110
+   },
+   "tables": [
+    "lineitem",
+    "part",
+    "orders",
+    "customer",
+    "nation"
+   ],
+   "sql": "SELECT QUARTER(shipdate) AS quarter_no, COUNT(*) AS line_count, SUM(quantity) AS total_units, ROUND(SUM(extendedprice * (1 - discount)) / NULLIF(SUM(quantity), 0), 2) AS revenue_per_unit FROM lineitem WHERE shipmode = 'REG AIR' AND shipinstruct = 'NONE' AND YEAR(shipdate) = 1993 GROUP BY QUARTER(shipdate) HAVING COUNT(*) >= 20 ORDER BY revenue_per_unit DESC, quarter_no LIMIT 10000",
+   "row_count": 4,
+   "truncated": false,
+   "retrieval_hit": true,
+   "error": null,
+   "correct": true
+  },
+  {
+   "id": "hm_e02_003",
+   "schema": "tpch",
+   "difficulty": "easy",
+   "e2e_ms": 4582.919208100066,
+   "http": 200,
+   "outcome": "ok",
+   "stages_ms": {
+    "retrieve": 22.67,
+    "generate": 4350.86,
+    "validate": 6.26,
+    "explain": 109.1,
+    "execute": 75.2,
+    "total": 4564.35
+   },
+   "tokens": {
+    "prompt": 1183,
+    "completion": 114
+   },
+   "tables": [
+    "part",
+    "orders",
+    "lineitem",
+    "region",
+    "partsupp"
+   ],
+   "sql": "SELECT CASE WHEN retailprice < 1200 THEN 'Budget' WHEN retailprice < 1550 THEN 'Standard' ELSE 'Premium' END AS price_band, COUNT(*) AS part_count, ROUND(AVG(size), 1) AS avg_size, MIN(retailprice) AS cheapest, MAX(retailprice) AS dearest FROM part WHERE mfgr = 'Manufacturer#4' AND size >= 10 GROUP BY 1 HAVING COUNT(*) >= 40 ORDER BY part_count DESC, price_band LIMIT 10000",
+   "row_count": 3,
+   "truncated": false,
+   "retrieval_hit": true,
+   "error": null,
+   "correct": false
+  },
+  {
+   "id": "hm_e02_009",
+   "schema": "tpch",
+   "difficulty": "easy",
+   "e2e_ms": 5272.34216616489,
+   "http": 200,
+   "outcome": "ok",
+   "stages_ms": {
+    "retrieve": 29.6,
+    "generate": 5126.37,
+    "validate": 5.44,
+    "explain": 50.24,
+    "execute": 55.45,
+    "total": 5267.28
+   },
+   "tokens": {
+    "prompt": 1259,
+    "completion": 117
+   },
+   "tables": [
+    "part",
+    "lineitem",
+    "region",
+    "partsupp",
+    "orders"
+   ],
+   "sql": "SELECT CASE WHEN retailprice < 1250 THEN 'budget' WHEN retailprice < 1650 THEN 'standard' ELSE 'premium' END AS class_of_price, COUNT(*) AS part_count, ROUND(AVG(size), 1) AS avg_size, MIN(retailprice) AS min_price, MAX(retailprice) AS max_price FROM part WHERE mfgr = 'Manufacturer#2' AND size >= 20 GROUP BY 1 HAVING COUNT(*) >= 50 ORDER BY part_count DESC, class_of_price LIMIT 10000",
+   "row_count": 3,
+   "truncated": false,
+   "retrieval_hit": true,
+   "error": null,
+   "correct": true
+  },
+  {
+   "id": "hm_e02_013",
+   "schema": "tpch",
+   "difficulty": "easy",
+   "e2e_ms": 5332.360999891534,
+   "http": 200,
+   "outcome": "ok",
+   "stages_ms": {
+    "retrieve": 13.42,
+    "generate": 5211.51,
+    "validate": 6.13,
+    "explain": 50.62,
+    "execute": 41.45,
+    "total": 5323.68
+   },
+   "tokens": {
+    "prompt": 1416,
+    "completion": 114
+   },
+   "tables": [
+    "part",
+    "orders",
+    "lineitem",
+    "region",
+    "partsupp"
+   ],
+   "sql": "SELECT CASE WHEN retailprice < 1150 THEN 'Budget' WHEN retailprice < 1350 THEN 'Standard' ELSE 'Premium' END AS price_band, COUNT(*) AS part_count, ROUND(AVG(size), 1) AS avg_size, MIN(retailprice) AS cheapest, MAX(retailprice) AS dearest FROM part WHERE mfgr = 'Manufacturer#1' AND size >= 15 GROUP BY 1 HAVING COUNT(*) >= 60 ORDER BY part_count DESC, price_band LIMIT 10000",
+   "row_count": 3,
+   "truncated": false,
+   "retrieval_hit": true,
+   "error": null,
+   "correct": false
+  },
+  {
+   "id": "hm_h01_011",
+   "schema": "tpch",
+   "difficulty": "hard",
+   "e2e_ms": 23006.478332914412,
+   "http": 422,
+   "outcome": "trino_error",
+   "stages_ms": {
+    "retrieve": 11.16,
+    "generate": 7080.71,
+    "validate": 27.68,
+    "explain": 93.37,
+    "retry_generate": 15764.54,
+    "total": 22998.1
+   },
+   "tokens": {
+    "prompt": 2923,
+    "completion": 746
+   },
+   "tables": [
+    "supplier",
+    "lineitem",
+    "orders",
+    "nation",
+    "customer"
+   ],
+   "sql": "SELECT nation_name, revenue_rank, supplier_name, revenue FROM (SELECT n.name AS nation_name, s.name AS supplier_name, SUM(l.extendedprice * (1 - l.discount)) AS revenue, RANK() OVER (PARTITION BY n.name ORDER BY SUM(l.extendedprice * (1 - l.discount)) DESC, s.suppkey) AS revenue_rank FROM lineitem AS l JOIN supplier AS s ON l.suppkey = s.suppkey JOIN nation AS n ON s.nationkey = n.nationkey WHERE l.shipdate >= CAST('1994-01-01' AS DATE) AND l.shipdate < CAST('1994-12-31' AS DATE) AND l.shipmode = 'AIR' GROUP BY n.name, s.name, s.suppkey) AS t WHERE revenue_rank <= 3 ORDER BY nation_name, revenue_rank, t.suppkey LIMIT 10000",
+   "row_count": 0,
+   "truncated": false,
+   "retrieval_hit": true,
+   "error": "COLUMN_NOT_FOUND",
+   "correct": false
+  },
+  {
+   "id": "hm_h01_016",
+   "schema": "tpch",
+   "difficulty": "hard",
+   "e2e_ms": 24872.631707927212,
+   "http": 422,
+   "outcome": "trino_error",
+   "stages_ms": {
+    "retrieve": 15.55,
+    "generate": 8051.33,
+    "validate": 23.44,
+    "explain": 93.63,
+    "retry_generate": 16649.26,
+    "total": 24864.53
+   },
+   "tokens": {
+    "prompt": 2918,
+    "completion": 746
+   },
+   "tables": [
+    "supplier",
+    "lineitem",
+    "orders",
+    "nation",
+    "customer"
+   ],
+   "sql": "SELECT nation_name, revenue_rank, supplier_name, revenue FROM (SELECT n.name AS nation_name, SUM(l.extendedprice * (1 - l.discount)) AS revenue, s.name AS supplier_name, ROW_NUMBER() OVER (PARTITION BY n.name ORDER BY SUM(l.extendedprice * (1 - l.discount)) DESC, s.suppkey) AS revenue_rank FROM lineitem AS l JOIN supplier AS s ON l.suppkey = s.suppkey JOIN nation AS n ON s.nationkey = n.nationkey WHERE l.shipdate >= CAST('1994-01-01' AS DATE) AND l.shipdate < CAST('1994-12-31' AS DATE) AND l.shipmode = 'FOB' GROUP BY n.name, s.name, s.suppkey) AS t WHERE revenue_rank <= 1 ORDER BY nation_name, revenue_rank, t.suppkey LIMIT 10000",
+   "row_count": 0,
+   "truncated": false,
+   "retrieval_hit": true,
+   "error": "COLUMN_NOT_FOUND",
+   "correct": false
+  },
+  {
+   "id": "hm_h01_019",
+   "schema": "tpch",
+   "difficulty": "hard",
+   "e2e_ms": 8961.860333103687,
+   "http": 200,
+   "outcome": "ok",
+   "stages_ms": {
+    "retrieve": 15.28,
+    "generate": 8709.0,
+    "validate": 9.2,
+    "explain": 96.31,
+    "execute": 122.7,
+    "total": 8952.93
+   },
+   "tokens": {
+    "prompt": 1948,
+    "completion": 216
+   },
+   "tables": [
+    "supplier",
+    "orders",
+    "nation",
+    "lineitem",
+    "customer"
+   ],
+   "sql": "WITH supplier_revenue AS (SELECT s.suppkey, s.name AS supplier_name, s.nationkey, SUM(l.extendedprice * (1 - l.discount)) AS revenue FROM lineitem AS l JOIN supplier AS s ON l.suppkey = s.suppkey WHERE l.shipmode = 'AIR' AND l.shipdate >= CAST('1992-01-01' AS DATE) AND l.shipdate < CAST('1992-12-01' AS DATE) GROUP BY s.suppkey, s.name, s.nationkey), ranked AS (SELECT n.name AS nation_name, sr.suppkey, sr.supplier_name, sr.revenue, ROW_NUMBER() OVER (PARTITION BY n.name ORDER BY sr.revenue DESC, sr.suppkey) AS revenue_rank FROM supplier_revenue AS sr JOIN nation AS n ON sr.nationkey = n.nationkey) SELECT nation_name, revenue_rank, supplier_name, revenue FROM ranked WHERE revenue_rank <= 2 ORDER BY nation_name, revenue_rank, suppkey LIMIT 10000",
+   "row_count": 48,
+   "truncated": false,
+   "retrieval_hit": true,
+   "error": null,
+   "correct": false
+  },
+  {
+   "id": "hm_h02_015",
+   "schema": "tpch",
+   "difficulty": "hard",
+   "e2e_ms": 8453.576625091955,
+   "http": 200,
+   "outcome": "ok",
+   "stages_ms": {
+    "retrieve": 32.35,
+    "generate": 8085.16,
+    "validate": 5.05,
+    "explain": 109.36,
+    "execute": 208.99,
+    "total": 8441.77
+   },
+   "tokens": {
+    "prompt": 1957,
+    "completion": 223
+   },
+   "tables": [
+    "orders",
+    "customer",
+    "lineitem",
+    "part",
+    "region"
+   ],
+   "sql": "SELECT c.custkey AS customer_key, c.name AS customer_name, COUNT(*) AS big_orders_count, SUM(CASE WHEN o.orderpriority IN ('1-URGENT', '2-HIGH') THEN 1 ELSE 0 END) AS high_priority_orders, ROUND(SUM(o.totalprice), 2) AS big_orders_value FROM orders o JOIN customer c ON o.custkey = c.custkey WHERE c.mktsegment = 'FURNITURE' AND o.orderdate >= DATE '1995-01-01' AND o.orderdate < DATE '1999-01-01' AND o.totalprice > 1.5 * (SELECT AVG(totalprice) FROM orders) AND EXISTS (SELECT 1 FROM lineitem l WHERE l.orderkey = o.orderkey AND l.shipmode = 'TRUCK' AND l.discount >= 0.06) GROUP BY c.custkey, c.name HAVING COUNT(*) >= 2 ORDER BY big_orders_value DESC, customer_key LIMIT 12",
+   "row_count": 12,
+   "truncated": false,
+   "retrieval_hit": true,
+   "error": null,
+   "correct": true
+  },
+  {
+   "id": "hm_m02_000",
+   "schema": "tpch",
+   "difficulty": "medium",
+   "e2e_ms": 7320.604958804324,
+   "http": 200,
+   "outcome": "ok",
+   "stages_ms": {
+    "retrieve": 19.6,
+    "generate": 7125.24,
+    "validate": 6.24,
+    "explain": 49.41,
+    "execute": 112.54,
+    "total": 7313.22
+   },
+   "tokens": {
+    "prompt": 1567,
+    "completion": 186
+   },
+   "tables": [
+    "customer",
+    "orders",
+    "nation",
+    "lineitem",
+    "supplier"
+   ],
+   "sql": "WITH nation_orders AS (SELECT n.name AS nation_name, COUNT(*) AS order_count, SUM(o.totalprice) AS total_price FROM orders o JOIN customer c ON o.custkey = c.custkey JOIN nation n ON c.nationkey = n.nationkey WHERE c.mktsegment = 'BUILDING' AND o.orderpriority = '5-LOW' AND o.orderdate >= DATE '1993-01-01' AND o.orderdate < DATE '1995-10-01' GROUP BY n.name) SELECT nation_name, order_count, ROUND(total_price, 2) AS price_of_total, ROUND(100.0 * total_price / SUM(total_price) OVER (), 2) AS pct_of_total FROM nation_orders WHERE order_count >= 5 ORDER BY pct_of_total DESC, nation_name LIMIT 6",
+   "row_count": 6,
+   "truncated": false,
+   "retrieval_hit": true,
+   "error": null,
+   "correct": true
+  },
+  {
+   "id": "hm_m02_001",
+   "schema": "tpch",
+   "difficulty": "medium",
+   "e2e_ms": 6514.463125029579,
+   "http": 200,
+   "outcome": "ok",
+   "stages_ms": {
+    "retrieve": 13.9,
+    "generate": 6235.8,
+    "validate": 5.78,
+    "explain": 125.38,
+    "execute": 125.74,
+    "total": 6507.13
+   },
+   "tokens": {
+    "prompt": 1632,
+    "completion": 172
+   },
+   "tables": [
+    "customer",
+    "orders",
+    "nation",
+    "lineitem",
+    "supplier"
+   ],
+   "sql": "SELECT n.name AS nation_name, COUNT(*) AS order_count, ROUND(SUM(o.totalprice), 2) AS total_price, ROUND(SUM(o.totalprice) * 100 / SUM(SUM(o.totalprice)) OVER (), 2) AS pct_of_total FROM orders o JOIN customer c ON o.custkey = c.custkey JOIN nation n ON c.nationkey = n.nationkey WHERE c.mktsegment = 'FURNITURE' AND o.orderpriority = '5-LOW' AND o.orderdate >= DATE '1993-01-01' AND o.orderdate < DATE '1995-06-01' GROUP BY n.name HAVING COUNT(*) >= 5 ORDER BY pct_of_total DESC, nation_name LIMIT 8",
+   "row_count": 8,
+   "truncated": false,
+   "retrieval_hit": true,
+   "error": null,
+   "correct": true
+  },
+  {
+   "id": "hm_m02_008",
+   "schema": "tpch",
+   "difficulty": "medium",
+   "e2e_ms": 7262.740750098601,
+   "http": 200,
+   "outcome": "ok",
+   "stages_ms": {
+    "retrieve": 27.71,
+    "generate": 7001.86,
+    "validate": 5.41,
+    "explain": 71.22,
+    "execute": 149.41,
+    "total": 7255.84
+   },
+   "tokens": {
+    "prompt": 1657,
+    "completion": 200
+   },
+   "tables": [
+    "orders",
+    "customer",
+    "lineitem",
+    "nation",
+    "supplier"
+   ],
+   "sql": "WITH nation_totals AS (SELECT n.name AS nation_name, COUNT(o.orderkey) AS order_count, SUM(o.totalprice) AS total_price FROM orders o JOIN customer c ON o.custkey = c.custkey JOIN nation n ON c.nationkey = n.nationkey WHERE c.mktsegment = 'FURNITURE' AND o.orderpriority = '5-LOW' AND o.orderdate >= DATE '1994-06-01' AND o.orderdate < DATE '1996-06-01' GROUP BY n.name) SELECT nation_name, order_count, ROUND(total_price, 2) AS total_price, ROUND(100.0 * total_price / (SELECT SUM(total_price) FROM nation_totals WHERE order_count >= 6), 2) AS pct_of_total FROM nation_totals WHERE order_count >= 6 ORDER BY pct_of_total DESC, nation_name LIMIT 5",
+   "row_count": 5,
+   "truncated": false,
+   "retrieval_hit": true,
+   "error": null,
+   "correct": true
+  },
+  {
+   "id": "hm_m02_011",
+   "schema": "tpch",
+   "difficulty": "medium",
+   "e2e_ms": 7603.891291888431,
+   "http": 200,
+   "outcome": "ok",
+   "stages_ms": {
+    "retrieve": 12.28,
+    "generate": 7286.66,
+    "validate": 11.11,
+    "explain": 181.52,
+    "execute": 105.67,
+    "total": 7598.04
+   },
+   "tokens": {
+    "prompt": 1635,
+    "completion": 170
+   },
+   "tables": [
+    "customer",
+    "orders",
+    "nation",
+    "lineitem",
+    "supplier"
+   ],
+   "sql": "SELECT n.name AS nation_name, COUNT(*) AS order_count, ROUND(SUM(o.totalprice), 2) AS total_price, ROUND(SUM(o.totalprice) * 100 / SUM(SUM(o.totalprice)) OVER (), 2) AS pct_of_total FROM orders o JOIN customer c ON o.custkey = c.custkey JOIN nation n ON c.nationkey = n.nationkey WHERE c.mktsegment = 'BUILDING' AND o.orderpriority = '5-LOW' AND o.orderdate >= DATE '1993-05-01' AND o.orderdate < DATE '1995-09-01' GROUP BY n.name HAVING COUNT(*) >= 4 ORDER BY pct_of_total DESC, nation_name LIMIT 9",
+   "row_count": 9,
+   "truncated": false,
+   "retrieval_hit": true,
+   "error": null,
+   "correct": true
+  },
+  {
+   "id": "hm_m02_017",
+   "schema": "tpch",
+   "difficulty": "medium",
+   "e2e_ms": 6525.870749959722,
+   "http": 200,
+   "outcome": "ok",
+   "stages_ms": {
+    "retrieve": 17.39,
+    "generate": 6331.17,
+    "validate": 2.7,
+    "explain": 41.17,
+    "execute": 124.63,
+    "total": 6517.27
+   },
+   "tokens": {
+    "prompt": 1735,
+    "completion": 174
+   },
+   "tables": [
+    "customer",
+    "orders",
+    "nation",
+    "lineitem",
+    "supplier"
+   ],
+   "sql": "SELECT n.name AS nation, COUNT(*) AS order_count, ROUND(SUM(o.totalprice), 2) AS total_price, ROUND(100.0 * SUM(o.totalprice) / SUM(SUM(o.totalprice)) OVER (), 2) AS pct_of_total FROM orders o JOIN customer c ON o.custkey = c.custkey JOIN nation n ON c.nationkey = n.nationkey WHERE c.mktsegment = 'FURNITURE' AND o.orderdate >= DATE '1992-01-01' AND o.orderdate < DATE '1996-01-01' AND o.orderpriority = '4-NOT SPECIFIED' GROUP BY n.name HAVING COUNT(*) >= 5 ORDER BY pct_of_total DESC, n.name LIMIT 8",
+   "row_count": 8,
+   "truncated": false,
+   "retrieval_hit": true,
+   "error": null,
+   "correct": true
+  },
+  {
+   "id": "hm_m02_018",
+   "schema": "tpch",
+   "difficulty": "medium",
+   "e2e_ms": 8512.535417219624,
+   "http": 200,
+   "outcome": "ok",
+   "stages_ms": {
+    "retrieve": 38.31,
+    "generate": 8200.96,
+    "validate": 6.87,
+    "explain": 120.08,
+    "execute": 137.71,
+    "total": 8504.5
+   },
+   "tokens": {
+    "prompt": 1740,
+    "completion": 198
+   },
+   "tables": [
+    "orders",
+    "customer",
+    "lineitem",
+    "nation",
+    "supplier"
+   ],
+   "sql": "WITH nation_totals AS (SELECT n.name AS nation_name, COUNT(*) AS order_count, SUM(o.totalprice) AS total_price FROM orders o JOIN customer c ON o.custkey = c.custkey JOIN nation n ON c.nationkey = n.nationkey WHERE c.mktsegment = 'FURNITURE' AND o.orderpriority = '1-URGENT' AND o.orderdate >= DATE '1993-01-01' AND o.orderdate < DATE '1996-12-01' GROUP BY n.name) SELECT nation_name, order_count, ROUND(total_price, 2) AS total_price, ROUND(100.0 * total_price / (SELECT SUM(total_price) FROM nation_totals WHERE order_count >= 4), 2) AS pct_of_total FROM nation_totals WHERE order_count >= 4 ORDER BY pct_of_total DESC, nation_name LIMIT 6",
+   "row_count": 6,
+   "truncated": false,
+   "retrieval_hit": true,
+   "error": null,
+   "correct": true
+  },
+  {
+   "id": "hm_m02_019",
+   "schema": "tpch",
+   "difficulty": "medium",
+   "e2e_ms": 20139.40624985844,
+   "http": 200,
+   "outcome": "ok",
+   "stages_ms": {
+    "retrieve": 11.51,
+    "generate": 8373.5,
+    "validate": 20.35,
+    "explain": 177.36,
+    "retry_generate": 11398.03,
+    "execute": 128.69,
+    "total": 20130.32
+   },
+   "tokens": {
+    "prompt": 2221,
+    "completion": 588
+   },
+   "tables": [
+    "customer",
+    "orders",
+    "nation",
+    "lineitem",
+    "supplier"
+   ],
+   "sql": "WITH nation_totals AS (SELECT n.name AS nation_name, COUNT(*) AS order_count, SUM(o.totalprice) AS total_price FROM orders AS o JOIN customer AS c ON o.custkey = c.custkey JOIN nation AS n ON c.nationkey = n.nationkey WHERE c.mktsegment = 'HOUSEHOLD' AND o.orderpriority = '4-NOT SPECIFIED' AND o.orderdate >= CAST('1992-06-01' AS DATE) AND o.orderdate < CAST('1994-12-01' AS DATE) GROUP BY n.name) SELECT nation_name, order_count, ROUND(total_price, 2) AS price_of_total FROM nation_totals WHERE order_count >= 7 UNION ALL SELECT 'TOTAL', COUNT(*), ROUND(SUM(total_price), 2) FROM nation_totals ORDER BY price_of_total DESC, nation_name LIMIT 10000",
+   "row_count": 18,
+   "truncated": false,
+   "retrieval_hit": true,
+   "error": null,
+   "correct": false
+  },
+  {
+   "id": "hm_m02_024",
+   "schema": "tpch",
+   "difficulty": "medium",
+   "e2e_ms": 8354.455790948123,
+   "http": 200,
+   "outcome": "ok",
+   "stages_ms": {
+    "retrieve": 19.38,
+    "generate": 8032.99,
+    "validate": 6.59,
+    "explain": 61.11,
+    "execute": 224.51,
+    "total": 8344.91
+   },
+   "tokens": {
+    "prompt": 1799,
+    "completion": 188
+   },
+   "tables": [
+    "customer",
+    "orders",
+    "nation",
+    "lineitem",
+    "supplier"
+   ],
+   "sql": "WITH nation_totals AS (SELECT n.name AS nation_name, COUNT(*) AS order_count, SUM(o.totalprice) AS total_price FROM orders o JOIN customer c ON o.custkey = c.custkey JOIN nation n ON c.nationkey = n.nationkey WHERE c.mktsegment = 'FURNITURE' AND o.orderpriority = '5-LOW' AND o.orderdate >= DATE '1994-12-01' AND o.orderdate < DATE '1997-09-01' GROUP BY n.name) SELECT nation_name, order_count, ROUND(total_price, 2) AS price_of_total, ROUND(100.0 * total_price / SUM(total_price) OVER (), 2) AS pct_of_total FROM nation_totals WHERE order_count >= 3 ORDER BY pct_of_total DESC, nation_name LIMIT 8",
+   "row_count": 8,
+   "truncated": false,
+   "retrieval_hit": true,
+   "error": null,
+   "correct": true
+  }
+ ]
+}
