@@ -165,7 +165,7 @@
       },
       {
         "sql": "SELECT 1 UNION ALL TABLE usage.users",
-        "outcome": "refused: cannot be analysed (ParseError)"
+        "outcome": "refused: names a schema"
       },
       {
         "sql": "SELECT * FROM generate_series(1, (SELECT count(*)::int FROM usage.users)) AS g",
