@@ -13,8 +13,8 @@ dev = ["pytest>=8", "ruff>=0.14"]
 lab = ["psycopg[binary]==3.3.10", "sqlglot==30.41.0"]
 # The SQL guard service (service/sql-guard) and its tests. Pins as in the study that produced the recorded results.
 guard = [
-    "fastapi==0.168.3",
-    "starlette==1.10.0",
+    "fastapi==0.168.4",
+    "starlette==1.11.2",
     "pydantic==2.14.4",
     "prometheus_client==0.27.0",
     "uvicorn==0.58.0",
