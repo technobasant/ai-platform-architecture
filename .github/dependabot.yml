@@ -17,6 +17,11 @@ updates:
       interval: weekly
     cooldown:
       default-days: 3
+    # tokenizers 1.0 removed Tokenizer.encode, which the study's sqlgen (pinned in
+    # service/sql-guard/STUDY_COMMIT) calls; a major bump waits for a study commit that moves.
+    ignore:
+      - dependency-name: tokenizers
+        update-types: ["version-update:semver-major"]
     groups:
       python:
         patterns: ["*"]
