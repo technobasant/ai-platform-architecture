@@ -68,9 +68,17 @@ jobs:
         with:
           version: ${{ env.UV_VERSION }}
       - run: uv sync --locked --group guard
+      - name: Fetch the Qwen3.5-4B tokenizer (public, pinned revision, sha256 checked)
+        env:
+          TOKENIZER_URL: https://huggingface.co/mlx-community/Qwen3.5-4B-MLX-4bit/resolve/32f3e8ecf65426fc3306969496342d504bfa13f3/tokenizer.json
+          TOKENIZER_SHA256: 87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4
+        run: |
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/tokenizer.json" "$TOKENIZER_URL"
+          echo "$TOKENIZER_SHA256  $RUNNER_TEMP/tokenizer.json" | sha256sum -c -
       - name: Tests (the service package, the study's sqlgen and eval on the path)
         env:
           STUDY_DIR: ${{ github.workspace }}/study
+          SLM_TOKENIZER: ${{ runner.temp }}/tokenizer.json
         run: uv run --locked --group guard pytest -q tests/sql_guard
 
   trino:
